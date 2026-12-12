@@ -57,6 +57,12 @@ type fntEditor struct {
 	zx      int // pixel width on screen (twice z in multicolor)
 	hx, hy  int
 	textBox gfx.Rect
+	// selection in the character grid (1.2)
+	selA, selB int
+	gridDrag   bool
+	clipChars  [][8]byte
+	clipCW     int
+	clipCH     int
 }
 
 func (a *App) openFontEditor() {
@@ -125,6 +131,16 @@ type pixOp = func(get func(x, y int) int, w, h, x, y int) int
 // op applies a pixel operation to the current tile with undo.
 func (e *fntEditor) op(f pixOp) {
 	e.push()
+	if cs := e.selChars(); len(cs) > 1 {
+		// every selected character on its own
+		t := e.f.Tile
+		e.f.Tile = 0
+		for _, c := range cs {
+			e.f.TileOp(c, f)
+		}
+		e.f.Tile = t
+		return
+	}
 	e.f.TileOp(e.cur, f)
 }
 
@@ -171,6 +187,12 @@ func (e *fntEditor) setMulti(on bool) {
 func (e *fntEditor) restore() {
 	e.push()
 	rom := e.f.RefROM()
+	if cs := e.selChars(); len(cs) > 1 {
+		for _, c := range cs {
+			copy(e.f.Data[c*8:c*8+8], rom[c*8:c*8+8])
+		}
+		return
+	}
 	tw, th := e.f.TileSize()
 	for ty := 0; ty < th; ty++ {
 		for tx := 0; tx < tw; tx++ {
@@ -181,6 +203,19 @@ func (e *fntEditor) restore() {
 }
 
 func (e *fntEditor) copyTile() {
+	if cs := e.selChars(); len(cs) > 1 {
+		x0, y0, x1, y1 := e.selRect()
+		e.clipCW, e.clipCH = x1-x0+1, y1-y0+1
+		e.clipChars = nil
+		for _, c := range cs {
+			var b [8]byte
+			copy(b[:], e.f.Data[c*8:c*8+8])
+			e.clipChars = append(e.clipChars, b)
+		}
+		e.clip = []int{}
+		return
+	}
+	e.clipChars = nil
 	w, h := e.tileSize()
 	e.clip = make([]int, w*h)
 	e.clipW, e.clipH = w, h
@@ -195,6 +230,21 @@ func (e *fntEditor) pasteTile() {
 	if e.clip == nil {
 		return
 	}
+	if e.clipChars != nil {
+		// the copied block of characters, starting at the current one
+		e.push()
+		cx, cy := e.cur%16, e.cur/16
+		for y := 0; y < e.clipCH; y++ {
+			for x := 0; x < e.clipCW; x++ {
+				if cx+x < 16 && cy+y < 16 {
+					c := (cy+y)*16 + cx + x
+					copy(e.f.Data[c*8:c*8+8], e.clipChars[y*e.clipCW+x][:])
+				}
+			}
+		}
+		e.selA, e.selB = e.cur, min(cy+e.clipCH-1, 15)*16+min(cx+e.clipCW-1, 15)
+		return
+	}
 	e.op(func(g func(x, y int) int, w, h, x, y int) int {
 		if x < e.clipW && y < e.clipH {
 			return e.clip[y*e.clipW+x]
@@ -204,7 +254,10 @@ func (e *fntEditor) pasteTile() {
 }
 
 // moveCur moves the selection in the character grid.
-func (e *fntEditor) moveCur(d int) { e.cur = (e.cur + d + 256) & 255 }
+func (e *fntEditor) moveCur(d int) {
+	e.cur = (e.cur + d + 256) & 255
+	e.selA, e.selB = e.cur, e.cur
+}
 
 // --- input -----------------------------------------------------------------------
 
@@ -230,6 +283,10 @@ func (a *App) fntKeys() {
 			a.later(a.fntSave)
 		case m.Ctrl && k.Key == 'O':
 			a.later(a.fntOpen)
+		case m.Ctrl && k.Key == 'A':
+			e.selectAll()
+		case k.Key == KeyEsc && len(e.selChars()) > 1:
+			e.selA, e.selB = e.cur, e.cur
 		case m.Ctrl && k.Key == 'C':
 			e.copyTile()
 		case m.Ctrl && k.Key == 'V':
@@ -405,80 +462,6 @@ func (a *App) fntCanvasInput() {
 
 // --- drawing -----------------------------------------------------------------------
 
-func (a *App) fntFrame() {
-	e := a.fnt
-	a.toolFrameStart(a.fntKeys)
-	if !e.open {
-		return
-	}
-	a.ui.blocked = a.modal != nil
-	m := a.img
-	m.Fill(gfx.Rect{X: 0, Y: 0, W: a.W, H: a.H}, a.th.Bg)
-	area := gfx.Rect{X: toolLeftW + 10, Y: toolTopH + 10, W: a.W - toolLeftW - toolRightW - 20, H: a.H - toolTopH - toolStatusH - 20}
-	prevH := 150
-	ca := gfx.Rect{X: area.X, Y: area.Y, W: area.W, H: area.H - prevH - 10}
-	w, h := e.tileSize()
-	px := 1 // screen width of a pixel in pixel heights
-	if e.f.Multi {
-		px = 2
-	}
-	e.z = max(4, min(ca.W/(w*px), ca.H/h))
-	e.zx = e.z * px
-	e.canvas = gfx.Rect{X: ca.X + (ca.W-w*e.zx)/2, Y: ca.Y + (ca.H-h*e.z)/2, W: w * e.zx, H: h * e.z}
-	a.fntCanvasInput()
-	a.fntDrawCanvas()
-	a.fntDrawTest(gfx.Rect{X: area.X, Y: area.Bottom() - prevH, W: area.W, H: prevH})
-	a.toolTopBar("Font editor", []toolButton{
-		{"fe_new", "New …", "Empty character set or the C64 font", func() { a.modal = &fntNewDialog{} }},
-		{"fe_imp", "Import …", "Take characters from the picture, a 320 × 200 image or the C64 font", a.fntOpenImport},
-		{"fe_pic", "Picture → chars …", "Turn a 320 × 200 picture into a character set plus a 40 × 25 map (equal characters only once)", a.fntOpenPicImport},
-		{"fe_open", "Open …", "Open a font project (.c64font) or a raw character set (.bin, .64c) – Ctrl+O", a.fntOpen},
-		{"fe_save", "Save …", "Save the font project (.c64font) – Ctrl+S", a.fntSave},
-		{},
-		{"fe_asm", "Export ASM …", "Source code for the ACME assembler", func() { a.fntExport("asm") }},
-		{"fe_bin", "Export BIN …", "Raw character set, 2048 bytes", func() { a.fntExport("bin") }},
-		{"fe_png", "Export PNG …", "All 256 characters as a picture", func() { a.fntExport("png") }},
-		{"fe_map", "Export picture …", "The picture made of characters: program .asm, data .asm and PRG (after \"Picture → chars\")", func() {
-			if e.cmap == nil {
-				a.setStatus("First use \"Picture → chars\" to make a map")
-				return
-			}
-			cm := *e.cmap
-			f := *e.f
-			cm.Font = &f // with the edited characters
-			a.fntExportCharMap(&cm, e.cmapName)
-		}},
-		{},
-		{"fe_undo", "Undo", "Ctrl+Z", e.doUndo},
-		{"fe_redo", "Redo", "Ctrl+Y", e.doRedo},
-		{"fe_help", "Help", "F1", func() { a.openHelp("fonts") }},
-	}, "fe_close", "Close font editor", a.closeFontEditor)
-	a.fntDrawLeft(gfx.Rect{X: 0, Y: toolTopH, W: toolLeftW, H: a.H - toolTopH - toolStatusH})
-	a.fntDrawRight(gfx.Rect{X: a.W - toolRightW, Y: toolTopH, W: toolRightW, H: a.H - toolTopH - toolStatusH})
-	status := "Character " + charLabel(e.cur, e.f.Ref == 1)
-	if tw, th := e.f.TileSize(); tw*th > 1 {
-		var cs []string
-		for ty := 0; ty < th; ty++ {
-			for tx := 0; tx < tw; tx++ {
-				cs = append(cs, fmt.Sprintf("$%02X", e.f.TileChar(e.cur, tx, ty)))
-			}
-		}
-		status = "Tile " + strings.Join(cs, " ")
-	}
-	if e.hx >= 0 {
-		status += fmt.Sprintf("  ·  x %d, y %d", e.hx, e.hy)
-	}
-	if e.compare {
-		status += "  ·  comparing with the C64 ROM (B)"
-	}
-	help := "Left: set (on a set pixel: clear) · right: clear · Shift: straight line · arrows: character · F1: help"
-	if e.f.Multi {
-		help = "Left: chosen color (0–3) · right: background · Shift: straight line · arrows: character · F1: help"
-	}
-	a.toolStatus(status, help)
-	a.toolFrameEnd()
-}
-
 // charLabel describes a screen code.
 func charLabel(c int, lower bool) string {
 	r := ""
@@ -595,17 +578,16 @@ func (a *App) fntDrawTest(r gfx.Rect) {
 	th := a.th
 	f := e.f
 	pal := a.pal.Colors
-	m.Fill(r, th.Panel)
-	m.Frame(r, th.Border)
-	x := r.X + 10
-	y := r.Y + 8
-	m.Text(font.UIB, x, y+5, "Test text", th.Text)
-	tf := gfx.Rect{X: x + 80, Y: y, W: r.W - 100, H: 26}
+	in := a.edBox(r, "Test text")
+	x := in.X
+	y := in.Y
+	m.Text(font.UI, x, y+5, "Text", th.Text)
+	tf := gfx.Rect{X: x + 50, Y: y, W: in.W - 50, H: 26}
 	e.textBox = tf
 	e.tf.Draw(a, "fe_tf", tf)
 	u.Tip("fe_tf", tf, "Click and type – Enter or Esc ends")
 	y += 34
-	box := gfx.Rect{X: x, Y: y, W: r.W - 20, H: r.Bottom() - y - 8}
+	box := gfx.Rect{X: x, Y: y, W: in.W, H: r.Bottom() - y - 8}
 	m.Fill(box, pal[f.BG])
 	tw2, th2 := f.TileSize()
 	cw, ch := tw2*8, th2*8
@@ -627,215 +609,6 @@ func (a *App) fntDrawTest(r gfx.Rect) {
 	}
 	m.SetClip(old)
 	m.Frame(box.Inset(-1), th.Border)
-}
-
-func (a *App) fntDrawLeft(r gfx.Rect) {
-	e := a.fnt
-	u := &a.ui
-	m := a.img
-	th := a.th
-	f := e.f
-	a.toolPanel(r, true)
-	x, w := r.X+10, r.W-20
-	y := r.Y + 8
-	m.Text(font.UIB, x, y, "Tools", th.Text)
-	y += 22
-	for i := 0; i < fntToolCount; i++ {
-		if u.ButtonEx("fe_t"+itoa(i), gfx.Rect{X: x, Y: y, W: w, H: 24}, fntToolKeys[i]+"  "+fntToolNames[i], e.tool == i, true) {
-			e.tool = i
-		}
-		y += 27
-	}
-	y += 2
-	e.grid = u.Checkbox("fe_grid", gfx.Rect{X: x, Y: y, W: w, H: 20}, "Grid (G)", e.grid)
-	y += 24
-	if !f.Multi {
-		e.compare = u.Checkbox("fe_cmp", gfx.Rect{X: x, Y: y, W: w, H: 20}, "Compare with ROM (B)", e.compare)
-		y += 24
-	}
-	if e.compare {
-		m.Fill(gfx.Rect{X: x + 20, Y: y + 3, W: 10, H: 10}, 0x40C040)
-		m.Text(font.UI, x+34, y, "new", th.TextDim)
-		m.Fill(gfx.Rect{X: x + 74, Y: y + 3, W: 10, H: 10}, 0xD04040)
-		m.Text(font.UI, x+88, y, "removed", th.TextDim)
-		y += 20
-	}
-	y += 6
-	m.Text(font.UIB, x, y, "Mode", th.Text)
-	m.TextR(font.UI, gfx.Rect{X: x, Y: y, W: w, H: 16}, "C: switch", th.TextDim)
-	y += 22
-	bw0 := (w - 4) / 2
-	for i, n := range []string{"Hires", "Multicolor"} {
-		br := gfx.Rect{X: x + i*(bw0+4), Y: y, W: bw0, H: 22}
-		if u.ButtonEx("fe_mode"+itoa(i), br, n, f.Multi == (i == 1), true) {
-			e.setMulti(i == 1)
-		}
-		u.Tip("fe_mode"+itoa(i), br, []string{"8 × 8 pixels in the character color", "4 × 8 double wide pixels in four colors (the bits stay, as on the C64)"}[i])
-	}
-	y += 30
-	m.Text(font.UIB, x, y, "Tile size", th.Text)
-	y += 22
-	qw := (w - 12) / 4
-	for i, n := range c64.TileNames {
-		if u.ButtonEx("fe_ts"+itoa(i), gfx.Rect{X: x + i*(qw+4), Y: y, W: qw, H: 22}, n, f.Tile == i, true) {
-			f.Tile = i
-		}
-	}
-	y += 26
-	bw := (w - 4) / 2
-	if f.Tile > 0 {
-		for i, n := range []string{"Neighbors", "Quarters"} {
-			br := gfx.Rect{X: x + i*(bw+4), Y: y, W: bw, H: 22}
-			if u.ButtonEx("fe_tl"+itoa(i), br, n, f.TileLayout == i, true) {
-				f.TileLayout = i
-			}
-			u.Tip("fe_tl"+itoa(i), br, []string{"Next character to the right (+1) and below (+16) in the grid", "Right +64, below +128 (classic 2×2 fonts)"}[i])
-		}
-		y += 26
-	}
-	y += 6
-	m.Text(font.UIB, x, y, "Edit", th.Text)
-	y += 22
-	ops := []struct {
-		id, label, tip string
-		f              func()
-		ok             bool
-	}{
-		{"fe_fh", "Flip ↔", "X", e.flipH, true},
-		{"fe_fv", "Flip ↕", "Y", e.flipV, true},
-		{"fe_rot", "Rotate ↻", "T (square hires tiles)", e.rotate, e.canRotate()},
-		{"fe_inv", "Invert", "I", e.invert, true},
-		{"fe_sl", "Shift ←", "Alt+←", func() { e.shift(-1, 0) }, true},
-		{"fe_sr", "Shift →", "Alt+→", func() { e.shift(1, 0) }, true},
-		{"fe_su", "Shift ↑", "Alt+↑", func() { e.shift(0, -1) }, true},
-		{"fe_sd", "Shift ↓", "Alt+↓", func() { e.shift(0, 1) }, true},
-		{"fe_cp", "Copy", "Ctrl+C", e.copyTile, true},
-		{"fe_pa", "Paste", "Ctrl+V", e.pasteTile, e.clip != nil},
-		{"fe_clr", "Clear", "Del", e.clear, true},
-		{"fe_org", "Original", "Back to the character of the C64 ROM", e.restore, true},
-	}
-	for i, o := range ops {
-		br := gfx.Rect{X: x + (i%2)*(bw+4), Y: y + (i/2)*26, W: bw, H: 22}
-		if u.ButtonEx(o.id, br, o.label, false, o.ok) {
-			o.f()
-		}
-		u.Tip(o.id, br, o.tip)
-	}
-	y += (len(ops)+1)/2*26 + 4
-	br := gfx.Rect{X: x, Y: y, W: w, H: 24}
-	if u.Button("fe_mkinv", br, "Inverse half (128–255)") {
-		e.push()
-		f.MakeInverse()
-	}
-	u.Tip("fe_mkinv", br, "Characters 128–255 become the inverted characters 0–127")
-	y += 32
-	m.Text(font.UIB, x, y, "Reference ROM", th.Text)
-	y += 22
-	for i, n := range []string{"Upper case", "Lower case"} {
-		if u.ButtonEx("fe_ref"+itoa(i), gfx.Rect{X: x + i*(bw+4), Y: y, W: bw, H: 22}, n, f.Ref == i, true) {
-			f.Ref = i
-		}
-	}
-	y += 30
-	if e.path != "" {
-		for _, ln := range wrapText(font.UI, filepath.Base(e.path), w) {
-			m.Text(font.UI, x, y, ln, th.TextDim)
-			y += font.UI.Height + 2
-		}
-	}
-}
-
-func (a *App) fntDrawRight(r gfx.Rect) {
-	e := a.fnt
-	u := &a.ui
-	m := a.img
-	th := a.th
-	f := e.f
-	pal := a.pal.Colors
-	a.toolPanel(r, false)
-	x, w := r.X+12, r.W-24
-	y := r.Y + 8
-	m.Text(font.UIB, x, y, "Characters", th.Text)
-	m.TextR(font.UI, gfx.Rect{X: x, Y: y, W: w, H: 16}, "arrow keys: choose", th.TextDim)
-	y += 22
-	cell := min(18, w/16)
-	gr := gfx.Rect{X: x, Y: y, W: 16 * cell, H: 16 * cell}
-	m.Fill(gr, pal[f.BG])
-	tw, thh := f.TileSize()
-	inTile := map[int]bool{}
-	for ty := 0; ty < thh; ty++ {
-		for tx := 0; tx < tw; tx++ {
-			inTile[f.TileChar(e.cur, tx, ty)] = true
-		}
-	}
-	for c := 0; c < 256; c++ {
-		cx, cy := gr.X+(c%16)*cell, gr.Y+(c/16)*cell
-		a.fntGlyph(f, c, cx+1, cy+1, 2)
-		br := gfx.Rect{X: cx, Y: cy, W: cell, H: cell}
-		if inTile[c] {
-			m.Frame(br, 0xFFFFFF)
-			if c == e.cur {
-				m.Frame(br.Inset(-1), 0x000000)
-			}
-		}
-		if cl, _ := u.press(fmt.Sprintf("fe_c%d", c), br, 0); cl {
-			e.cur = c
-		}
-	}
-	m.Frame(gr.Inset(-1), th.Border)
-	y += gr.H + 8
-	m.Text(font.UI, x, y, charLabel(e.cur, f.Ref == 1), th.Text)
-	y += 24
-	m.Text(font.UIB, x, y, "Colors", th.Text)
-	m.TextR(font.UI, gfx.Rect{X: x, Y: y, W: w, H: 16}, "0–"+itoa(e.maxSlot())+": choose", th.TextDim)
-	y += 20
-	type slotInfo struct {
-		v         int
-		name, reg string
-		col       *uint8
-	}
-	slots := []slotInfo{{0, "Background", "$D021", &f.BG}, {1, "Character color", "color RAM", &f.FG}}
-	if f.Multi {
-		slots = []slotInfo{{0, "Background", "$D021", &f.BG}, {1, "Multicolor 1", "$D022", &f.MC1},
-			{2, "Multicolor 2", "$D023", &f.MC2}, {3, "Character color (0–7)", "color RAM", &f.FG}}
-	}
-	var cur *uint8
-	curIsChar := false
-	for _, sl := range slots {
-		br := gfx.Rect{X: x, Y: y, W: w, H: 23}
-		if u.ButtonEx("fe_slot"+itoa(sl.v), br, "", e.slot == sl.v, true) {
-			e.slot = sl.v
-		}
-		if e.slot == sl.v {
-			cur = sl.col
-			curIsChar = sl.col == &f.FG
-		}
-		sw := gfx.Rect{X: br.X + 4, Y: br.Y + 4, W: 26, H: br.H - 8}
-		m.Fill(sw, pal[f.SlotColor(sl.v)])
-		m.Frame(sw, th.BtnBorder)
-		m.TextL(font.UI, gfx.Rect{X: br.X + 38, Y: br.Y, W: br.W - 40, H: br.H}, itoa(sl.v)+"  "+sl.name, th.Text)
-		m.TextR(font.UI, gfx.Rect{X: br.X, Y: br.Y, W: br.W - 6, H: br.H}, sl.reg, th.TextDim)
-		y += 26
-	}
-	if cur == nil {
-		cur = &f.FG
-		curIsChar = true
-	}
-	y += 4
-	limit := 16
-	if f.Multi && curIsChar {
-		limit = 8 // the character color of a multicolor character is 0–7
-	}
-	target := cur
-	a.toolPalette("fe_pal", x, y, w, int(*cur), func(c int) {
-		if c < limit {
-			*target = uint8(c)
-		}
-	})
-	if limit < 16 {
-		sw := w / 8
-		m.FillA(gfx.Rect{X: x, Y: y + sw - 4, W: w, H: sw - 6}, th.Panel, 170)
-	}
 }
 
 // --- new ---------------------------------------------------------------------------

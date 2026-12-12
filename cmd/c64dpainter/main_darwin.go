@@ -582,6 +582,8 @@ func macKey(code uint16, ign string) int {
 		return app.KeyF1
 	case 120:
 		return app.KeyF2
+	case 97:
+		return app.KeyF6
 	}
 	if ign != "" {
 		r := []rune(strings.ToUpper(ign))[0]
@@ -863,6 +865,12 @@ func buildMainMenu(delegate objc.ID) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "--flipperj" {
+		os.Exit(app.FlipperJCLI(os.Args[2:], os.Stdout))
+	}
+	if len(os.Args) > 1 && os.Args[1] == "--mufflon" {
+		os.Exit(app.MufflonCLI(os.Args[2:], os.Stdout))
+	}
 	loadFrameworks()
 	app.MacOS = true
 	colorSpace = cgColorSpaceCreateDeviceRGB()

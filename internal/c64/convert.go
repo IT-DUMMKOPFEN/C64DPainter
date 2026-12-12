@@ -302,23 +302,82 @@ func ApplyAdjust(px [][3]int, a Adjust) [][3]int {
 var bayer2 = []int{0, 2, 3, 1}
 var bayer4 = []int{0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5}
 var cluster4 = []int{12, 5, 6, 13, 4, 0, 1, 7, 11, 3, 2, 8, 15, 10, 9, 14}
+
+// bayer8: the 8 × 8 Bayer matrix, built recursively M(2n) = [[4M, 4M+2], [4M+3, 4M+1]], so that the
+// thresholds are spread as evenly as possible (0 32 8 40 2 34 10 42 in the first row).
 var bayer8 = func() []int {
-	m := make([]int, 64)
-	for y := 0; y < 8; y++ {
-		for x := 0; x < 8; x++ {
-			v := 0
-			xc, yc := x^y, y
-			for bit := 0; bit < 3; bit++ {
-				v = v<<2 | ((xc>>uint(2-bit))&1)<<1 | (yc>>uint(2-bit))&1
+	m := []int{0}
+	for n := 1; n < 8; n *= 2 {
+		next := make([]int, 4*n*n)
+		for y := 0; y < n; y++ {
+			for x := 0; x < n; x++ {
+				v := 4 * m[y*n+x]
+				next[y*2*n+x] = v
+				next[y*2*n+x+n] = v + 2
+				next[(y+n)*2*n+x] = v + 3
+				next[(y+n)*2*n+x+n] = v + 1
 			}
-			m[y*8+x] = v
+		}
+		m = next
+	}
+	return m
+}()
+
+// clusterWide: clustered dot for multicolor pixels (twice as wide as high). 4 × 8 pixels are a square of
+// 8 × 8 screen pixels with two dots on a diagonal grid (as in print), so the dots stay round on the screen;
+// each pixel belongs to the nearest dot and is ranked by its distance from it (16 levels like cluster4).
+var clusterWide = func() []int {
+	type px struct {
+		i    int
+		d, a float64
+	}
+	dots := [][2]float64{{2, 2}, {6, 6}} // centres in screen pixels
+	var groups [2][]px
+	for y := 0; y < 8; y++ {
+		for x := 0; x < 4; x++ {
+			sx, sy := float64(x)*2+1, float64(y)+0.5
+			best, bd, ba := 0, math.Inf(1), 0.0
+			for k, c := range dots {
+				for oy := -8.0; oy <= 8; oy += 8 {
+					for ox := -8.0; ox <= 8; ox += 8 {
+						dx, dy := sx-(c[0]+ox), sy-(c[1]+oy)
+						if d := math.Hypot(dx, dy); d < bd-1e-9 {
+							best, bd, ba = k, d, math.Atan2(dy, dx)
+						}
+					}
+				}
+			}
+			groups[best] = append(groups[best], px{y*4 + x, bd, ba})
+		}
+	}
+	m := make([]int, 32)
+	for _, g := range groups {
+		sort.Slice(g, func(i, j int) bool {
+			if math.Abs(g[i].d-g[j].d) > 1e-9 {
+				return g[i].d < g[j].d
+			}
+			// equal distance: opposite pixels one after the other, so the dot grows evenly
+			ai, aj := math.Mod(g[i].a+2*math.Pi, math.Pi), math.Mod(g[j].a+2*math.Pi, math.Pi)
+			if math.Abs(ai-aj) > 1e-9 {
+				return ai < aj
+			}
+			return g[i].a < g[j].a
+		})
+		for r, p := range g {
+			m[p.i] = r * 16 / len(g)
 		}
 	}
 	return m
 }()
 
-// threshold returns the ordered-dither offset in -0.5..0.5 for a pixel.
-func threshold(d DitherMode, x, y int) float64 {
+// threshold returns the ordered-dither offset in -0.5..0.5 for a pixel of a picture with square pixels
+// (hires).
+func threshold(d DitherMode, x, y int) float64 { return thresholdW(d, x, y, false) }
+
+// thresholdW is threshold; wide = multicolor pixels (twice as wide as high), where the clustered dots must
+// be half as wide to stay round on the screen.
+func thresholdW(d DitherMode, x, y int, wide bool) float64 {
+	x, y = x&0x7fffffff, y&0x7fffffff
 	switch d {
 	case DitherBayer2:
 		return (float64(bayer2[(y&1)*2+(x&1)])+0.5)/4 - 0.5
@@ -327,6 +386,9 @@ func threshold(d DitherMode, x, y int) float64 {
 	case DitherBayer8:
 		return (float64(bayer8[(y&7)*8+(x&7)])+0.5)/64 - 0.5
 	case DitherCluster:
+		if wide {
+			return (float64(clusterWide[(y&7)*4+(x&3)])+0.5)/16 - 0.5
+		}
 		return (float64(cluster4[(y&3)*4+(x&3)])+0.5)/16 - 0.5
 	case DitherLines:
 		return (float64([]int{0, 2, 1, 3}[y&3])+0.5)/4 - 0.5
@@ -344,13 +406,14 @@ func threshold(d DitherMode, x, y int) float64 {
 	return 0
 }
 
-// cellPattern: a 4 × 8 ordered matrix (one multicolor cell): the even
-// columns of the 8 × 8 Bayer matrix, ranked 0..31.
+// cellPattern: a 4 × 8 ordered matrix (one multicolor cell): the left half of the 8 × 8 Bayer matrix,
+// ranked 0..31. Its first level is a checkerboard, which keeps wide multicolor pixels calm (taking every
+// second column instead gave alternating rows, i.e. stripes).
 var cellPattern = func() []int {
 	vals := make([]int, 32)
 	for y := 0; y < 8; y++ {
 		for x := 0; x < 4; x++ {
-			vals[y*4+x] = bayer8[y*8+x*2]
+			vals[y*4+x] = bayer8[y*8+x]
 		}
 	}
 	idx := make([]int, 32)
@@ -522,7 +585,7 @@ func ditherPassW(px [][3]int, W int, pr *[16][3]int, o ConvertOptions, allowed f
 			if o.Dither.Ordered() && strength > 0 {
 				// as in Retropixels: the pattern shifts the brightness, then the
 				// nearest allowed color is taken – calm, regular patterns
-				off := int(math.Round(threshold(o.Dither, x, y) * strength * 64))
+				off := int(math.Round(thresholdW(o.Dither, x, y, W == 160) * strength * 64))
 				cr, cg, cb = clamp(cr+off), clamp(cg+off), clamp(cb+off)
 			} else if o.Dither == DitherYliluoma && strength > 0 {
 				out[y*W+x] = uint8(mixPick(cr, cg, cb, pr, allowed(x, y), threshold(DitherBayer4, x, y)+0.5, strength, dist))
@@ -639,7 +702,7 @@ func cellReference(px [][3]int, w int, pr *[16][3]int, o ConvertOptions) [][3]in
 		s := float64(clamp100(o.Strength)) / 100
 		ref := make([][3]int, len(px))
 		for i, c := range px {
-			off := int(math.Round(threshold(o.Dither, i%w, i/w) * s * 64))
+			off := int(math.Round(thresholdW(o.Dither, i%w, i/w, w == 160) * s * 64))
 			ref[i] = [3]int{clamp(c[0] + off), clamp(c[1] + off), clamp(c[2] + off)}
 		}
 		return ref
@@ -1002,6 +1065,9 @@ func fixedTriple(dist [][16]int, hist [16]int, bg int) ([3]int, int) {
 // Threshold returns the ordered dither threshold (-0.5 .. 0.5) of a method
 // at a pixel (0 for methods without a matrix).
 func Threshold(d DitherMode, x, y int) float64 { return threshold(d, x, y) }
+
+// ThresholdFor is Threshold for multicolor pixels (wide = true) or hires pixels.
+func ThresholdFor(d DitherMode, x, y int, wide bool) float64 { return thresholdW(d, x, y, wide) }
 
 // DiffusionKernel returns the error diffusion taps (dx, dy, weight) and the
 // divisor of a method.

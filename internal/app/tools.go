@@ -17,6 +17,7 @@ func (a *App) canvasInput() {
 	cr := a.rCanvas
 	over := cr.Contains(in.MX, in.MY)
 	px, py := a.screenToPic(in.MX, in.MY)
+	px, py = a.snapTextBrush(px, py)
 	a.mouseIn = over && px >= 0 && py >= 0 && px < picW && py < c64.H
 	_, _, side := a.stripAt(px, py)
 	a.mouseSide = over && side
@@ -85,7 +86,9 @@ func (a *App) toolInput(px, py int, over bool) {
 	if a.curve.stage == 2 {
 		if in.Moved || in.Pressed[0] || in.Pressed[1] {
 			a.pic.CopyFrom(a.curve.base)
+			a.aaBegin(a.curve.base, a.curve.btn)
 			a.drawCurve(a.pic, a.curve.a, a.curve.b, pt{px, py}, a.curve.btn)
+			a.aaApply()
 		}
 		if over && (in.Pressed[0] || in.Pressed[1]) {
 			a.curveCommit()
@@ -109,6 +112,7 @@ func (a *App) toolInput(px, py int, over bool) {
 			a.tool = a.prevTool
 			return
 		}
+		a.aaEnd()
 		d.active = true
 		d.btn = btn
 		d.sx, d.sy, d.lx, d.ly = px, py, px, py
@@ -121,17 +125,28 @@ func (a *App) toolInput(px, py int, over bool) {
 			if a.tool == ToolDither {
 				d.ditherSrc = a.ditherResult()
 			}
-			a.pushUndo(a.pic.Clone())
+			snap := a.pic.Clone()
+			a.pushUndo(snap)
 			d.base = nil
 			if a.tool == ToolSpray {
 				a.spray(px, py)
 			} else {
 				a.dab(a.pic, px, py, btn)
+				a.aaBegin(snap, btn)
+				a.aaSeg(px, py, px, py)
+				a.aaApply()
+			}
+			if a.ppActive() {
+				a.ppStart(px, py)
 			}
 		case ToolSmear:
 			a.pushUndo(a.pic.Clone())
 			d.base = nil
 			a.smearStart(px, py)
+		case ToolRepair:
+			a.pushUndo(a.pic.Clone())
+			d.base = nil
+			a.repairAt(px, py)
 		case ToolGradient:
 			a.gradientPress(px, py)
 		case ToolFill:
@@ -159,9 +174,19 @@ func (a *App) toolInput(px, py int, over bool) {
 			d.moved = true
 			switch a.tool {
 			case ToolDraw, ToolDither, ToolErase, ToolShade:
-				a.lineDabs(a.pic, d.lx, d.ly, px, py, d.btn)
+				if a.ppActive() {
+					a.ppLine(d.lx, d.ly, px, py, d.btn)
+				} else {
+					a.lineDabs(a.pic, d.lx, d.ly, px, py, d.btn)
+				}
+				a.aaSeg(d.lx, d.ly, px, py)
+				a.aaApply()
+			case ToolRepair:
+				forLine(d.lx, d.ly, px, py, func(x, y int) { a.repairAt(x, y) })
 			case ToolDots:
 				a.dab(a.pic, px, py, d.btn)
+				a.aaSeg(px, py, px, py)
+				a.aaApply()
 			case ToolSmear:
 				forLine(d.lx, d.ly, px, py, func(x, y int) {
 					if x != d.lx || y != d.ly {
@@ -186,7 +211,7 @@ func (a *App) toolInput(px, py int, over bool) {
 	}
 	// losgelassen
 	switch a.tool {
-	case ToolDraw, ToolDots, ToolSpray, ToolErase:
+	case ToolDraw, ToolDots, ToolSpray, ToolErase, ToolRepair:
 	case ToolShade:
 		a.shadeDone = nil
 	case ToolDither:
@@ -211,6 +236,10 @@ func (a *App) toolInput(px, py int, over bool) {
 	}
 	d.active = false
 	d.base = nil
+	d.aaLine = nil
+	if a.curve.stage == 0 {
+		a.aaEnd()
+	}
 }
 
 func (a *App) curveCommit() {
@@ -218,6 +247,7 @@ func (a *App) curveCommit() {
 		return
 	}
 	a.pushUndo(a.curve.base)
+	a.aaEnd()
 	a.curve.stage = 0
 	a.curve.base = nil
 }
@@ -229,6 +259,8 @@ func (a *App) shapePreview(px, py int) {
 		return
 	}
 	a.pic.CopyFrom(d.base)
+	a.aaBegin(d.base, d.btn)
+	defer a.aaApply()
 	x0, y0 := d.sx, d.sy
 	x1, y1 := px, py
 	shift := a.in.Mods.Shift
@@ -238,6 +270,7 @@ func (a *App) shapePreview(px, py int) {
 			x1, y1 = constrain45(x0, y0, x1, y1)
 		}
 		a.lineDabs(a.pic, x0, y0, x1, y1, d.btn)
+		a.aaSeg(x0, y0, x1, y1)
 	case ToolRect, ToolRectF:
 		if shift {
 			x1, y1 = constrainSquare(x0, y0, x1, y1)
@@ -325,9 +358,11 @@ func (a *App) fillRect(x0, y0, x1, y1, btn int) {
 func (a *App) ellipse(cx, cy int, rx, ry float64, filled bool, btn int) {
 	if rx < 0.5 && ry < 0.5 {
 		a.dab(a.pic, cx, cy, btn)
+		a.aaSeg(cx, cy, cx, cy)
 		return
 	}
 	ex, ey := rx+0.5, ry+0.5
+	defer a.aaEllipse(cx, cy, ex, ey, filled)
 	inside := func(x, y int) bool {
 		fx := float64(x-cx) / ex
 		fy := float64(y-cy) / ey
@@ -365,9 +400,11 @@ func (a *App) drawCurve(p *c64.Picture, A, B, M pt, btn int) {
 		ix, iy := int(math.Round(x)), int(math.Round(y))
 		if i == 1 {
 			a.dab(p, lx, ly, btn)
+			a.aaSeg(lx, ly, lx, ly)
 		}
 		if ix != lx || iy != ly {
 			a.lineDabs(p, lx, ly, ix, iy, btn)
+			a.aaSeg(lx, ly, ix, iy)
 			lx, ly = ix, iy
 		}
 	}
@@ -484,6 +521,7 @@ func (a *App) straightLine(px, py int) bool {
 	if !d.straight {
 		d.straight = true
 		d.lineBase = a.pic.Clone()
+		d.aaLine = a.aaSave()
 		d.lsx, d.lsy = d.lx, d.ly
 	}
 	ex, ey := px, py
@@ -491,7 +529,10 @@ func (a *App) straightLine(px, py int) bool {
 		ex, ey = constrain45(d.lsx, d.lsy, px, py)
 	}
 	a.pic.CopyFrom(d.lineBase)
+	a.aaRestore(d.aaLine)
 	a.lineDabs(a.pic, d.lsx, d.lsy, ex, ey, d.btn)
+	a.aaSeg(d.lsx, d.lsy, ex, ey)
+	a.aaApply()
 	d.lx, d.ly = ex, ey
 	d.moved = true
 	return true

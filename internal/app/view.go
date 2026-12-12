@@ -235,6 +235,8 @@ func (a *App) drawCanvas() {
 			}
 		}
 	}
+	a.drawOnion()
+	a.drawOverlayOnCanvas()
 	// Gitter
 	if a.set.GridOn {
 		a.drawGrid(vis, ox, oy, z)

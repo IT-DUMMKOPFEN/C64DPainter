@@ -174,3 +174,63 @@ func TestNewDithersAndAutoLevels(t *testing.T) {
 		}
 	}
 }
+
+// TestDitherMatrices: the ordered matrices are spread as they should be (the 8 × 8 Bayer matrix was once
+// built in 4 × 4 blocks, which gave coarse checkerboards).
+func TestDitherMatrices(t *testing.T) {
+	want := []int{0, 32, 8, 40, 2, 34, 10, 42}
+	for i, v := range want {
+		if bayer8[i] != v {
+			t.Fatalf("bayer8 first row %v, want %v", bayer8[:8], want)
+		}
+	}
+	perm := func(name string, m []int, n int) {
+		seen := make([]int, n)
+		for _, v := range m {
+			if v < 0 || v >= n {
+				t.Fatalf("%s: value %d out of range", name, v)
+			}
+			seen[v]++
+		}
+		for v, c := range seen {
+			if c != len(m)/n {
+				t.Fatalf("%s: value %d appears %d times", name, v, c)
+			}
+		}
+	}
+	perm("bayer8", bayer8, 64)
+	perm("cellPattern", cellPattern, 32)
+	perm("clusterWide", clusterWide, 16)
+	// every 2 × 2 block of the Bayer matrix holds one value of each quarter
+	for by := 0; by < 8; by += 2 {
+		for bx := 0; bx < 8; bx += 2 {
+			q := map[int]bool{}
+			for _, d := range [][2]int{{0, 0}, {1, 0}, {0, 1}, {1, 1}} {
+				q[bayer8[(by+d[1])*8+bx+d[0]]/16] = true
+			}
+			if len(q) != 4 {
+				t.Fatalf("bayer8 block at %d,%d is not spread", bx, by)
+			}
+		}
+	}
+	// the first level of the cell pattern is a checkerboard (no stripes)
+	for y := 0; y < 8; y++ {
+		for x := 0; x < 4; x++ {
+			if (cellPattern[y*4+x] < 16) != ((x+y)%2 == 0) {
+				t.Fatalf("cellPattern is not a checkerboard at %d,%d", x, y)
+			}
+		}
+	}
+	// a clustered dot in multicolor: the four darkest levels form a 2 × 2 block (a square on the screen)
+	n := 0
+	for y := 0; y < 8; y++ {
+		for x := 0; x < 4; x++ {
+			if clusterWide[y*4+x] < 4 && y >= 1 && y <= 2 && x <= 1 {
+				n++
+			}
+		}
+	}
+	if n != 4 {
+		t.Fatalf("clusterWide does not start with a square dot: %v", clusterWide)
+	}
+}

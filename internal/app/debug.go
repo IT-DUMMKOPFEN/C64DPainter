@@ -68,7 +68,7 @@ func (a *App) Debug(what string, v int) {
 		a.later(a.loadTemplateDialog)
 		a.RunDeferred()
 	case "helptopic":
-		a.openHelp(helpTopics[v].id)
+		a.openHelp(activeHelp()[v].id)
 	case "helpscroll":
 		if h, ok := a.modal.(*helpDialog); ok {
 			h.scroll = v

@@ -665,6 +665,12 @@ func fail(msg string) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "--flipperj" {
+		os.Exit(app.FlipperJCLI(os.Args[2:], os.Stdout))
+	}
+	if len(os.Args) > 1 && os.Args[1] == "--mufflon" {
+		os.Exit(app.MufflonCLI(os.Args[2:], os.Stdout))
+	}
 	app.Linux = true
 	xgb.Logger = log.New(io.Discard, "", 0)
 	var err error

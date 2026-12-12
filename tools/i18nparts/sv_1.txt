@@ -1,0 +1,420 @@
+1	   ·   klicka eller dra för att placera ramen, piltangenterna flyttar den
+2	   ·   klicka på den första cellen; cellerna läses rad för rad
+3	   ·   jämför med ROM:en
+4	  (papper)
+5	  ·  utök.
+6	  ·  högerklick: redigera
+7	  ·  fäster mot cellrutnätet
+8	 (Skift+X stänger av den)
+9	 (T visar/döljer den)
+10	 (dragning bestämmer riktningen fritt)
+11	 (fritt lager – inga färgregler)
+12	 (dolt lager)
+13	 (dolt – visa det för att se vad du målar)
+14	 (egen)
+15	 (skrivskyddad – spara som projekt eller i ett annat format)
+16	 (används när en färg måste ersättas i en full cell)
+17	 [sida 2]
+18	-filer kan bara läsas. Välj ett annat format.
+19	 följer färgreglerna igen – färger som inte passade fick cellens närmaste färg
+20	-formatet kan inte rymma den här bilden. Välj ett annat format.
+21	 dolt – färgerna räknas fortfarande för cellreglerna
+22	 är en
+23	 är redan tom
+24	 är tom eller bakgrund
+25	 är nu fritt: det ignorerar färgreglerna (C64-filer konverterar bilden vid sparning)
+26	 används inte i bilden
+27	 är bakgrundsfärgen – den ändras aldrig
+28	 är bakgrundsfärgen – pixlarna blir bakgrundspixlar (%00)
+29	 sammanfogat med lagret under
+30	 flyttat ned
+31	 flyttat upp
+32	 till PETSCII
+33	 stängdes inte normalt förra gången.\n\n
+34	 med alla sina pixlar?
+35	 · animationsintervall %d–%d
+36	 · nederst
+37	 · ryms i ramen (%d Hz)
+38	 · går in i den synliga bilden (lätt flimmer möjligt)
+39	 · överst
+40	 – %d pixlar passade inte färgreglerna där
+41	 – välj valfritt verktyg för att sluta
+42	 – klicka i ett område, eller dra för riktning och bredd
+43	 – klick tar bort, högerklick flyttar åt vänster
+44	 – klicka för att stämpla
+45	 – exakt C64-skärmstorlek, importerad 1:1
+46	 – här:
+47	 – multicolor-pixlar, importerade 1:1
+48	 – multicolor-version
+49	 – packad
+50	 – synliga lager sammanfogade. Spara som .c64dp för att behålla lagren.
+51	 – skalas till 320 × 200
+52	 – med ramfärg
+53	! Tryck F1 för hjälp.
+54	" finns redan. Klicka på Spara igen för att ersätta den.
+55	%.1f KB (%d byte)
+56	%01 Skärm hög
+57	%10 Skärm låg
+58	%11 Färg-RAM
+60	%d %s – vänster: färg 1, höger: färg 2, Ctrl+klick: bakgrund
+61	%d penslar
+62	%d celler: bakgrundsfärg i området ($D021 är samma för hela skärmen)
+63	%d celler: pixlar utanför området skulle också flytta sig
+64	%d tecken valda
+65	%d tecken: $%02X – $%02X
+66	%d konflikter reparerade
+67	%d konflikter lösta, %d pixlar fick en liknande cellfärg
+68	%d olika tecken · %d i uppsättningen (av 256) · karta 40 × 25
+69	%d grupper · %d byte/bildruta
+70	%d nya
+71	%d av %d kan repareras utan synlig ändring
+72	%d av %d celler har för många färger
+73	%d överskrivna
+74	%d pixlar
+75	%d pixlar lades till i "%s" – bilden förblir densamma
+76	%d slumpmässiga steg · cykel %.2f s
+77	%d områden  ·  bildruta %d  ·  %s
+78	%d spridda pixlar borttagna från "%s"
+79	%d platser ligger i två områden – de följer det översta
+80	%d platser i %d celler
+81	%d sprites bredvid varandra, %d nedåt
+82	%d steg bakåt, %d framåt
+83	%d steg · cykel %d bildrutor = %.2f s
+84	%d steg, ett var %d ms · cykel %.2f s
+89	%s ram X %2d  Y %3d   Sprite %d   %s
+90	%s är ingen teckenuppsättning (2048 byte)
+91	%s används av %d pixlar i %d celler.
+92	%s av %s kopierad till sida %d (%d pixlar, bakgrund utelämnad)
+93	%s sprite %d: %s
+94	%s · %d × %d skärmpixlar
+95	%s → %s – klick: nästa färg, högerklick: ett steg mörkare
+97	(frågas vid sparning)
+98	(inga matchande filer)
+99	(inga senaste filer)
+100	(ingen)
+101	) tillagd i penseln
+102	) är genomskinlig  ·  Skift+B = standardpensel
+103	+ Ny
+104	, %d inte möjliga
+105	, %d inte möjliga (ingen ledig färgplats i cellen)
+106	, alla synliga lager sammanfogas och varje cell
+107	. Bilden ser likadan ut.
+108	. Ångra med Ctrl+Z.
+110	.asm, _data.asm (!byte) och .prg
+111	.bin-filer för dina egna program
+113	0  Genomskinlig (bakgrund)
+114	16 handpixlade C64-scenbilder, analyserade mönster för mönster
+115	160 × 200 pixlar, dubbelt så breda
+116	1× och 2× (expandera X/Y)
+117	2 färger vid export till C64
+118	2 skärmpixlar breda. 8×8 = exakt en färgcell.
+119	2×1 pixel
+120	3 färger
+121	3 färger: ljus → mörk
+122	3 × 7, en multicolor-cell
+123	320 × 200 pixlar
+124	3D-block
+125	4 färger
+126	4 färger: ljus → mörk
+127	4 × 8-celler: bakgrund + 3 färger
+128	4 × 8 dubbelbreda pixlar i fyra färger (bitarna behålls, som på C64) – C växlar
+129	40 × 25 celler bildar bilden på 160 × 200 pixlar.
+130	5 färger
+131	5 färger: mörk → ljus → mörk
+132	5 färger: ljus → mörk
+133	5 färger: ljus → mörk → ljus
+134	8 × 8-celler: 2 färger vardera
+135	8 × 8 pixlar i teckenfärgen
+136	8 × 8, gemener / versaler
+137	8×8-cell
+138	: klicka för att låsa / låsa upp
+140	> **På Mac:** kortkommandon använder Kommando-tangenten (visas som Cmd) och Alternativ-tangenten. För färg 2 använder du höger musknapp eller ett tvåfingersklick på styrplattan. Håller du ned Kommando eller Control medan du målar ritas en rak linje. På en styrplatta flyttar två fingrar vyn, nypning zoomar och Cmd + två fingrar zoomar också.
+144	En hires-bild kan inte sparas som Koala (multicolor). Välj .c64dp, .art, .dd, .png eller .prg.
+145	En multicolor-bild kan inte sparas som hires-fil. Välj .c64dp, .kla, .png eller .prg.
+146	Ett ritprogram för C64:ans bitmapplägen (multicolor och hires) för
+148	ACME-assemblerkälla (*.asm)
+149	ACME-program + data (.asm)
+150	ACME-program + data (.asm, .prg) …
+151	ACME-program + data …
+152	ACME-källa (*.asm)
+153	ACME-källa (.asm) …
+154	ACME-källa + rådata (*.asm)
+155	ACME-källa med sidoram (.asm) – experimentell …
+156	Om
+157	Om C64 DPainter
+158	Ovanför bilden
+159	Aktivt lager
+160	Faktisk storlek (100 %)
+161	Lägg till
+162	Lägg till en färg:
+163	Lägg till ett typsnitt
+164	Lägg till ett tomt lager ovanför det aktiva
+165	Lägg till typsnitt …
+166	Lägger till pixlarna som ändå flyttar sig i området – perfekt för vatten
+167	Justera bilden
+168	Justeringar
+170	Efter
+171	Efter "Importera" sparas bilden direkt i detta format (filnamnet efterfrågas)
+172	Efter en reparation har cellfärgerna ändrats: för över den här bilden till ritprogrammet
+173	Airbrush
+174	Airbrush (A)
+175	Alla
+176	Alla %d celler passar C64 (≤ %d färger + bakgrund)
+177	Alla %d celler passar C64 (≤ 2 färger)
+178	Alla 256 tecken efter varandra, 40 per rad, som en bild på 320 × 200
+179	Alla 256 tecken efter varandra, 40 per rad, som C64-bitmapp (hires: Art Studio, multicolor: Koala)
+180	Alla färger efter ljusstyrka
+181	Alla filer
+182	Alla lager rensade (bakgrundsfärg behållen)
+183	Alla filer som stöds
+184	Även som animation i nästa sprites
+185	Även inverterade tecken
+191	En tom teckenuppsättning
+192	Analys
+193	Vinkel
+194	Animerade färger (klick tar bort):
+195	Animation
+196	Animation exporterad: %s (%d bildrutor, %d byte)
+197	Animation: sprites %d–%d, %d° per steg – mellanslag spelar upp
+198	Ett annat tal ger andra strimmor
+199	Valfri vinkel, medurs eller moturs, även som animation (Skift+R)
+200	Lägg till sist
+201	Gäller vid upplockning och för "Använd som pensel"
+202	Verkställ
+203	Bågar
+204	Område
+205	Uppställning
+206	Uppställning av tecknen (även i menyn Tecken)
+213	Konstnär
+214	Konstnärspar
+215	Som webbversionen av Retropixels: Bayer 2×2, YUV, vanligaste färger, automatisk kontrast
+216	Högst %d målarlager (plus mallen)
+217	Högst 64 bildrutor
+219	Auto
+220	Automatisk säkerhetskopia (var 3:e minut)
+221	Automatisk säkerhetskopia misslyckades:
+222	Automatisk säkerhetskopia av
+223	Automatisk säkerhetskopia på: var 3:e minut till
+224	Auto-dithering (%s): %d pixlar ändrade
+225	Auto-dithering (experimentell)
+226	Auto-dithering av hela bilden …
+227	Auto-dithering fungerar bara i multicolor-bilder
+228	Auto-dithering … (experimentell)
+229	Automatisk kontrast
+230	Automatisk kontrast: sträck varje färgkanal
+231	Medel
+232	Axel X
+233	Axel Y
+234	Axel till mitten
+235	Fram och tillbaka
+236	Tillbaka till ROM-tecknet
+237	Tillbaka till tecknet från C64-ROM:en
+238	Tillbaka till originalbilden
+239	Tillbaka till originalbilden (områdena blir kvar)
+240	Tillbaka till bilden
+241	Tillbaka till bilden som den laddades (områdena blir kvar)
+242	Bakgrund
+243	Bakgrund $D021
+244	Bakgrund ($D021)
+245	Bakgrund ($D021, bitpar %00)
+246	Bakgrund (genomskinlig)
+247	Bakgrundsfärg ($D021)
+248	Bakgrundsfärg ($D021):
+249	Bakgrundsfärg genomskinlig
+250	Bakgrund: %s  ·  celler med alla 4 färger: %d av 1000  ·  palett: %s
+252	Säkerhetskopia sparad i
+254	Bakåt
+255	Korg
+256	Korgflätning
+259	Bayer 4×4, YUV, bästa anpassning, automatisk kontrast – lugna mönster, äkta färger
+261	Före
+262	Bakom (vägg)
+263	Under bilden
+264	Böj (handtag)
+265	Böj pensel …
+266	Böjhandtag
+267	Böj hela markeringen: dra ett handtag tvärs för att böja, längs kanten för att flytta den högsta punkten
+268	Böj: dra ett handtag – sedan "Använd som pensel" eller Verkställ
+269	Fasning
+270	Stora stenar
+271	Stort schack
+272	Stora cirklar
+273	Stora prickar
+274	Stora fjäll
+275	Stora vågor
+277	Bitmapptypsnitt
+278	Blanda
+279	Block (strikt)
+280	Blockpenna 2×2
+281	Block
+282	Block & skuggor
+283	Blå
+284	Blå (full)
+285	Blått brus
+286	Fet
+287	Ram
+288	Ram ($D020)
+289	Ramfärg ($D020):
+290	Båda
+291	Tegel
+292	Ljusstyrka
+293	Pensel
+294	Pensel %s %d (+/− ändrar storleken)
+295	Pensel som markering (för att transformera den)
+296	Penseln behåller sina egna färger
+297	Pensel laddad:
+298	Penseln markerar hela celler
+299	Pensel sparad:
+300	Penselstorlek
+301	Pensel:
+302	Pensel: %d × %d skärmpixlar
+303	Penslar
+306	C64 DPainter-typsnitt (*.c64font)
+307	C64 DPainter-projekt
+308	C64 DPainter-projekt med lager (*.c64dp)
+309	C64 DPainter-sprites (*.c64sprites)
+311	C64 ROM hög
+312	C64-grunder
+314	C64-teckenuppsättning
+315	C64-teckenuppsättning (*.64c, *.bin, *.chr)
+316	C64-teckenuppsättning, multicolor
+317	C64-kontroll
+318	C64-typsnitt gemener
+319	C64-typsnitt versaler
+320	C64-typsnitt: teckenuppsättningen versaler / grafik eller gemener
+321	C64-bild
+322	C64-program (*.prg)
+323	C64-program (.prg)
+324	C64-program (.prg) …
+325	C64-program med sidoram (.prg) – experimentell …
+328	C: växla (bitarna behålls, som på C64)
+329	CRT-förhandsvisning
+330	CRT-förhandsvisning öppnad (Skift+V stänger den)
+331	CRT-förhandsvisningsfönster
+332	CRT-förhandsvisningsfönster (Skift+V)
+333	Avbryt
+334	Kan inte öppna filen:\n
+335	Kan inte läsa fil:\n
+336	Kan inte läsa bild: %v
+337	Kan inte läsa penseln:\n
+338	Kan inte läsa filen:\n
+339	Kan inte läsa typsnittsarket:\n
+340	Kan inte läsa bilden:\n
+341	Kan inte använda den här bilden som pensel:\n
+342	Byt cellfärg
+343	Cellfärgsbytespensel
+344	Cellfärgsbytespensel: byt en färg cell för cell
+345	Cellfärger
+346	Cellfärger:
+347	Cellrutnät
+348	Cellförskjutning
+349	Cellreparation
+350	Cellreparationspensel
+351	Cellreparation: %d celler fixade
+352	Cellreparation: måla över celler med för många färger
+353	Cellbytespensel:
+354	Cell under musen
+355	Celler
+356	Celler får ha fler än 2 färger; de reduceras när du exporterar till C64.
+357	Celler som är minst halvt markerade blir fulla, de andra tomma
+358	Celler → tecken
+359	Mitten
+360	Kedja
+361	Ändra färger …
+362	Ändra bara tecknen, behåll deras färger (3)
+363	Ändra bara färgen på tecken (2)
+364	Ändrade pixlar: %d  ·  celler med nya färger: %d  ·  bakgrunden förblir %s
+365	Ändringar
+366	Ändringar visas direkt i bilden. Färgen
+367	Tecken
+368	Tecken
+369	Tecken $%02X   ·   %s   ·   %s
+370	Teckenfärg
+371	Teckenfärg (0–7)
+372	Teckenrutnät och ordning …
+373	Teckenhöjd
+374	Bara tecken
+375	Teckenuppsättning
+376	Teckenuppsättning från %s: %d tecken – Arkiv "Exportera bild" sparar även kartan
+377	Teckenuppsättningar (*.c64font, *.bin, *.64c)
+378	Teckenbredd
+379	Tecken
+380	Tecken 128–255 blir de inverterade tecknen 0–127
+381	Tecken som skiljer sig med högst så många pixlar blir ett
+382	Schack
+383	Schack 2×2
+384	Schack 4×4
+385	Schack 8
+386	Schackbräde 1/2
+387	Vinklar
+388	Välj automatiskt
+389	Välj mapp
+390	Välj övertoning …
+391	Välj palett (%d paletter)
+392	Välj palett …
+393	Välj mappen för dina mönster (används av alla dina bilder)
+394	Välj arbetsmappen
+395	Välj …
+396	Krom
+397	Cirkel
+398	Cirkel (C) / fylld (Skift+C)
+399	Klassisk 25/50/75 %
+400	Klassisk 5×7
+401	Klassisk färgcykling: färgerna löper genom en kedja
+402	Städa
+403	Städa bort oanvända cellfärger
+404	Rensa
+405	Rensa:
+406	Rensa aktivt lager
+407	Rensa lista
+408	Rensa bild
+409	Rensa sidoram
+410	Rensa masken
+411	Rensa, invertera, spegla, kopiera och klistra in gäller alla valda tecken.
+412	Klicka på en cell och skriv (6)
+413	Klicka på en plats för att välja dess sprite.
+414	Klicka på ett tillstånd för att gå tillbaka (eller framåt) till det. Grått: ångrade steg som du kan göra om.
+415	Klicka och skriv – Enter eller Esc avslutar
+416	Klicka i ett område för att fylla det från den punkten. Klicka och dra för att bestämma riktning och bredd.
+417	Klicka i ett område: övertoningen börjar vid klickpunkten. Klicka och dra: dragningen bestämmer riktning och bredd.
+418	Klicka eller dra: välj det synliga området
+419	Klicka eller dra: enstaka penselduttar  ·  Ctrl = rak linje
+420	Klicka för att fälla ihop den här delen
+421	Klicka för att visa den här delen
+422	Klicka, och klicka sedan på spriten för den här platsen i listan ovan
+423	Klick: fyll ett område med samma färg (med mönster)
+424	Klick: fyll ett område med övertoningen från den punkten  ·  dra: riktning och bredd  ·  Skift+F: välj övertoning
+425	Klick: måla på det här lagret
+426	Klick: välj en färg (vänster = färg 1, höger = färg 2)
+427	Klick: sätt till färg 1 (högerklick: färg 2). Alla dess pixlar ändras med.
+428	Klick: området med de animerade färgerna (eller en färg) · Alt tar bort
+429	Klick fäster mot sprite-rutnätet (24×21)
+430	Urklippet är tomt
+431	Stäng
+432	Stäng PETSCII-editorn
+433	Stäng färgcykling
+434	Stäng typsnittseditorn
+435	Stäng sprite-editorn
+436	Moln
+437	Klusterprickar
+439	Grova prickar
+440	Kol %2d  Rad %2d   $%02X  %s
+441	Färg
+442	Färg %d av %d (ljus → mörk) – klicka och välj sedan en färg till höger
+443	Färg %d: %d %s
+444	Färg (A = automatisk, inverterad)
+445	Färg 1:
+446	Färg 1: %s · Färg 2: %s
+447	Färg 2
+448	Färg 2:
+449	Färg-RAM $D800
+450	Färgkedja
+451	Färgkonflikt (cell full)
+452	Färgcykling
+453	Hjälp för färgcykling
+454	Färgcyklingsprojekt (*.d64cc)
+455	Färgcykling fungerar med multicolor-bilder. Byt bilden till multicolor (Arkiv → Ny, eller importera som multicolor) – eller ladda en Koala-bild i färgcyklingsfönstret.
+456	Färgcykling …
+457	Färgmatchning
+458	Färgmatchning:
+459	Pipett

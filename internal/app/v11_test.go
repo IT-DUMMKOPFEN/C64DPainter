@@ -11,6 +11,7 @@ import (
 
 	"c64dpainter/internal/c64"
 	"c64dpainter/internal/gfx"
+	"c64dpainter/internal/typo"
 )
 
 func TestLayersUIAndFreeExport(t *testing.T) {
@@ -400,5 +401,259 @@ func TestImportIntoFormat(t *testing.T) {
 		if _, err := os.Stat(filepath.Join(h.dir, f)); err != nil {
 			t.Fatalf("%s missing", f)
 		}
+	}
+}
+
+func menuAction(t *testing.T, menus []*Menu, prefix string) func() {
+	t.Helper()
+	for _, mn := range menus {
+		for _, it := range mn.Items {
+			if strings.HasPrefix(it.Label, prefix) && it.Action != nil {
+				return it.Action
+			}
+		}
+	}
+	t.Fatalf("no menu item %q", prefix)
+	return nil
+}
+
+func TestEditorShellAndRotate(t *testing.T) {
+	a, _ := setup(t)
+	a.Resize(1280, 800)
+	a.openSprites()
+	e := a.spr
+	step(a)
+	// tool icon: the line is the second icon of the first row
+	L := a.edLayout()
+	tclick(a, L.tools.X+5+31+15, L.tools.Y+6+13, 0)
+	step(a)
+	if e.tool != sprLine {
+		t.Fatalf("tool icon: %d", e.tool)
+	}
+	// fold the first section of the left panel
+	tclick(a, L.left.X+60, L.left.Y+12, 0)
+	step(a)
+	if !a.collapsed["spr.Sprite"] {
+		t.Fatal("section did not fold")
+	}
+	// the menu bar opens and shows the editor's menus
+	a.menuOpen = 1
+	step(a)
+	if a.menuOpen != 1 {
+		t.Fatal("menu closed")
+	}
+	a.in.Keys = append(a.in.Keys, KeyEvent{Key: KeyEsc})
+	step(a)
+	if a.menuOpen != -1 || !e.open {
+		t.Fatal("Esc should close the menu, not the editor")
+	}
+	// rotate via the menu
+	s := e.sp()
+	for y := 2; y < 19; y++ {
+		s.Set(6, y, 1)
+	}
+	menuAction(t, a.sprMenus(), "Rotate")()
+	step(a)
+	d, ok := a.modal.(*sprRotateDialog)
+	if !ok {
+		t.Fatal("rotate dialog")
+	}
+	d.deg, d.cw, d.anim = 90, true, true
+	d.steps = d.fullTurn(e)
+	if d.steps != 3 {
+		t.Fatalf("full turn at 90°: %d steps", d.steps)
+	}
+	step(a)
+	d.apply(a)
+	a.closeModal(false)
+	b := e.bank
+	if len(b.Sprites) != 4 || b.AnimFrom != 0 || b.AnimTo != 3 {
+		t.Fatalf("animation: %d sprites, %d–%d", len(b.Sprites), b.AnimFrom, b.AnimTo)
+	}
+	// step 2 (180°) is the line again, step 1 is horizontal
+	if b.Sprites[1].Get(6, 3) != 0 {
+		t.Fatal("step 1 not turned")
+	}
+	e.doUndo()
+	if len(e.bank.Sprites) != 1 {
+		t.Fatal("undo of the animation")
+	}
+	// single rotation, counter-clockwise
+	a.sprOpenRotate()
+	d = a.modal.(*sprRotateDialog)
+	if d.deg != 90 {
+		t.Fatal("last angle not kept")
+	}
+	d.cw, d.anim = false, false
+	d.apply(a)
+	a.closeModal(false)
+	if len(e.bank.Sprites) != 1 || e.sp().Get(6, 3) != 0 {
+		t.Fatal("single rotation")
+	}
+	a.closeSprites()
+	// the other two editors draw with their menus
+	a.openFontEditor()
+	a.menuOpen = 0
+	step(a)
+	a.menuOpen = -1
+	menuAction(t, a.fntMenus(), "Flip left")()
+	a.closeFontEditor()
+	a.openPetscii()
+	a.menuOpen = 3
+	step(a)
+	a.menuOpen = -1
+	menuAction(t, a.petMenus(), "Sorted by shape")()
+	if a.pet.arrange != 1 {
+		t.Fatal("arrangement from the menu")
+	}
+	step(a)
+	a.closePetscii()
+	step(a)
+	if a.curMenus != nil || a.menuTitle != "" {
+		t.Fatal("editor menus left behind")
+	}
+}
+
+func TestTextEffects(t *testing.T) {
+	a, _ := setup(t)
+	// a 4 × 8 block of text in multicolor pixels
+	r := &typo.Raster{W: 4, H: 8, Pix: make([]int8, 32), Lines: [][2]int{{0, 7}}}
+	for i := range r.Pix {
+		r.Pix[i] = 1
+	}
+	count := func(b *CustomBrush, c int8) int {
+		n := 0
+		for _, v := range b.Pix {
+			if v == c {
+				n++
+			}
+		}
+		return n
+	}
+	st := baseStyle()
+	st.Fill = solid(1)
+	b := renderTextFX(r, st, 2)
+	if b.W != 4 || b.H != 8 || count(b, 1) != 32 {
+		t.Fatalf("plain: %d × %d", b.W, b.H)
+	}
+	// outline 1 px with a gap of 1: a transparent ring between
+	st.Out1, st.Out1Gap, st.Out1Width, st.Square = solid(0), 1, 1, true
+	b = renderTextFX(r, st, 2)
+	if b.H != 12 || b.Pix[1*b.W+b.W/2] != -1 || b.Pix[2*b.W+b.W/2] != 1 || count(b, 0) == 0 {
+		t.Fatalf("outline with gap: %d × %d", b.W, b.H)
+	}
+	// inline: the edge of the text in another color
+	st = baseStyle()
+	st.Inline, st.InGap, st.InWidth = solid(7), 0, 1
+	b = renderTextFX(r, st, 2)
+	if b.Pix[0] != 7 || b.Pix[3*b.W+1] != 1 {
+		t.Fatalf("inline: edge %d, middle %d", b.Pix[0], b.Pix[3*b.W+1])
+	}
+	// drop shadow straight down by 2 rows
+	st = baseStyle()
+	st.Shadow, st.ShType, st.ShAngle, st.ShDist = solid(11), 0, 90, 2
+	b = renderTextFX(r, st, 2)
+	if b.H != 10 || b.Pix[9*b.W] != 11 || b.Pix[7*b.W] != 1 {
+		t.Fatalf("drop shadow: %d × %d", b.W, b.H)
+	}
+	// long shadow fading from blue to black along its length
+	st.ShType, st.ShDist, st.Shadow = 1, 6, fade(6, 0, 0)
+	b = renderTextFX(r, st, 2)
+	if b.H != 14 || b.Pix[8*b.W] != 6 || b.Pix[13*b.W] != 0 {
+		t.Fatalf("long shadow: near %d far %d", b.Pix[8*b.W], b.Pix[13*b.W])
+	}
+	// perspective shadow on the floor: below the text, leaning right
+	st.ShType, st.ShDist, st.ShSlant, st.Shadow = 2, 100, 100, solid(12)
+	b = renderTextFX(r, st, 2)
+	if b.H < 14 || b.W <= 4 || count(b, 12) == 0 {
+		t.Fatalf("perspective: %d × %d", b.W, b.H)
+	}
+	// density 50 % with Bayer: about half of the pixels
+	st = baseStyle()
+	st.Fill.Amount, st.Fill.Method = 50, 3
+	b = renderTextFX(r, st, 2)
+	if n := count(b, 1); n < 12 || n > 20 {
+		t.Fatalf("density 50 %%: %d of 32", n)
+	}
+	// every built-in style renders
+	tt, _ := typo.BundledTTF("Jersey15-Regular")
+	r2 := a.textRaster("Logo", tt.Font(27))
+	for _, ns := range builtinTextStyles {
+		if renderTextFX(r2, ns.Style, 2) == nil || renderTextFX(r2, ns.Style, 1) == nil {
+			t.Fatalf("style %s", ns.Name)
+		}
+	}
+}
+
+func TestTextCheckFitSnap(t *testing.T) {
+	a, _ := setup(t)
+	// 4 × 8 = one cell with five colors
+	b := &CustomBrush{W: 4, H: 8, Pix: make([]int8, 32)}
+	for i := range b.Pix {
+		b.Pix[i] = int8(1 + i%5)
+	}
+	a.set.Text.CellX, a.set.Text.CellY = 0, 0
+	bad, n := a.textCheckCells(b)
+	if n != 1 || len(bad) != 1 {
+		t.Fatalf("check: %d cells, %d bad", n, len(bad))
+	}
+	a.textFitCells(b)
+	if bad, _ := a.textCheckCells(b); len(bad) != 0 {
+		t.Fatal("fit did not reduce the colors")
+	}
+	// with an offset of 2 the brush spans two cells across
+	a.set.Text.CellX = 2
+	if _, n := a.textCheckCells(b); n != 2 {
+		t.Fatalf("offset: %d cells", n)
+	}
+	// snapping: the brush's top left lands on the grid + offset
+	a.set.Text.CellX, a.set.Text.CellY = 1, 0
+	a.useBrush(b, true, "")
+	a.textSnapBrush = b
+	px, py := a.snapTextBrush(37, 21)
+	x0, y0 := px-b.W/2, py-b.H/2
+	if (x0-1)%4 != 0 || y0%8 != 0 {
+		t.Fatalf("snap: top left %d,%d", x0, y0)
+	}
+}
+
+func TestTextFontsAndSettings(t *testing.T) {
+	a, h := setup(t)
+	// settings of 1.0 move to the new ones
+	a.set.Text = TextSettings{Font: 1, Effect: 2, Last: "Hi"}
+	a.set.Text.clamp(7, 0)
+	s := a.set.Text
+	if s.FontKey != "rom-tall" || s.Shape != 1 || !s.Style.Out1.On || s.Style.Out1.C1 != 0 {
+		t.Fatalf("migration: %+v", s)
+	}
+	// every font of the list loads
+	for _, e := range a.textFontEntries() {
+		if _, err := a.textFont(e.key); err != nil {
+			t.Fatalf("%s: %v", e.key, err)
+		}
+	}
+	// add a TrueType file and a character set
+	h.open = filepath.Join(h.dir, "f.ttf")
+	src, _ := os.ReadFile("../typo/fonts/Silkscreen-Regular.ttf")
+	os.WriteFile(h.open, src, 0o644)
+	got := ""
+	a.addTextFont(func(k string) { got = k })
+	if got != "user:"+h.open || len(a.set.Text.Fonts) != 1 || a.set.Text.Fonts[0].Kind != "ttf" {
+		t.Fatalf("ttf: %q %+v", got, a.set.Text.Fonts)
+	}
+	h.open = filepath.Join(h.dir, "set.64c")
+	os.WriteFile(h.open, append([]byte{0, 0x30}, c64.CharsetUpper...), 0o644)
+	a.addTextFont(func(k string) { got = k })
+	if f, err := a.textFont(got); err != nil || f.Glyph('A') == nil {
+		t.Fatalf("charset: %v", err)
+	}
+	// the dialog draws with every font
+	a.openTextDialog()
+	for _, e := range a.textFontEntries() {
+		a.set.Text.FontKey = e.key
+		step(a)
+	}
+	if d := a.modal.(*textDialog); d.brush == nil {
+		t.Fatal("no brush")
 	}
 }

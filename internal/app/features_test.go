@@ -465,12 +465,20 @@ func TestTextBrush(t *testing.T) {
 	}
 	a.KeyDown(KeyBackspace, Mods{})
 	step(a)
-	for f := 0; f < 3; f++ {
+	for _, key := range []string{"rom", "rom-tall", "narrow", "tiny", "classic", "ttf:PressStart2P-Regular"} {
 		for e := 0; e < 3; e++ {
-			a.set.Text.Font, a.set.Text.Effect = f, e
-			b := d.brush(a)
-			if b == nil || b.W < 10 {
-				t.Fatalf("font %d effect %d: no brush", f, e)
+			a.set.Text.FontKey = key
+			st := baseStyle()
+			switch e {
+			case 1:
+				st.Shadow = solid(0)
+			case 2:
+				st.Out1 = solid(0)
+			}
+			a.set.Text.Style = st
+			b := d.build(a)
+			if b == nil || b.W < 6 {
+				t.Fatalf("font %s effect %d: no brush", key, e)
 			}
 			colors := map[int8]bool{}
 			for _, v := range b.Pix {
@@ -479,17 +487,20 @@ func TestTextBrush(t *testing.T) {
 				}
 			}
 			if e == 0 && len(colors) != 1 || e > 0 && len(colors) != 2 {
-				t.Fatalf("font %d effect %d: %d colors", f, e, len(colors))
+				t.Fatalf("font %s effect %d: %d colors", key, e, len(colors))
 			}
 		}
 	}
-	a.set.Text.Font, a.set.Text.Effect = 0, 1
+	a.set.Text.FontKey, a.set.Text.Shape = "rom", 1
+	a.set.Text.Style = baseStyle()
+	a.set.Text.Style.Shadow = solid(0)
+	a.set.Text.Style.ShDist, a.set.Text.Style.ShAngle = 1, 45
 	a.KeyDown(KeyEnter, Mods{})
 	step(a)
 	if a.modal != nil || a.brushShape != BrushCustom || a.set.Text.Last != "Hi 64" {
 		t.Fatal("Enter uses the text as brush")
 	}
-	if a.custom.W != 5*8+2 || a.custom.H != 10 {
+	if a.custom.W < 38 || a.custom.W > 41 || a.custom.H != 8 {
 		t.Fatalf("wide font size: %d×%d", a.custom.W, a.custom.H)
 	}
 }

@@ -1,0 +1,23 @@
+C64 Intro Generator for macOS (Apple silicon / M chips, macOS 11 or newer)
+Created by IT-Dummköpfen · free for private use · a tool from C64 DPainter
+
+1. Drag "C64 Intro Generator.app" into your Applications folder.
+2. The app is not notarized by Apple, so macOS blocks it the first time.
+   Open Terminal and run this once:
+
+       xattr -cr "/Applications/C64 Intro Generator.app"
+
+   Then start the app normally.
+
+   Alternative without Terminal: try to open the app, then go to
+   System Settings > Privacy & Security, scroll down and click "Open Anyway".
+
+What it does
+- Open a logo: Koala (.kla), Art Studio (.art) or a PNG of 320 x 200.
+  It becomes a character set (up to 40 x 12 characters).
+- Type the scroll text, choose font, raster bars and a SID tune (1x speed).
+- The preview runs the real C64 program in a built-in emulator (no sound).
+- Save the intro as .prg (LOAD"…",8,1 and RUN) or as ACME source.
+  The space key ends the intro on the C64.
+
+Please test intros in VICE or on a real C64 before you publish them.

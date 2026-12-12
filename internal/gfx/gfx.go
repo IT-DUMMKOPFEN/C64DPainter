@@ -207,6 +207,9 @@ const HeartRed uint32 = 0xE02030
 
 // Text zeichnet s mit Oberkante bei y. Gibt die Breite zurück.
 func (m *Image) Text(f *font.Face, x, y int, s string, c uint32) int {
+	if font.Tr != nil {
+		s = font.Tr(s)
+	}
 	ox := x
 	base := y + f.Ascent
 	col := c
@@ -267,14 +270,17 @@ func (m *Image) TextR(f *font.Face, r Rect, s string, c uint32) {
 
 // Elide kürzt einen Text mit „…“ auf maximale Breite.
 func Elide(f *font.Face, s string, w int) string {
-	if f.Width(s) <= w {
+	if font.Tr != nil {
+		s = font.Tr(s)
+	}
+	if f.WidthRaw(s) <= w {
 		return s
 	}
 	rs := []rune(s)
 	for len(rs) > 0 {
 		rs = rs[:len(rs)-1]
 		t := string(rs) + "…"
-		if f.Width(t) <= w {
+		if f.WidthRaw(t) <= w {
 			return t
 		}
 	}
@@ -298,4 +304,29 @@ func abs(a int) int {
 		return -a
 	}
 	return a
+}
+
+// FrameA draws a frame with transparency a (0..256).
+func (m *Image) FrameA(r Rect, c uint32, a int) {
+	if r.W <= 0 || r.H <= 0 {
+		return
+	}
+	m.FillA(Rect{X: r.X, Y: r.Y, W: r.W, H: 1}, c, a)
+	if r.H > 1 {
+		m.FillA(Rect{X: r.X, Y: r.Bottom() - 1, W: r.W, H: 1}, c, a)
+	}
+	if r.H > 2 {
+		m.FillA(Rect{X: r.X, Y: r.Y + 1, W: 1, H: r.H - 2}, c, a)
+		if r.W > 1 {
+			m.FillA(Rect{X: r.Right() - 1, Y: r.Y + 1, W: 1, H: r.H - 2}, c, a)
+		}
+	}
+}
+
+// Blit copies an image to (x, y), clipped.
+func (m *Image) Blit(src *Image, x, y int) {
+	r := Rect{X: x, Y: y, W: src.W, H: src.H}.Intersect(m.Clip)
+	for yy := r.Y; yy < r.Bottom(); yy++ {
+		copy(m.Pix[yy*m.W+r.X:yy*m.W+r.Right()], src.Pix[(yy-y)*src.W+r.X-x:])
+	}
 }

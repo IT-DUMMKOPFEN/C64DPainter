@@ -821,6 +821,18 @@ func setDPIAware() {
 }
 
 func main() {
+	if len(os.Args) > 1 && (os.Args[1] == "--flipperj" || os.Args[1] == "--mufflon") {
+		// the FlipperJ command line: write into the console it was started from
+		kernel32.NewProc("AttachConsole").Call(^uintptr(0)) // ATTACH_PARENT_PROCESS
+		out := os.Stdout
+		if f, err := os.OpenFile("CONOUT$", os.O_WRONLY, 0); err == nil {
+			out = f
+		}
+		if os.Args[1] == "--mufflon" {
+			os.Exit(app.MufflonCLI(os.Args[2:], out))
+		}
+		os.Exit(app.FlipperJCLI(os.Args[2:], out))
+	}
 	runtime.LockOSThread()
 	setDPIAware()
 	hInst, _, _ = pGetModuleHandleW.Call(0)

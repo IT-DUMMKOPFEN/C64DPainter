@@ -19,6 +19,7 @@ type toolBtn struct {
 	action     func()
 	active     func() bool
 	right      func()
+	newRow     bool // starts a new row (buttons that belong together stand side by side)
 }
 
 func (a *App) toolButtons() []toolBtn {
@@ -27,32 +28,31 @@ func (a *App) toolButtons() []toolBtn {
 		{id: "t_draw", icon: "draw", tool: ToolDraw, alt2: -1, tip: "Freehand (D)"},
 		{id: "t_line", icon: "line", tool: ToolLine, alt2: -1, tip: "Line (V)"},
 		{id: "t_curve", icon: "curve", tool: ToolCurve, alt2: -1, tip: "Curve (Q)"},
-		{id: "t_fill", icon: "fill", tool: ToolFill, alt2: -1, tip: "Fill (F)"},
-		{id: "t_spray", icon: "spray", tool: ToolSpray, alt2: -1, tip: "Airbrush (A)"},
-		{id: "t_dith", icon: "dither", tool: ToolDither, alt2: -1, tip: "Dither brush, experimental (Shift+D) · right-click: Auto dither", right: func() { a.setTool(ToolDither); a.later(a.openAutoDither) }},
-		{id: "t_smear", icon: "smear", tool: ToolSmear, alt2: -1, tip: "Smear (Shift+S)"},
-		{id: "t_erase", icon: "eraser", tool: ToolErase, alt2: -1, tip: "Eraser (W) – makes the active layer transparent"},
-		{id: "t_shade", icon: "shade", tool: ToolShade, alt2: -1, tip: "Shade (Shift+W): left = lighten, right = darken"},
-		{id: "t_grad", icon: "gradient", tool: ToolGradient, alt2: -1, tip: "Gradient fill (Shift+F) – opens the gradient window",
-			action: func() { a.later(a.openGradientDialog) }, right: func() { a.setTool(ToolGradient); a.later(a.openGradientDialog) }},
 		{id: "t_rect", icon: "rect", alt: "rectf", tool: ToolRect, alt2: ToolRectF, tip: "Rectangle (R) / filled (Shift+R)"},
+		{id: "t_sq", icon: "square", alt: "squaref", tool: ToolSquare, alt2: ToolSquareF, tip: "Square (N) / filled (Shift+N)"},
 		{id: "t_circ", icon: "circle", alt: "circlef", tool: ToolCircle, alt2: ToolCircleF, tip: "Circle (C) / filled (Shift+C)"},
 		{id: "t_ell", icon: "ellipse", alt: "ellipsef", tool: ToolEllipse, alt2: ToolEllipseF, tip: "Ellipse (E) / filled (Shift+E)"},
-		{id: "t_sq", icon: "square", alt: "squaref", tool: ToolSquare, alt2: ToolSquareF, tip: "Square (N) / filled (Shift+N)"},
 		{id: "t_tri", icon: "triangle", alt: "trianglef", tool: ToolTriangle, alt2: ToolTriangleF, tip: "Triangle (I) / filled (Shift+I)"},
 		{id: "t_hex", icon: "hexagon", alt: "hexagonf", tool: ToolHexagon, alt2: ToolHexagonF, tip: "Hexagon (O) / filled (Shift+O)"},
 		{id: "t_star", icon: "star", alt: "starf", tool: ToolStar, alt2: ToolStarF, tip: "Star (L) / filled (Shift+L)"},
-		{id: "t_sel", icon: "select", tool: ToolSelect, alt2: -1, tip: "Select (B)"},
-		{id: "t_pick", icon: "picker", tool: ToolPicker, alt2: -1, tip: "Color picker (,) – also Alt+click"},
-		{id: "t_hand", icon: "hand", tool: ToolHand, alt2: -1, tip: "Pan view (hold Space)"},
+		{id: "t_erase", icon: "eraser", tool: ToolErase, alt2: -1, tip: "Eraser (W) – makes the active layer transparent"},
+		{id: "t_fill", icon: "fill", tool: ToolFill, alt2: -1, tip: "Fill (F)"},
+		{id: "t_grad", icon: "gradient", tool: ToolGradient, alt2: -1, tip: "Gradient fill (Shift+F) – opens the gradient window",
+			action: func() { a.later(a.openGradientDialog) }, right: func() { a.setTool(ToolGradient); a.later(a.openGradientDialog) }},
+		{id: "t_spray", icon: "spray", tool: ToolSpray, alt2: -1, tip: "Airbrush (A)"},
+		{id: "t_dith", icon: "dither", tool: ToolDither, alt2: -1, tip: "Dither brush, experimental (Shift+D) · right-click: Auto dither", right: func() { a.setTool(ToolDither); a.later(a.openAutoDither) }},
+		{id: "t_smear", icon: "smear", tool: ToolSmear, alt2: -1, tip: "Smear (Shift+S)"},
+		{id: "t_shade", icon: "shade", tool: ToolShade, alt2: -1, tip: "Shade (Shift+W): left = lighten, right = darken"},
+		{id: "t_repair", icon: "repair", tool: ToolRepair, alt2: -1, tip: "Cell repair: paint over cells with too many colors"},
 		{id: "t_cswap", icon: "cellswap", tool: -1, alt2: -1, tip: "Cell color swap brush: swap a color cell by cell",
 			action: func() { a.later(func() { a.openSwapDialog(true) }) }, active: func() bool { return a.tool == ToolCellSwap }},
+		{id: "t_sel", icon: "select", tool: ToolSelect, alt2: -1, tip: "Select (B)"},
+		{id: "t_pick", icon: "picker", tool: ToolPicker, alt2: -1, tip: "Color picker (,) – also Alt+click"},
 		{id: "t_text", icon: "text", tool: -1, alt2: -1, tip: "Text: write text in multicolor pixels as brush",
 			action: func() { a.later(a.openTextDialog) }},
 		{id: "t_stamp", icon: "stamp", tool: -1, alt2: -1, tip: "My brushes: your saved brushes",
 			action: func() { a.later(a.openStamps) }},
-		{id: "t_sym", icon: "symmetry", tool: -1, alt2: -1, tip: "Symmetry on/off (Shift+X): paint mirrored",
-			action: a.toggleSymmetry, active: func() bool { return a.set.Sym.On }},
+		{id: "t_hand", icon: "hand", tool: ToolHand, alt2: -1, tip: "Pan view (hold Space)"},
 		{id: "t_crt", icon: "crt", tool: -1, alt2: -1, tip: "CRT preview window (Shift+V)",
 			action: a.toggleCRT, active: func() bool { return a.crt.open }},
 		{id: "t_grid", icon: "grid", tool: -1, alt2: -1, tip: "Grid on/off (G) · right-click: settings",
@@ -65,11 +65,26 @@ func (a *App) toolButtons() []toolBtn {
 					a.tpl.visible = !a.tpl.visible
 				}
 			}, active: func() bool { return a.tpl.src != nil && a.tpl.visible }, right: func() { a.later(a.loadTemplateDialog) }},
-		{id: "t_zin", icon: "zoomin", tool: -1, alt2: -1, tip: "Zoom in (>) · mouse wheel", action: func() { a.zoomStep(1, -1, -1) }},
+		{id: "t_sym", icon: "symmetry", tool: -1, alt2: -1, tip: "Symmetry on/off (Shift+X): paint mirrored",
+			action: a.toggleSymmetry, active: func() bool { return a.set.Sym.On }},
+		{id: "t_zin", newRow: true, icon: "zoomin", tool: -1, alt2: -1, tip: "Zoom in (>) · mouse wheel", action: func() { a.zoomStep(1, -1, -1) }},
 		{id: "t_zout", icon: "zoomout", tool: -1, alt2: -1, tip: "Zoom out (<) · right-click: fit", action: func() { a.zoomStep(-1, -1, -1) }, right: a.zoomFit},
 		{id: "t_undo", icon: "undo", tool: -1, alt2: -1, tip: "Undo (U, Ctrl+Z)", action: a.undo},
 		{id: "t_redo", icon: "redo", tool: -1, alt2: -1, tip: "Redo (Shift+U, Ctrl+Y)", action: a.redo},
 	}
+}
+
+// toolSlot: the place of button i in the two columns of the toolbox (i = len gives the number of places).
+// Buttons that belong together (line/curve, circle/ellipse, zoom in/out, undo/redo …) stand side by side.
+func toolSlot(tbs []toolBtn, i int) int {
+	s := 0
+	for k := 0; k < len(tbs) && k < i; k++ {
+		s++
+		if k+1 < len(tbs) && tbs[k+1].newRow && s%2 == 1 {
+			s++
+		}
+	}
+	return s
 }
 
 var brushPresets = []struct{ shape, size int }{
@@ -138,17 +153,18 @@ func (a *App) drawToolbox() {
 	}
 	y += ((len(brushPresets)+3)/4)*15 + 4
 	// Werkzeuge (flatter buttons when the window is low)
-	rows := (len(a.toolButtons()) + 1) / 2
+	tbs := a.toolButtons()
+	rows := (toolSlot(tbs, len(tbs)) + 1) / 2
 	tbh := bh
 	if free := r.Bottom() - y - 8 - 40 - 8*16 - 6; rows*(tbh+1) > free {
 		tbh = clampI(free/rows-1, 18, bh)
 	}
-	for i, tb := range a.toolButtons() {
-		br := gfx.Rect{X: x0 + (i%2)*(bw+1), Y: y + (i/2)*(tbh+1), W: bw, H: tbh}
+	for i, tb := range tbs {
+		s := toolSlot(tbs, i)
+		br := gfx.Rect{X: x0 + (s%2)*(bw+1), Y: y + (s/2)*(tbh+1), W: bw, H: tbh}
 		a.toolButton(tb, br)
 	}
-	n := len(a.toolButtons())
-	y += ((n+1)/2)*(tbh+1) + 8
+	y += rows*(tbh+1) + 8
 	// Farbanzeige: Farbe 1 / Farbe 2
 	cr := gfx.Rect{X: x0, Y: y, W: 61, H: 34}
 	m.Fill(cr, th.PanelAlt)
@@ -297,6 +313,8 @@ func (a *App) drawPanel() {
 	y := r.Y - a.panelScroll
 	x := r.X + 10
 	w := r.W - 22
+	y = a.panelModes(x, y, w)
+	y = a.panelAnim(x, y, w)
 	if a.tool == ToolSelect {
 		y = a.panelSelectTool(x, y, w)
 	}
@@ -458,6 +476,19 @@ func (a *App) panelBrush(x, y, w int) int {
 	if !a.hires() {
 		a.set.AspectBrush = u.Checkbox("baspect", gfx.Rect{X: x, Y: y, W: w, H: 20}, "Round on screen (2:1)", a.set.AspectBrush)
 		u.Tip("baspect", gfx.Rect{X: x, Y: y, W: w, H: 20}, "Multicolor pixels are twice as wide as high")
+		y += 24
+	}
+	if aaTool(a.tool) {
+		r := gfx.Rect{X: x, Y: y, W: w, H: 20}
+		if v := u.Checkbox("bantialias", r, "Antialias (smooth edges)", a.set.Paint.Antialias); v != a.set.Paint.Antialias {
+			a.set.Paint.Antialias = v
+			a.saveSettings()
+		}
+		tip := "Smooths the edges: the pixels next to the line get colors between the drawing color and the background (only colors that fit into the cell)"
+		if a.pattern > 0 || (a.brushShape == BrushCustom && a.custom != nil && a.customOwnColor) {
+			tip = "Antialias is not used with a pattern or a brush with its own colors"
+		}
+		u.Tip("bantialias", r, tip)
 		y += 24
 	}
 	if a.tool == ToolSpray {
@@ -766,6 +797,17 @@ func (a *App) panelSelectTool(x, y, w int) int {
 	if a.collapsed["Select tool"] {
 		return y
 	}
+	bw := (w - 8) / 3
+	for i, n := range []string{"Rectangle", "Lasso", "Wand"} {
+		br := gfx.Rect{X: x + i*(bw+4), Y: y, W: bw, H: 22}
+		if u.ButtonEx("st_shape"+itoa(i), br, n, a.set.SelShape == i, true) {
+			a.set.SelShape = i
+			a.saveSettings()
+		}
+	}
+	u.Tip("st_shape1", gfx.Rect{X: x + bw + 4, Y: y, W: bw, H: 22}, "Lasso: draw around the area")
+	u.Tip("st_shape2", gfx.Rect{X: x + 2*(bw+4), Y: y, W: bw, H: 22}, "Magic wand: click an area of one color (Shift: every pixel of that color)")
+	y += 28
 	r := gfx.Rect{X: x, Y: y, W: w, H: 20}
 	if on := u.Checkbox("st_snap", r, "Snap to grid", a.set.SelSnap); on != a.set.SelSnap {
 		a.set.SelSnap = on

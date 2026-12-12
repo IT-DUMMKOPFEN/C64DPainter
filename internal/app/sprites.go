@@ -65,13 +65,20 @@ type sprEditor struct {
 	canvas  gfx.Rect
 	z       int // hires pixel size
 	hx, hy  int // hovered pixel, -1 = none
+	// last rotation
+	rotDeg int
+	rotCW  bool
+	// sprite group (1.2)
+	groupView   bool
+	pickSlot    int
+	groupBefore *c64.SpriteBank
 }
 
 func (a *App) openSprites() {
 	a.commitOrCancelForHistory()
 	a.menuOpen = -1
 	if a.spr == nil {
-		a.spr = &sprEditor{bank: c64.NewSpriteBank(), slot: 1, grid: true, overlay: 1}
+		a.spr = &sprEditor{bank: c64.NewSpriteBank(), slot: 1, grid: true, overlay: 1, pickSlot: -1}
 	}
 	a.spr.open = true
 	a.setStatus("Sprite editor")
@@ -217,7 +224,9 @@ func (a *App) sprKeys() {
 			e.tool = sprPencil
 		case 'l', 'L':
 			e.tool = sprLine
-		case 'r', 'R':
+		case 'R':
+			a.later(a.sprOpenRotate)
+		case 'r':
 			e.tool = sprRect
 		case 'b', 'B':
 			e.tool = sprBox
@@ -379,53 +388,6 @@ func (a *App) sprCanvasInput() {
 
 // --- drawing -----------------------------------------------------------------------
 
-func (a *App) sprFrame() {
-	e := a.spr
-	a.toolFrameStart(a.sprKeys)
-	if !e.open {
-		return
-	}
-	a.ui.blocked = a.modal != nil
-	e.cur = clampI(e.cur, 0, len(e.bank.Sprites)-1)
-	if !e.slotOK(e.slot) {
-		e.slot = 1
-	}
-	m := a.img
-	m.Fill(gfx.Rect{X: 0, Y: 0, W: a.W, H: a.H}, a.th.Bg)
-	area := gfx.Rect{X: toolLeftW + 10, Y: toolTopH + 10, W: a.W - toolLeftW - toolRightW - 20, H: a.H - toolTopH - toolStatusH - 20}
-	prevH := 170
-	ca := gfx.Rect{X: area.X, Y: area.Y, W: area.W, H: area.H - prevH - 10}
-	e.z = max(2, min(ca.W/c64.SpriteW, ca.H/c64.SpriteH))
-	e.canvas = gfx.Rect{X: ca.X + (ca.W-c64.SpriteW*e.z)/2, Y: ca.Y + (ca.H-c64.SpriteH*e.z)/2, W: c64.SpriteW * e.z, H: c64.SpriteH * e.z}
-	a.sprCanvasInput()
-	a.sprDrawCanvas()
-	a.sprDrawPreview(gfx.Rect{X: area.X, Y: area.Bottom() - prevH, W: area.W, H: prevH})
-	a.toolTopBar("Sprite editor", []toolButton{
-		{"sp_new", "New", "Empty sprite bank", a.sprNew},
-		{"sp_imp", "Import …", "Take sprites from the multicolor picture or a 320 × 200 image", a.sprOpenImport},
-		{"sp_open", "Open …", "Open a sprite project (.c64sprites) – Ctrl+O", a.sprOpen},
-		{"sp_save", "Save …", "Save the sprite project (.c64sprites) – Ctrl+S", a.sprSave},
-		{},
-		{"sp_asm", "Export ASM …", "Source code for the ACME assembler with all colors and settings", func() { a.sprExport("asm") }},
-		{"sp_bin", "Export BIN …", "Raw sprite data, 64 bytes per sprite", func() { a.sprExport("bin") }},
-		{"sp_png", "Export PNG …", "All sprites as a picture sheet", func() { a.sprExport("png") }},
-		{},
-		{"sp_undo", "Undo", "Ctrl+Z", e.doUndo},
-		{"sp_redo", "Redo", "Ctrl+Y", e.doRedo},
-		{"sp_help", "Help", "F1", func() { a.openHelp("sprites") }},
-	}, "sp_close", "Close sprite editor", a.closeSprites)
-	a.sprDrawLeft(gfx.Rect{X: 0, Y: toolTopH, W: toolLeftW, H: a.H - toolTopH - toolStatusH})
-	a.sprDrawRight(gfx.Rect{X: a.W - toolRightW, Y: toolTopH, W: toolRightW, H: a.H - toolTopH - toolStatusH})
-	s := e.sp()
-	status := fmt.Sprintf("Sprite %d of %d  ·  %s", e.cur, len(e.bank.Sprites), map[bool]string{true: "multicolor 12 × 21", false: "hires 24 × 21"}[s.Multi])
-	if e.hx >= 0 {
-		v := s.Get(e.hx, e.hy)
-		status += fmt.Sprintf("  ·  x %d, y %d  ·  %s", e.hx, e.hy, sprSlotNames[v])
-	}
-	a.toolStatus(status, "Alt+click: pick · Shift: straight line · right button: transparent · F1: help")
-	a.toolFrameEnd()
-}
-
 // spriteColor returns the RGB of a slot of sprite s (ok = false: transparent).
 func (a *App) spriteColor(b *c64.SpriteBank, s *c64.Sprite, slot int) (uint32, bool) {
 	c := b.SlotColor(s, slot)
@@ -552,278 +514,6 @@ func (a *App) drawSpriteComposite(n, x, y, z int) {
 		return
 	}
 	draw(s)
-}
-
-func (a *App) sprDrawPreview(r gfx.Rect) {
-	e := a.spr
-	u := &a.ui
-	m := a.img
-	th := a.th
-	b := e.bank
-	m.Fill(r, th.Panel)
-	m.Frame(r, th.Border)
-	x := r.X + 10
-	y := r.Y + 8
-	m.Text(font.UIB, x, y, "Preview", th.Text)
-	// 1× and 2× (with expand)
-	box := gfx.Rect{X: x, Y: y + 22, W: 24 + 96 + 20, H: 84 + 10}
-	m.Fill(box, a.pal.Colors[b.BG])
-	a.drawSpriteComposite(e.cur, box.X+5, box.Y+5, 1)
-	a.drawSpriteComposite(e.cur, box.X+39, box.Y+5, 2)
-	m.Frame(box.Inset(-1), th.Border)
-	m.Text(font.UI, x, box.Bottom()+6, "1× and 2× (expand X/Y)", th.TextDim)
-	// animation
-	ax := box.Right() + 24
-	m.Text(font.UIB, ax, y, "Animation", th.Text)
-	ab := gfx.Rect{X: ax, Y: y + 22, W: 96 + 10, H: 84 + 10}
-	m.Fill(ab, a.pal.Colors[b.BG])
-	frames := e.animFrames()
-	fi := 0
-	if e.playing && len(frames) > 0 {
-		fi = int((a.now-e.playStart)*int64(b.AnimFPS)/1000) % len(frames)
-		a.needAnim = true
-	}
-	if len(frames) > 0 {
-		a.drawSpriteComposite(frames[fi], ab.X+5, ab.Y+5, 2)
-	}
-	m.Frame(ab.Inset(-1), th.Border)
-	cx := ab.Right() + 16
-	cw := min(260, r.Right()-cx-10)
-	cy := y + 22
-	lbl := func(s string) { m.Text(font.UI, cx, cy+5, s, th.Text) }
-	n := len(b.Sprites)
-	lbl("From sprite")
-	b.AnimFrom = u.Spinner("sp_af", gfx.Rect{X: cx + 100, Y: cy, W: cw - 100, H: 22}, b.AnimFrom, 0, n-1, 1, "")
-	cy += 26
-	lbl("To sprite")
-	b.AnimTo = u.Spinner("sp_at", gfx.Rect{X: cx + 100, Y: cy, W: cw - 100, H: 22}, b.AnimTo, 0, n-1, 1, "")
-	cy += 26
-	lbl("Speed")
-	b.AnimFPS = u.Spinner("sp_fps", gfx.Rect{X: cx + 100, Y: cy, W: cw - 100, H: 22}, b.AnimFPS, 1, 50, 1, " fps")
-	cy += 26
-	b.AnimPingPong = u.Checkbox("sp_pp", gfx.Rect{X: cx, Y: cy, W: 110, H: 22}, "Ping-pong", b.AnimPingPong)
-	label := "Play (Space)"
-	if e.playing {
-		label = "Stop (Space)"
-	}
-	if u.ButtonEx("sp_play", gfx.Rect{X: cx + 110, Y: cy, W: cw - 110, H: 22}, label, e.playing, true) {
-		e.togglePlay(a)
-	}
-	if e.playing && len(frames) > 0 {
-		m.Text(font.UI, ab.X, ab.Bottom()+6, fmt.Sprintf("Sprite %d", frames[fi]), th.TextDim)
-	}
-}
-
-func (a *App) sprDrawLeft(r gfx.Rect) {
-	e := a.spr
-	u := &a.ui
-	m := a.img
-	th := a.th
-	a.toolPanel(r, true)
-	x, w := r.X+10, r.W-20
-	y := r.Y + 8
-	m.Text(font.UIB, x, y, "Tools", th.Text)
-	y += 22
-	for i := 0; i < sprToolCount; i++ {
-		br := gfx.Rect{X: x, Y: y, W: w, H: 24}
-		if u.ButtonEx("sp_t"+itoa(i), br, sprToolKeys[i]+"  "+sprToolNames[i], e.tool == i, true) {
-			e.tool = i
-		}
-		y += 27
-	}
-	y += 2
-	e.mirror = u.Checkbox("sp_mir", gfx.Rect{X: x, Y: y, W: w, H: 20}, "Mirror left/right (M)", e.mirror)
-	y += 24
-	e.grid = u.Checkbox("sp_grid", gfx.Rect{X: x, Y: y, W: w, H: 20}, "Grid (G)", e.grid)
-	y += 24
-	e.overlayOn = u.Checkbox("sp_ov", gfx.Rect{X: x, Y: y, W: w, H: 20}, "Overlay sprite (O)", e.overlayOn)
-	y += 24
-	if e.overlayOn {
-		e.overlay = u.Spinner("sp_ovn", gfx.Rect{X: x + 20, Y: y, W: w - 20, H: 22}, clampI(e.overlay, 0, len(e.bank.Sprites)-1), 0, len(e.bank.Sprites)-1, 1, "")
-		y += 28
-	}
-	y += 4
-	s := e.sp()
-	m.Text(font.UIB, x, y, "Sprite "+itoa(e.cur), th.Text)
-	y += 22
-	bw := (w - 4) / 2
-	for i, n := range []string{"Hires", "Multicolor"} {
-		if u.ButtonEx("sp_mode"+itoa(i), gfx.Rect{X: x + i*(bw+4), Y: y, W: bw, H: 22}, n, s.Multi == (i == 1), true) && s.Multi != (i == 1) {
-			e.edit(func(s *c64.Sprite) { s.Multi = i == 1 })
-		}
-	}
-	u.Tip("sp_mode0", gfx.Rect{X: x, Y: y, W: bw, H: 22}, "C: switch (the bits stay, as on the C64)")
-	y += 28
-	if v := u.Checkbox("sp_ex", gfx.Rect{X: x, Y: y, W: bw, H: 20}, "Expand X", s.ExpandX); v != s.ExpandX {
-		e.edit(func(s *c64.Sprite) { s.ExpandX = v })
-	}
-	if v := u.Checkbox("sp_ey", gfx.Rect{X: x + bw + 4, Y: y, W: bw, H: 20}, "Expand Y", s.ExpandY); v != s.ExpandY {
-		e.edit(func(s *c64.Sprite) { s.ExpandY = v })
-	}
-	y += 30
-	m.Text(font.UIB, x, y, "Edit", th.Text)
-	y += 22
-	ops := []struct {
-		id, label, tip string
-		f              func()
-		ok             bool
-	}{
-		{"sp_fh", "Flip ↔", "X", func() { e.edit(func(s *c64.Sprite) { s.FlipH() }) }, true},
-		{"sp_fv", "Flip ↕", "Y", func() { e.edit(func(s *c64.Sprite) { s.FlipV() }) }, true},
-		{"sp_sl", "Shift ←", "Alt+←", func() { e.edit(func(s *c64.Sprite) { s.Shift(-1, 0) }) }, true},
-		{"sp_sr", "Shift →", "Alt+→", func() { e.edit(func(s *c64.Sprite) { s.Shift(1, 0) }) }, true},
-		{"sp_su", "Shift ↑", "Alt+↑", func() { e.edit(func(s *c64.Sprite) { s.Shift(0, -1) }) }, true},
-		{"sp_sd", "Shift ↓", "Alt+↓", func() { e.edit(func(s *c64.Sprite) { s.Shift(0, 1) }) }, true},
-		{"sp_inv", "Invert", "I", func() { e.edit(func(s *c64.Sprite) { s.Invert() }) }, true},
-		{"sp_clr", "Clear", "Del", func() { e.edit(func(s *c64.Sprite) { s.Data = [c64.SpriteBytes]byte{} }) }, true},
-		{"sp_cp", "Copy", "Ctrl+C", func() { c := *e.sp(); e.clip = &c }, true},
-		{"sp_pa", "Paste", "Ctrl+V", func() { e.edit(func(s *c64.Sprite) { *s = *e.clip }) }, e.clip != nil},
-	}
-	for i, o := range ops {
-		br := gfx.Rect{X: x + (i%2)*(bw+4), Y: y + (i/2)*26, W: bw, H: 22}
-		if u.ButtonEx(o.id, br, o.label, false, o.ok) {
-			o.f()
-		}
-		u.Tip(o.id, br, o.tip)
-	}
-	y += (len(ops)+1)/2*26 + 4
-	br := gfx.Rect{X: x, Y: y, W: w, H: 24}
-	if u.ButtonEx("sp_brush", br, "Use as brush", false, s.Multi || a.hires()) {
-		a.later(a.sprUseAsBrush)
-	}
-	u.Tip("sp_brush", br, "Paint with this sprite in the picture (hires sprites only in hires pictures)")
-	y += 32
-	if e.path != "" {
-		for _, ln := range wrapText(font.UI, filepath.Base(e.path), w) {
-			m.Text(font.UI, x, y, ln, th.TextDim)
-			y += font.UI.Height + 2
-		}
-	}
-}
-
-func (a *App) sprDrawRight(r gfx.Rect) {
-	e := a.spr
-	u := &a.ui
-	m := a.img
-	th := a.th
-	b := e.bank
-	a.toolPanel(r, false)
-	x, w := r.X+12, r.W-24
-	y := r.Y + 8
-	m.Text(font.UIB, x, y, "Sprites", th.Text)
-	m.TextR(font.UI, gfx.Rect{X: x, Y: y, W: w, H: 16}, fmt.Sprintf("%d / %d", len(b.Sprites), c64.MaxSprites), th.TextDim)
-	y += 22
-	bw := (w - 8) / 3
-	full := len(b.Sprites) >= c64.MaxSprites
-	if u.ButtonEx("sp_add", gfx.Rect{X: x, Y: y, W: bw, H: 22}, "Add", false, !full) {
-		e.addSprite(false)
-	}
-	if u.ButtonEx("sp_dup", gfx.Rect{X: x + bw + 4, Y: y, W: bw, H: 22}, "Duplicate", false, !full) {
-		e.addSprite(true)
-	}
-	if u.Button("sp_del", gfx.Rect{X: x + 2*(bw+4), Y: y, W: bw, H: 22}, "Delete") {
-		e.deleteSprite()
-	}
-	y += 26
-	hw := (w - 4) / 2
-	if u.ButtonEx("sp_ml", gfx.Rect{X: x, Y: y, W: hw, H: 22}, "← Move", false, e.cur > 0) {
-		e.moveSprite(-1)
-	}
-	if u.ButtonEx("sp_mr", gfx.Rect{X: x + hw + 4, Y: y, W: hw, H: 22}, "Move →", false, e.cur < len(b.Sprites)-1) {
-		e.moveSprite(1)
-	}
-	y += 30
-	// thumbnails, 4 per row
-	colorsH := 4*26 + 22 + 70
-	cols := 4
-	tw := w / cols
-	th2 := 42 + 14
-	rows := (len(b.Sprites) + cols - 1) / cols
-	gh := max(th2, min(rows*th2, r.Bottom()-y-colorsH-16))
-	gr := gfx.Rect{X: x, Y: y, W: w, H: gh}
-	maxScroll := max(0, rows*th2-gh)
-	if u.hover(gr) && a.in.Wheel != 0 && !u.wheelUsed {
-		e.thumbScrl -= a.in.Wheel * th2
-		u.wheelUsed = true
-	}
-	e.thumbScrl = clampI(e.thumbScrl, 0, maxScroll)
-	m.Fill(gr, th.Popup)
-	old := m.SetClip(gr.Intersect(m.Clip))
-	for i := range b.Sprites {
-		cx := gr.X + (i%cols)*tw
-		cy := gr.Y + (i/cols)*th2 - e.thumbScrl
-		if cy+th2 < gr.Y || cy > gr.Bottom() {
-			continue
-		}
-		br := gfx.Rect{X: cx + 2, Y: cy + 2, W: tw - 4, H: th2 - 4}
-		inner := gfx.Rect{X: br.X + (br.W-48)/2, Y: br.Y + 1, W: 48, H: 42}
-		m.Fill(inner, a.pal.Colors[b.BG])
-		a.drawSprite(b, &b.Sprites[i], inner.X, inner.Y, 2, 2, 255)
-		m.Text(font.UI, br.X+2, inner.Bottom()-2, itoa(i), th.TextDim)
-		if i == e.cur {
-			m.Frame(br, th.Accent)
-			m.Frame(br.Inset(1), th.Accent)
-		}
-		if b.AnimFrom <= i && i <= b.AnimTo && b.AnimTo > b.AnimFrom {
-			m.Fill(gfx.Rect{X: br.Right() - 7, Y: br.Bottom() - 7, W: 5, H: 5}, th.Accent)
-		}
-		if gr.Contains(a.in.MX, a.in.MY) {
-			if c, _ := u.press(fmt.Sprintf("sp_th%d", i), br, 0); c {
-				e.selectSprite(i)
-			}
-		}
-	}
-	m.SetClip(old)
-	m.Frame(gr.Inset(-1), th.Border)
-	y += gh + 10
-	// colors
-	m.Text(font.UIB, x, y, "Colors", th.Text)
-	m.TextR(font.UI, gfx.Rect{X: x, Y: y, W: w, H: 16}, "0–3: choose", th.TextDim)
-	y += 20
-	s := e.sp()
-	for slot := 0; slot < 4; slot++ {
-		br := gfx.Rect{X: x, Y: y, W: w, H: 23}
-		ok := e.slotOK(slot)
-		c := int(b.BG)
-		if slot > 0 {
-			c = b.SlotColor(s, slot)
-		}
-		label := fmt.Sprintf("%d  %s", slot, sprSlotNames[slot])
-		if slot == 0 {
-			label = "0  Transparent (background)"
-		}
-		if u.ButtonEx("sp_slot"+itoa(slot), br, "", e.slot == slot, ok) && ok {
-			e.slot = slot
-		}
-		sw := gfx.Rect{X: br.X + 4, Y: br.Y + 4, W: 26, H: br.H - 8}
-		m.Fill(sw, a.pal.Colors[c])
-		m.Frame(sw, th.BtnBorder)
-		tc := th.Text
-		if !ok {
-			tc = th.TextDim
-		}
-		m.TextL(font.UI, gfx.Rect{X: br.X + 38, Y: br.Y, W: br.W - 40, H: br.H}, label, tc)
-		m.TextR(font.UI, gfx.Rect{X: br.X, Y: br.Y, W: br.W - 6, H: br.H}, sprSlotRegs[slot], th.TextDim)
-		y += 26
-	}
-	y += 4
-	cur := int(b.BG)
-	if e.slot > 0 {
-		cur = b.SlotColor(s, e.slot)
-	}
-	a.toolPalette("sp_pal", x, y, w, cur, func(c int) {
-		e.push()
-		switch e.slot {
-		case 0:
-			b.BG = uint8(c)
-		case 1:
-			e.sp().Color = uint8(c)
-		case 2:
-			b.MC1 = uint8(c)
-		case 3:
-			b.MC2 = uint8(c)
-		}
-	})
 }
 
 // sprUseAsBrush hands the current multicolor sprite to the painter as brush.

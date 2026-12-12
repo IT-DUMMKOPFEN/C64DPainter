@@ -76,6 +76,7 @@ func (a *App) drawPolygon(v []fpt, filled bool, btn int) {
 	if len(v) < 3 {
 		return
 	}
+	a.aaPolygon(v, filled)
 	if !filled {
 		for i := range v {
 			x0, y0 := toPixel(v[i])
@@ -143,6 +144,7 @@ func (a *App) drawShape(x0, y0, x1, y1, btn int, shift bool) {
 	}
 	if x0 == x1 && y0 == y1 {
 		a.dab(a.pic, x0, y0, btn)
+		a.aaSeg(x0, y0, x0, y0)
 		return
 	}
 	a.drawPolygon(shapeVertices(a.tool, x0, y0, x1, y1, shift), filled, btn)

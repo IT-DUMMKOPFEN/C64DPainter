@@ -89,6 +89,9 @@ func (d *msgDialog) Draw(a *App, r gfx.Rect) {
 }
 
 func wrapText(f *font.Face, text string, w int) []string {
+	if font.Tr != nil {
+		text = font.Tr(text)
+	}
 	var out []string
 	for _, para := range strings.Split(text, "\n") {
 		line := ""
@@ -97,7 +100,7 @@ func wrapText(f *font.Face, text string, w int) []string {
 			if line != "" {
 				t = line + " " + word
 			}
-			if f.Width(t) > w && line != "" {
+			if f.WidthRaw(t) > w && line != "" {
 				out = append(out, line)
 				line = word
 			} else {

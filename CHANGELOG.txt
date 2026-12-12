@@ -5,6 +5,190 @@ A paint program for Commodore 64 bitmap pictures (multicolor and hires)
 for Windows 11, macOS (Apple silicon and Intel) and Linux.
 
 
+Version 1.3
+-----------
+
+Intro generator (Tools -> Intro generator ...)
+- Makes a small C64 intro: a logo of characters, stable raster bars,
+  a scroll text and a SID tune (1x speed), saved as a C64 program
+  (.prg, LOAD and RUN) or ACME source (.asm). The preview runs the
+  generated program in an emulator, as on the C64 (without sound).
+- Logo from a Koala, Art Studio or other C64 picture, a PNG of
+  320 x 200, or "Use the current picture" (the picture you paint).
+  Up to 40 x 12 characters; cells that need other colours are marked.
+- Raster bars: presets plus 13 gradients and 8 patterns after Daniel
+  Krajzewicz, "Stretching the c64 Palette" (CC BY 4.0); an empty line
+  between the colour lines, bar height (free rows above the scroller),
+  rolling without seams, bars also in the border. Every raster line
+  changes its colour in the same clock cycle, also on badlines.
+- Scroller: fonts made with C64 DPainter (.c64font) or C64 character
+  sets (whole set or only the important characters), colours from
+  many sources (also the colours of the raster bars), edge fade,
+  moving colours, speed codes in the text (0 = stop, 1 = normal,
+  +1 ... +5 = faster).
+- On the C64 the space key or the fire button of joystick 2 ends the
+  intro, then the C64 makes a reset.
+- Also available as a stand-alone program for macOS (C64 Intro
+  Generator).
+
+
+Version 1.21
+------------
+
+Languages
+- The interface speaks 10 languages: English, Deutsch, Espanol,
+  Francais, Nederlands, Italiano, Dansk, Norsk, Suomi and Svenska.
+  The language button (e.g. "EN") at the top right chooses it; the
+  choice is saved.
+- The help and the About window are in German and English.
+
+Paint modes (Options -> Paint modes, side panel)
+- Stencil: lock colors so they are never painted over ("Lock all but
+  BG" protects everything already painted).
+- Pixel-perfect freehand: 1 pixel lines without double corners.
+- Tile mode: painting wraps around the picture edges - for seamless
+  patterns and backgrounds.
+- Cycle draw: the color steps through a ramp while you paint.
+- Antialias (smooth edges, Brush section and Options menu, off by
+  default): dots, freehand, line, curve, circle, ellipse, triangle,
+  hexagon and star get in-between colors at their edges, chosen from
+  the 16 colors on the way from the background to the drawing color.
+  Only colors that fit into the cell are used, so there are never
+  new color conflicts (best in multicolor and free hires).
+
+Selection, brushes and tools
+- Lasso and magic wand as selection shapes (Shift+click with the wand
+  selects every pixel of that color).
+- Cell repair brush and Tools -> Repair all cells: cells with too many
+  colors keep their most used colors.
+- Brushes -> Outline the brush (color 1) / Remove the outline.
+- Undo history with thumbnails (Edit -> Undo history).
+- Magnifier (F6): a floating, enlarged second view you can paint in.
+- Toolbox: buttons that belong together stand side by side (line /
+  curve, rectangle / square, circle / ellipse, zoom in / out, undo /
+  redo ...).
+
+Animation
+- Up to 64 frames per page with onion skin, playback, Page Up / Page
+  Down and an Animation menu; frames are saved in the project.
+- Export as a C64 program or ACME source: the first frame in full, then
+  only the changed cells, switched in step with the raster beam.
+
+Sprites over the picture (Tools menu)
+- Up to 8 sprites from the sprite editor over the bitmap - hires detail
+  on a multicolor picture, one more color per sprite. Shown on the
+  canvas, saved in the project, exported as PRG or ACME source.
+
+Color cycling (Tools menu)
+- The C64 Color Cycling app inside C64 DPainter: mark regions (lasso,
+  rectangle, magic wand, cells, mask brush), give them a color chain or
+  steps (blink, flicker, chaser ...), offsets and streaks, presets,
+  analysis and automatic repair, preview, and export as PRG (PAL/NTSC,
+  optionally packed) or ACME source. Projects (.d64cc) are compatible
+  with the app.
+
+FlipperJ: FLI converter (Tools menu)
+- A port of FlipperJ by nanzee73 (github.com/nanzee73/FlipperJ) and of
+  C64GfxLib: any picture (PNG, JPEG, GIF, BMP or C64 pictures such as
+  Koala, FLI, Gunpaint, Drazlace) becomes an FLI, AFLI, IFLI, NUFLI,
+  MUFLI or MUIFLI picture - with exactly the same C64 data as the
+  original.
+- All functions of FlipperJ: live preview with original / pre-convert
+  and result / error map, zoom, pan, linked views and grid; crop &
+  scale (also directly in the preview); source and destination
+  palettes with a custom palette editor (.vpl/.gpl/hex); matching in
+  RGB, YUV or HSL; prepare (contrast, brightness, gamma, saturation);
+  nine dithers with strength, bleeding, serpentine, passes and
+  background; undo/redo of all settings; projects (.flipperj, the same
+  format and folders as FlipperJ) with recent projects; FLI test
+  picture for VICE; settings.
+- Output as runnable .prg and - new - as ACME source (.asm) that
+  assembles to exactly the same .prg; raw data and NUFLI / MUFLI /
+  MUIFLI editor files; PNG of the result, error map and pre-converted
+  picture.
+- Command line: c64dpainter --flipperj [options] picture out.prg.
+- FlipperJ and C64GfxLib are under the PolyForm Noncommercial License
+  1.0.0; the license texts and Required Notices are in the folder
+  Licenses of every package. Thank you, nanzee73!
+
+Mufflon: NUFLI/MUIFLI converter (Tools menu)
+- Mufflon 3.0, the high quality NUFLI and MUIFLI converter of the C64
+  scene by Bitbreaker/Metalvotze, Crossbow/Crest and DeeKay/Crest (GUI
+  by enthusi/Onslaught, Mr.SID/HVSC and A Life in Hell, v3.0 by
+  daddlerTL), ported from C to Go: the .nuf and .mui files, result,
+  error and flicker maps are byte-identical to the original.
+- A window after the original GUI: NUFLI and MUIFLI tabs with their
+  own settings; palettes Pepto, DeeKay, PALette, Colodore, Custom;
+  prepare (RGB/YUV/HSL, dither, luma ramp, weights), contrast,
+  brightness, gamma, saturation; FLI bug, multiple passes, blocked
+  sprite colour, deblock; different inks/papers/sprites, FLI bug
+  colour, deflicker, brute force. PC pictures, any C64 picture and
+  Gunpaint/Funpaint/Drazlace input (rastered or blended); crop &
+  scale; live pre-convert preview; result, error and flicker maps;
+  zoom, pan, linked views; undo/redo; progress and cancel.
+- Output: the NUFLI / MUIFLI Editor file (starts with SYS 12288) and -
+  new - a runnable .prg and ACME source (.asm); PNG exports of all
+  maps; the command line of the current settings.
+- Command line: c64dpainter --mufflon [mufflon3 options] in -o out.
+- Mufflon is free to use (zlib-style license, in the folder Licenses
+  of every package); this is an altered version. Thank you to
+  Bitbreaker, Crossbow, DeeKay, enthusi, Mr.SID, A Life in Hell and
+  daddlerTL!
+
+Text tool
+- Many more fonts: the C64 ROM (also tall), Narrow, the character set
+  of the font editor, two own fonts (Tiny 3x5, Classic 5x7 with lower
+  case), 17 free pixel fonts (SIL Open Font License): Press Start 2P,
+  Silkscreen, Tiny5, Micro 5, Bytesized, Bitcount Grid, Coral Pixels,
+  VT323, Jersey 10-25, Handjet, Jacquarda Bastarda 9, Jacquard 12/24,
+  and 32 free bitmap fonts: unscii, Spleen, Tamzen, Cozette, Gohufont,
+  Creep2, Scientifica, Micro, Matrix Sans Screen, Proggy Clean,
+  Monocraft and three CC0 font sheets.
+- The font list follows the picture mode: multicolor offers the
+  multicolor version of every font, hires the single-pixel fonts.
+- Hires strict (2 colors per cell: text and background color, with or
+  without gaps) and hires free (all effects and colors).
+- Your own fonts: TrueType / OpenType files, C64 character sets (hires
+  and multicolor) and font sheet images (characters in a grid, like the
+  demo scene fonts) with cell size, start and character order.
+- Layout: size 1x-6x, spacing, line gap, left / center / right, bold,
+  italic, wide or even pixels in multicolor; zoomable preview.
+- Effects, all combinable: fill, inline, bevel, outline 1 and 2 (with
+  distance and thickness), and a drop, long (3D) or perspective shadow
+  (floor or wall, length, lean, direction). Every effect has its own
+  color, mix, fade, color ramp and dither method.
+- 20 ready-made styles (Chrome, Gold, Fire, Ice, Neon, Comic, 3D block,
+  Perspective, Demo logo ...) and your own saved styles.
+- C64 check: cells with too many colors are marked; "Fit to the C64
+  cells" reduces them; the brush can snap to the cell grid when placed.
+
+PETSCII, sprite and font editor
+- New look, the same as the paint program: menu bar with drop-down
+  menus, light / dark switch and help button, foldable sections on the
+  left and right, tool icons on the far right and the status bar.
+- PETSCII editor: select tool (7) with invert, delete, mirror (the
+  characters are swapped for their mirrored partners), turn 180 degrees,
+  use as brush and moving copies; block pen 2x2 (8) paints with quarter
+  blocks in 80 x 50 resolution.
+- Sprite editor: Rotate ... turns a sprite by any angle (1-359 degrees,
+  clockwise or counter-clockwise) without distortion - also as an
+  animation into the following sprites (steps, "one full turn").
+- Sprite editor: sprite groups from 1x2 to 4x4, edited as one large
+  picture; strokes and fills run across the sprite borders.
+- Font editor: select a rectangle of characters (drag or Shift+click);
+  clear, invert, flip, copy, paste and Original work on all of them.
+- Font editor: "Picture of the characters" is always available - all
+  256 characters as a 320x200 PNG or as Art Studio / Koala picture.
+
+Help and fonts
+- The help describes all new functions; new topics Animation, Sprites
+  over the picture and Color cycling.
+- The interface font has the letters for all 10 languages (also Œ œ Ÿ).
+
+About
+- The firework of version 1.0 is gone again.
+
+
 Version 1.1
 -----------
 
@@ -80,6 +264,11 @@ More file formats
   export saves (font, map, color map, colors).
 
 Fixes
+- Dithering: the Bayer 8x8 matrix was built in 4x4 blocks and gave
+  coarse checkerboards; it is now the real Bayer matrix (import,
+  hires, gradients). Cell pattern no longer makes stripes (its first
+  level is a checkerboard), and Clustered dot makes round dots on a
+  diagonal grid in multicolor instead of horizontal dashes.
 - Large brushes (for example a brush made from a big selection) are now
   shown completely and scaled down in the brush preview of the side panel
   and in the "My brushes" window.

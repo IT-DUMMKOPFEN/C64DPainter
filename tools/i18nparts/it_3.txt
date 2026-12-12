@@ -1,0 +1,639 @@
+1140	Dipingi con quarti di blocco: ogni cella è 2 × 2 blocchi, viene scelto il carattere giusto; il tasto destro cancella (8)
+1141	Dipingi con questo sprite nell’immagine (sprite hires solo nelle immagini hires)
+1142	Dipingi su
+1143	Tavolozze
+1144	Sposta vista
+1145	Sposta la vista (tieni premuto Spazio)
+1146	Carta (pixel vuoti)
+1147	Colore della carta (pixel vuoti)
+1148	Incolla
+1149	Incolla sprite
+1150	Incollato – trascina per posizionare, Invio applica
+1151	Blu pastello
+1152	Editor di motivi
+1153	Cartella dei motivi …
+1154	Cartella dei motivi:
+1155	Motivo salvato:
+1156	Il motivo sposta la luminosità (50 % = Retropixels)
+1157	Motivo:
+1158	Motivi
+1159	Pausa
+1160	Pesca
+1161	Matita
+1162	Matita: sinistro: colore scelto (0–3), destro: sfondo, Maiusc: linea retta
+1163	Per colonna di celle
+1164	Per riga di celle
+1165	Prospettiva (maniglie)
+1166	Pavimento in prospettiva
+1167	Maniglie di prospettiva
+1168	Ombra in prospettiva
+1169	Parete in prospettiva
+1171	File Petmate (*.petmate)
+1174	Prima raccogli un pennello
+1175	Immagine
+1176	Immagine copiata nella pagina %d
+1177	Dati dell’immagine
+1178	Immagine per il set di caratteri (320 × 200)
+1179	Immagine fatta di caratteri (.asm, dati, .prg) …
+1180	Immagine dei caratteri: Art Studio / Koala …
+1181	Immagine dei caratteri: PNG (320 × 200) …
+1182	Immagine in set di caratteri + mappa
+1183	Immagine → caratteri
+1184	Immagine → caratteri + mappa …
+1185	Immagine → caratteri …
+1186	Immagini
+1187	Immagini e dati vengono salvati in questa cartella. Le finestre di salvataggio e apertura partono da qui, e F2 vi salva un’immagine PNG numerata.
+1189	Font pixel (TrueType)
+1190	Griglia dei pixel (da zoom 4×)
+1191	Dimensione dei pixel
+1192	Pixel perfetto
+1193	Mano libera al pixel
+1194	Linee al pixel perfette (pennello di 1 pixel, nessun angolo doppio)
+1195	Pixel: auto
+1196	Posto %d: clicca su uno sprite nell’elenco sopra.
+1197	Posti
+1198	Semplice
+1199	Riproduci
+1200	Riproduci / pausa (Spazio)
+1201	Riproduci l’animazione
+1202	Riproduci l’animazione (Spazio)
+1203	Scegli due colori diversi.
+1204	Più
+1205	Posizione e griglia
+1206	Preimpostazione
+1207	Preimpostazioni – clicca un’anteprima
+1208	Preimpostazioni:
+1209	Anteprima
+1210	Colore precedente
+1211	Fotogramma precedente
+1212	Fotogramma precedente (Pag su)
+1213	Sprite precedente
+1214	Progetto caricato:
+1215	Progetto salvato: %s (%d byte, tutti i livelli)
+1216	Proporzionale (taglia le colonne vuote)
+1217	Proteggi gli altri livelli in caso di conflitto
+1218	Viola
+1219	Notte viola
+1220	Riporta l’immagine nel programma di disegno
+1221	Metti l’immagine nel programma di disegno
+1222	Q / E: precedente / successivo
+1223	Quarti
+1224	Salvataggio rapido PNG (numerato)
+1225	Salvataggio rapido non riuscito:\n
+1226	Scala
+1227	Seme casuale
+1228	Tempo raster (misurato): max %.1f righe = %.1f %% CPU · inattivo %.1f righe
+1229	Set di caratteri grezzo (*.bin)
+1230	Set di caratteri grezzo (.bin, 2048 byte) …
+1231	Dati grezzi (.bin, 64 byte per sprite) …
+1232	Dati grezzi + include ACME
+1233	Dati grezzi + sorgente ACME (.bin, .asm) …
+1234	Dati grezzi + sorgente ACME …
+1235	Dati grezzi degli sprite (*.bin)
+1236	Raggi
+1237	File recenti
+1238	Consigliato
+1239	Ripristino
+1240	Rettangolo
+1241	Rettangolo (R) / pieno (Maiusc+R)
+1242	Rosso
+1243	Ripeti
+1244	Ripeti (Ctrl+Y)
+1245	Ripeti (Maiusc+U, Ctrl+Y)
+1246	Riduci ogni cella ai colori consentiti dal C64 (restano i più usati)
+1247	ROM di riferimento
+1248	Regione
+1249	Regione sì / no
+1250	Regioni
+1251	Regioni  %d / %d
+1252	Ricarica
+1253	Rimuovi
+1254	Rimuovi il contorno
+1255	Rimuove piccole isole e celle quasi vuote
+1256	Rinomina livello
+1257	Rinomina livello …
+1258	Rinomina regione
+1259	Rinomina …
+1260	Rinomina:
+1261	Ripara
+1262	Ripara tutte le celle
+1263	Ripara i conflitti (l’immagine resta uguale)
+1264	Sostituisci il colore di cella più raro
+1265	Sostituisci il colore più raro
+1266	Sostituisci questo colore:
+1267	Sostituisce un colore con un altro in ogni cella dell’immagine.
+1268	Ripristina
+1269	Ripristina le regolazioni
+1270	Ripristina la trasformazione
+1271	Ripristinare le immagini non salvate?\n\n
+1272	Ripristinate le immagini dell’ultima sessione – salvale ora
+1273	Risultato
+1274	Aspetto Retropixels
+1275	Inverti direzione
+1276	Inverti i colori
+1277	Destra
+1278	Destra +64, sotto +128 (font 2×2 classici)
+1279	Pixel destro
+1280	Anelli
+1281	Anelli 16
+1282	Ruota
+1283	Ruota di 90°
+1284	Ruota di 90° (Z)
+1285	Ruota di 90° in senso orario
+1286	Ruota di 90° in senso orario (T, tessere hires quadrate)
+1287	Ruota di 90° in senso antiorario
+1288	Ruota sprite
+1289	Ruota …
+1290	Ruota … (qualsiasi angolo, anche come animazione)
+1291	Ruota … (qualsiasi angolo, anche come animazione) – Maiusc+R
+1292	Ruota ↻
+1293	Ruota di −90° (Maiusc+Z)
+1294	Ruota, scala, inclina e prospettiva
+1295	Ruota, scala, inclina, prospettiva …
+1296	Ruotato di 90°
+1297	Ruotato di −90°
+1298	Rotondo
+1299	Pennelli rotondi sullo schermo (corregge il 2:1)
+1300	Rotondo sullo schermo (2:1)
+1301	Righe
+1302	Ruggine
+1303	Sabbia/Pietra
+1304	Saturazione
+1305	Salva
+1306	Salva (sostituisci)
+1307	Salva PETSCII (file Petmate)
+1308	Salva come
+1309	Salva come nuovo
+1310	Salva come …
+1311	Salva pennello
+1312	Salva pennello …
+1313	Salva set di caratteri
+1314	Salva progetto ciclo di colori
+1315	Salva convertito
+1316	Salva progetto (.d64cc) …
+1317	Salva progetto …
+1318	Salva sprite
+1319	Salva stile
+1320	Salva stile …
+1321	Salva …
+1322	Salva … (.petmate)
+1323	Salvato:
+1324	Salvati %s.asm e %d file .bin
+1325	Salvati %s.asm, %s e %s.prg (%d caratteri)
+1326	Salvati %s.asm, %s_data.asm e %s.prg
+1327	Salvato convertito: %s (tutti i livelli uniti, livelli liberi adattati alle regole dei colori)
+1328	Salvato:
+1329	Salvato: %s (%d byte)
+1330	Salvato: %s (%d byte) – solo PAL, sperimentale
+1331	Salvataggio non riuscito:\n
+1332	Salvataggio del pennello non riuscito:\n
+1333	Salvataggio del motivo non riuscito:\n
+1334	Squame
+1335	Linee di scansione
+1337	RAM schermo bit 0–3
+1338	RAM schermo bit 4–7
+1339	Mare
+1340	Seleziona
+1341	Seleziona (B)
+1342	Seleziona tutto
+1343	Seleziona tutto (Ctrl+A)
+1344	Seleziona tutti i caratteri
+1345	Seleziona prima un’area
+1346	Seleziona prima un’area (strumento Selezione, B)
+1347	Seleziona un carattere
+1348	Strumento di selezione
+1349	Selezione
+1350	Selezione applicata
+1351	Selezione come pennello
+1352	Selezione come motivo …
+1353	Selezione:
+1354	Scansione a serpentina (meno striature)
+1355	Impostazioni
+1356	Ombreggia
+1357	Ombreggia (Maiusc+W): sinistro = schiarisci, destro = scurisci
+1358	Ombra
+1359	Forma
+1360	Quota
+1361	Quota del colore più scuro: 1 = 25 %, 2 = 50 %, 3 = 75 %. Ridipingi per scurire ancora.
+1362	Nitido
+1363	Inclina ↔
+1364	Inclina ↕
+1365	Sposta giù
+1366	Sposta a sinistra
+1367	Sposta a destra
+1368	Sposta lo schermo in basso
+1369	Sposta lo schermo a sinistra
+1370	Sposta lo schermo a destra
+1371	Sposta lo schermo in alto
+1372	Sposta su
+1373	Sposta ←
+1374	Sposta ↑
+1375	Sposta →
+1376	Sposta ↓
+1380	Maiusc+Invio: nuova riga  ·  Invio: usa come pennello
+1389	Mostra
+1390	Mostra / nascondi
+1391	Mostra il bordo ($D020)
+1392	Mostra la griglia (G)
+1393	Mostra il modello
+1394	Mostra i conflitti
+1395	Mostra i conflitti (celle rosse)
+1396	Mostra le maschere
+1397	Mostra gli sprite sulla tela
+1398	Mostra le celle del pennello sulla griglia; rosso: troppi colori per una cella
+1399	Bordo laterale chiuso (gli sprite restano nel progetto)
+1400	Bordo laterale aperto (sperimentale): dipingi a sinistra e a destra dell’immagine – 10 sprite per lato
+1401	Sprite del bordo laterale
+1402	Sprite del bordo laterale (sperimentale)
+1403	Sprite del bordo laterale cancellati
+1404	Gli sprite del bordo laterale funzionano solo nelle immagini multicolor.
+1405	Pannello laterale
+1407	Simile
+1408	Strisce sinusoidali
+1409	Clic singolo:
+1410	Dimensione
+1411	Dimensione (pixel dello schermo)
+1412	Dimensione e coppie di pixel
+1413	Dimensioni in pixel dello schermo (320×200). Un pixel multicolor è
+1414	Pelle
+1415	Ardesia
+1416	Spalma
+1417	Spalma (Maiusc+S)
+1418	Morbido
+1419	Aggancia alle celle
+1420	Aggancia alla griglia
+1421	Aggancia alla griglia delle celle quando posizioni
+1422	Agganciato alle celle: %d pixel aggiunti, %d rimossi
+1423	Ombra morbida
+1424	Pieno
+1425	Ordinati per forma (Petmate)
+1426	Fonte:
+1427	Fonte: %d × %d pixel
+1428	Fonti e ringraziamenti
+1430	Spaziatura
+1431	Linee orizzontali rade
+1432	Linee verticali rade
+1433	Velocità
+1434	Dividi
+1435	Macchia
+1436	Raggio dello spruzzo
+1440	Sprite %d come pennello – clicca per posizionarlo
+1441	Sprite %d di %d   ·   %s   ·   Zoom %d×
+1442	Sprite %d ruotato di %d° %s
+1443	Sprite 24×21 (multicolor 12×21)
+1444	Colore dello sprite
+1445	Editor di sprite
+1446	Aiuto dell’editor di sprite
+1447	Editor di sprite …
+1448	Formato degli sprite
+1449	Griglia degli sprite (24×21)
+1450	Gruppo di sprite
+1451	Gruppo di sprite 2 × 2 dallo sprite attuale
+1452	Multicolor sprite %d: %s
+1455	Sprite %d … in ordine
+1456	Sprite e font
+1457	Sprite sopra l’immagine
+1458	Sprite sopra l’immagine …
+1459	Quadrato
+1460	Quadrato (N) / pieno (Maiusc+N)
+1461	Scale
+1462	PETSCII standard
+1463	Pennello standard
+1464	Stella
+1465	Stella (L) / piena (Maiusc+L)
+1466	Stelle
+1467	Inizio X
+1468	Inizio Y
+1469	Pennello iniziale
+1470	Scostamento iniziale
+1471	Inizia con:
+1472	Acciaio
+1473	Blu acciaio
+1474	Stencil
+1475	Stencil (colori bloccati)
+1476	Stencil attivo: i colori bloccati non vengono coperti
+1477	Passo %d
+1478	Passo 1 (sprite %d)
+1479	Passi
+1480	Passi (3, 4 o 5 colori)
+1481	Puntinato
+1482	Ferma
+1483	Raddrizza
+1484	Striature (scostamento casuale per colonna)
+1485	Forza
+1486	Estendi
+1487	Estendi ogni canale di colore dal valore più scuro al più chiaro (come Retropixels) – ideale per foto spente
+1488	Estendi solo la luminosità – i colori mantengono la tonalità
+1489	Strisce
+1491	Borchie
+1492	Stile
+1493	Scala dello stile
+1494	Tramonto
+1495	Scambia
+1496	Scambia colore nelle celle (pennello)
+1497	Scambia colore nelle celle (pennello) …
+1498	Scambia colore nell’immagine
+1499	Scambia colore nell’immagine …
+1500	Cambia pagina (pagina di riserva)
+1501	Scambiato %s%s%s: %d pixel in %d celle
+1502	Prima attiva i livelli superiori (interruttore accanto a "Livelli")
+1503	Attiva o disattiva i livelli sopra il livello 2
+1504	Simmetria
+1505	Simmetria (dipingi riflesso)
+1506	Simmetria disattivata
+1507	Simmetria sì/no (Maiusc+X): dipingi riflesso
+1508	Simmetria attiva:
+1510	Prendi l’immagine del programma di disegno (le regioni restano)
+1511	Obiettivo
+1512	Modello
+1513	Modello caricato:
+1514	Modello sì/no (T) · clic destro: carica
+1515	Il modello si vede solo attraverso i pixel di sfondo (%00)
+1516	Testo di prova
+1517	Testo
+1518	Pennello di testo – clicca per posizionarlo  ·  X / Y riflettono, H / Maiusc+H dimensione
+1519	Testo …
+1520	Testo: scrivi testo in pixel multicolor come pennello
+1521	Grazie a tutti per aver reso disponibile il vostro lavoro e per averci permesso di usarlo.
+1522	Il font del C64, minuscole / maiuscole
+1523	Il font del C64, maiuscole / grafica
+1524	Il pennello di retinatura (Maiusc+D) prende stile e impostazioni
+1525	L’immagine PETSCII è stata modificata.\n\nSalvarla prima?
+1526	L’animazione non può essere esportata:\n
+1527	Il colore di sfondo ($D021) in sé non cambia mai, ma un colore può diventare sfondo.
+1528	Il pennello ora è una selezione mobile – trasformalo, poi "Usa come pennello"
+1529	Il pennello si posa esattamente come verificato qui
+1530	Il set di caratteri è stato modificato.\n\nSalvarlo prima?
+1531	I caratteri dall’alto a sinistra, riga per riga.
+1532	Il colore del pixel in alto a sinistra è trasparente.
+1533	Le colonne salgono o scendono: un arco (maniglie sul bordo superiore e inferiore)
+1534	Gli angoli del bordo sinistro e destro salgono e scendono
+1535	Gli angoli del bordo superiore e inferiore vanno a sinistra e a destra
+1536	Il pennello di retinatura funziona solo nelle immagini multicolor
+1537	Il file non esiste più:\n
+1538	Il colore di cella meno usato viene ricolorato
+1539	La modalità decide la dimensione dei pixel e le regole dei colori. Puoi scegliere di nuovo con File → Nuovo.
+1540	Viene dipinto il colore di cella esistente più simile
+1541	L’altro angolo del bordo si muove nel verso opposto
+1542	L’altra pagina ha un’altra modalità grafica – la copia funziona tra immagini della stessa modalità.
+1543	La tavolozza cambia solo la visualizzazione e l’esportazione PNG – KLA/PRG restano uguali.
+1544	L’immagine è stata modificata.\n\nSalvare prima le modifiche?
+1545	L’immagine fatta di caratteri: programma .asm, dati .asm e PRG
+1546	L’immagine del ciclo di colori ora è nel programma di disegno (lì annulli con Ctrl+Z)
+1547	Le immagini non sono state ripristinate.
+1548	Il pixel non viene impostato, la cella lampeggia in rosso
+1549	Il programma non può essere creato:\n
+1550	La regione parte da questa fase (ad es. lampeggio alternato)
+1551	Il risultato segue sempre le regole hires (2 colori per cella).
+1552	Il risultato segue sempre le regole multicolor.
+1553	Le righe vanno a sinistra o a destra (maniglie sul bordo sinistro e destro)
+1554	La selezione copre celle intere della griglia (griglia %d × %d, Vista → Impostazioni della griglia)
+1555	La selezione ora è il pennello – il colore 2 (
+1556	Gli sprite vengono dall’editor di sprite (Strumenti → Editor di sprite). Colori, multicolor ed espansione sono presi da lì.
+1557	Gli sprite sono stati modificati.\n\nSalvarli prima?
+1558	I tre colori di ogni cella modificata vengono scelti di nuovo – la fusione più morbida, ma piccoli dettagli possono cambiare colore.
+1559	I livelli superiori sono disattivati – usa l’interruttore accanto a "Livelli"
+1560	Tutta l’immagine usa il colore di sfondo più gli stessi tre colori.
+1561	Tutta l’immagine usa lo sfondo più gli stessi tre colori – buono per la grafica dei giochi
+1562	Tutta l’immagine usa gli stessi due colori.
+1563	Tema
+1564	Poi salva come
+1565	Diagonale spessa
+1566	Spessore
+1567	Questo non è un set di caratteri C64 (2048 byte, eventualmente con indirizzo di caricamento).
+1568	Questo non è un font TrueType / OpenType:\n
+1569	Questa immagine ha livelli liberi – non seguono le regole dei colori del C64.
+1570	Tessera
+1571	Modalità tessere (avvolgimento)
+1572	Modalità tessere (avvolgimento)
+1573	La modalità tessere aiuta a dipingere motivi e sfondi senza giunture.
+1574	Modalità tessere: ciò che esce da un bordo rientra dall’altro
+1575	Dimensione delle tessere
+1576	Tessere
+1577	Tessere 32
+1578	Minuscolo 3×5
+1579	Suggerimento: meno contrasto, meno saturazione o meno dettagli richiedono meno caratteri.
+1580	Suggerimento: l’ultima scala, "Personalizzato", è tua – selezionala per sceglierne i colori.
+1581	Al carattere
+1582	Per salvare:
+1583	Allo sprite
+1584	Alterna chiaro / scuro
+1585	Strumenti
+1586	Alto → basso
+1587	Alto → basso, ogni riga
+1588	Alto ↔ basso
+1589	Tossico
+1590	Trasformazione ripristinata
+1591	Trasparente
+1592	Triangolo
+1593	Triangolo (I) / pieno (Maiusc+I)
+1594	Triangoli
+1596	TrueType / OpenType (.ttf, .otf), un foglio di font (.png, .gif, .bmp) o un set di caratteri C64 (.64c, .bin)
+1598	Ruota di 180°
+1599	Trasforma un’immagine 320 × 200 in un set di caratteri più una mappa 40 × 25 (caratteri uguali una sola volta)
+1600	Ruota lo sprite attuale. I pixel che escono
+1601	Penombra
+1602	Due pixel dello schermo diventano un pixel multicolor largo
+1603	Tipo
+1604	Annulla
+1605	Annulla (Ctrl+Z)
+1606	Annulla (U, Ctrl+Z)
+1607	Cronologia degli annullamenti
+1608	Cronologia degli annullamenti …
+1609	Sblocca tutto
+1610	Senza titolo
+1611	Colori delle coppie di bit inutilizzate messi a nero (immagine invariata)
+1612	Maiuscole
+1613	Set maiuscole
+1614	Livelli superiori disattivati – i loro colori contano comunque per le regole delle celle
+1615	Livelli superiori attivati
+1616	Set maiuscole
+1617	Usa come
+1618	Usa come pennello
+1619	Usa come pennello nell’immagine
+1620	Usa come set di caratteri
+1621	Usa il font
+1622	Usa il colore di cella più vicino
+1623	Usa il colore più vicino
+1624	Usa la selezione come pennello
+1625	Usa le impostazioni per il pennello
+1626	Usa l’immagine multicolor
+1627	Usa la preimpostazione
+1628	Usa il modello
+1629	Usa i livelli superiori (3+)
+1630	Versione
+1631	Verticale
+1632	Linee verticali
+1633	Scostamento verticale
+1634	Vista
+1635	W A S D: muoviti tra i caratteri
+1636	Bacchetta
+1637	Attenzione: l’immagine richiede %d caratteri – un set ne ha solo 256. I caratteri simili sono stati uniti.
+1638	Onde
+1639	Trama
+1640	Trama 16
+1641	Benvenuto in
+1642	Benvenuto – in quale modalità vuoi dipingere?
+1643	Quando una cella è piena (2 colori):
+1644	Quando una cella è piena (4 colori):
+1645	Quando una cella è piena, si possono sostituire solo i colori del livello attivo – gli altri livelli restano come sono
+1646	Dove si incontrano due aree di colori simili, viene tracciata una transizione a gradini (25 % · 50 %) con due colori nello stile scelto. Aree piatte, contorni, piccoli dettagli e sagome restano nitidi. Gli stili sono stati ricostruiti da immagini C64 disegnate a mano; il risultato segue sempre le regole multicolor.
+1647	Tutta l’immagine
+1648	Colonne larghe
+1649	Diagonale larga /
+1650	Diagonale larga \\
+1651	Pixel larghi
+1652	Strisce larghe
+1653	Largo: ogni pixel del font diventa un pixel multicolor largo. Pari: il font mantiene la forma (metà larghezza; ideale con le dimensioni 2×, 4×, 6×). Auto: largo per i font piccoli, la versione multicolor per quelli grandi.
+1654	Larghezza
+1656	Windows 11 (Windows 10 può bloccarsi) · macOS (Apple silicon e Intel) · Linux
+1657	Bitmap di Windows (*.bmp)
+1658	Legno
+1659	Cartella di lavoro
+1660	Cartella di lavoro …
+1661	Cartella di lavoro:
+1662	Scrive gli sprite %d–%d (%d° … %d°)
+1663	X %2d  Y %2d   pixel dello sprite %d, %d   %s
+1664	X %3d  Y %3d   Cella %2d,%2d   %%%02b  %s
+1665	X %3d  Y %3d   Cella %2d,%2d   %s
+1666	Giallo/Marrone
+1667	Sì: ripristina  ·  No: scartale
+1668	I tuoi font
+1669	La tua immagine e i suoi livelli restano come sono.
+1670	Zigzag
+1671	Zigzag grande
+1672	Ingrandisci
+1673	Ingrandisci (>) · rotellina del mouse
+1674	Riduci
+1675	Riduci (<) · clic destro: adatta
+1679	attivo ·
+1680	tutti i 16 colori ovunque
+1682	dal basso verso l’alto
+1685	impossibile leggere %s: %v
+1686	le regole delle celle valgono anche per il risultato.
+1687	RAM colore
+1690	colonna %d, riga %d
+1708	file di progetto danneggiato (livello %d)
+1709	file di progetto danneggiato (bordo laterale)
+1710	file di progetto danneggiato: %v
+1711	scuro → chiaro → scuro
+1712	trascina un riquadro pieno
+1713	trascina una linea
+1714	trascina un rettangolo
+1715	trascina: seleziona
+1716	immagine vuota
+1717	vuoto – clicca sui colori qui sotto
+1718	riempi un’area
+1727	foglio di font, %d × %d
+1728	per disegnare; le celle vengono ridotte a
+1729	il fotogramma %d ha un’altra modalità grafica
+1730	scelta libera per cella
+1731	dal basso a sinistra
+1732	dal basso a destra
+1733	dalla selezione
+1734	dall’alto a sinistra
+1735	dall’alto a destra
+1738	mantiene i suoi colori più frequenti; gli altri pixel prendono il più vicino tra quelli.
+1739	tasto sinistro: colore, tasto destro: trasparente, Maiusc: linea retta
+1740	da sinistra a destra
+1741	sinistro: accendi (su un pixel acceso: spegni), destro: spegni, Maiusc: linea retta
+1742	chiaro → scuro → chiaro
+1743	come lo sfondo
+1744	minuscole
+1753	nessun colore animato nella regione
+1754	nessun colore / passo
+1755	non è un progetto C64 DPainter
+1756	non è un progetto C64 DPainter: %v
+1757	niente sovrascritto
+1773	regione vuota
+1774	rimosso (confronto ROM)
+1775	da destra a sinistra
+1777	gira sul C64 – Spazio azzera
+1778	schermo alto
+1779	schermo basso
+1789	disattivato
+1790	colore del testo
+1791	dall’area 24 × 21 vengono tagliati.
+1792	il font del C64 (minuscole)
+1793	il font del C64 (maiuscole)
+1794	il pennello è troppo grande (al massimo 320 × 200 pixel)
+1795	il set di caratteri dell’editor di font
+1796	l’editor di font non ha un set di caratteri
+1797	l’immagine multicolor
+1798	uguale per tutta l’immagine
+1799	questo progetto è stato salvato da una versione più recente di %s
+1800	dall’alto verso il basso
+1801	font sconosciuto
+1802	tipo di font sconosciuto
+1803	maiuscole
+1804	con minuscole
+1805	con questo colore:
+1806	x %3d y %3d  cella %d,%d  %s (%s)
+1812	• Mappa dei colori: 1000 byte per $D800
+1813	• Colori: $D021
+1814	• Colori: $D021, $D022, $D023
+1815	• Font: %d caratteri, %d byte (%s)
+1816	• Mappa: 40 × 25 codici schermo, 1000 byte
+1817	← Indietro
+1818	← Sposta
+1819	↑ Su
+1820	↓ Giù
+1821	↔ Alto / basso
+1822	↕ Sinistra / destra
+1823	↺  Antiorario
+1824	↻  Orario
+2000	Nero
+2001	Bianco
+2002	Ciano
+2003	Giallo
+2004	Arancione
+2005	Marrone
+2006	Rosso chiaro
+2007	Grigio scuro
+2008	Grigio
+2009	Verde chiaro
+2010	Blu chiaro
+2011	Grigio chiaro
+2012	Hires libero
+2013	La tecnica più comune in tutte le immagini analizzate: 25 % = punti a scacchiera a righe alterne, 50 % = righe alterne.
+2014	Linee alterne con punti sparsi – sfumature fini e calme come nei ritratti e negli oggetti lucidi.
+2015	La scacchiera classica: 25 % = punti sparsi, 50 % = scacchiera. Morbida e uniforme, buona per pelle e nuvole.
+2016	Linee che si allargano in strisce, sempre parallele al confine (verticali ai confini verticali) – grafico, come un manifesto.
+2017	Ombreggia scurendo: ogni colore viene retinato con un colore più scuro già presente nella cella 4×8 (o che entra in uno spazio libero). La retinatura automatica scurisce le aree verso i vicini più scuri; il pennello scurisce ciò su cui dipingi.
+2018	Mantieni
+2019	Scegli di nuovo
+2020	Punti raggruppati
+2021	Motivo a linee
+2026	Yliluoma (2 colori)
+2027	Motivo di cella
+2028	Lampeggio
+2029	Pulsazione
+2030	Sfarfallio ogni tanto
+2031	Acceso / spento (nero)
+2032	Luci rincorse
+2033	Doppio lampo
+2034	Alternato
+2035	Battito cardiaco
+2036	Stroboscopio
+2037	Dissolvenza in entrata e in uscita
+2038	Semaforo
+2039	Tubo al neon
+2040	Scintillio
+2041	Acqua
+2042	Cascata
+2043	Acqua (morbida)
+2044	Oceano (profondo)
+2045	Pioggia
+2046	Braci
+2047	Falò
+2048	Ruggine / autunno
+2049	Riflesso dorato
+2050	Aurora
+2051	Bagliore verde
+2052	Arcobaleno
+2053	Plasma
+2054	Disco
+2055	Tossico / acido
+2056	Scala di grigi
+2057	Fumo
+2058	Colorato

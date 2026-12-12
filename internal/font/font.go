@@ -85,8 +85,20 @@ func (f *Face) Glyph(r rune) *Glyph {
 	return f.ascii['?']
 }
 
-// Width misst einen Text.
+// Tr translates interface texts before they are measured or drawn (nil:
+// no translation).
+var Tr func(string) string
+
+// Width misst einen Text (nach der Übersetzung).
 func (f *Face) Width(s string) int {
+	if Tr != nil {
+		s = Tr(s)
+	}
+	return f.WidthRaw(s)
+}
+
+// WidthRaw misst einen Text ohne Übersetzung.
+func (f *Face) WidthRaw(s string) int {
 	w := 0
 	for _, r := range s {
 		w += f.Glyph(r).Adv

@@ -1,0 +1,420 @@
+1	   ·   klik of sleep om het kader te plaatsen, pijltjestoetsen verschuiven het
+2	   ·   klik op de eerste cel; cellen worden rij voor rij gelezen
+3	   ·   vergelijken met de ROM
+4	  (papier)
+5	  ·  ext.
+6	  ·  rechtsklik: bewerken
+7	  ·  klikt vast aan het celraster
+8	 (Shift+X schakelt het uit)
+9	 (T toont/verbergt het)
+10	 (slepen bepaalt de richting vrij)
+11	 (vrije laag – geen kleurregels)
+12	 (verborgen laag)
+13	 (verborgen – toon hem om te zien wat je schildert)
+14	 (eigen)
+15	 (alleen lezen – sla op als project of in een ander formaat)
+16	 (gebruikt als een kleur in een volle cel vervangen moet worden)
+17	 [pagina 2]
+18	-bestanden kunnen alleen gelezen worden. Kies een ander formaat.
+19	 volgt weer de kleurregels – kleuren die niet pasten kregen de dichtstbijzijnde kleur van hun cel
+20	-formaat kan deze afbeelding niet bevatten. Kies een ander formaat.
+21	 verborgen – de kleuren tellen nog mee voor de celregels
+22	 is een
+23	 is al leeg
+24	 is leeg of achtergrond
+25	 is nu vrij: hij negeert de kleurregels (C64-bestanden zetten de afbeelding om bij het opslaan)
+26	 wordt niet gebruikt in de afbeelding
+27	 is de achtergrondkleur – die wordt nooit veranderd
+28	 is de achtergrondkleur – de pixels worden achtergrondpixels (%00)
+29	 samengevoegd met de laag eronder
+30	 omlaag verplaatst
+31	 omhoog verplaatst
+32	 naar PETSCII
+33	 werd de vorige keer niet normaal afgesloten.\n\n
+34	 met al zijn pixels?
+35	 · animatiebereik %d–%d
+36	 · onder
+37	 · past in de rand (%d Hz)
+38	 · loopt in de zichtbare afbeelding (licht flikkeren mogelijk)
+39	 · boven
+40	 – %d pixels pasten daar niet in de kleurregels
+41	 – kies een gereedschap om te stoppen
+42	 – klik in een vlak, of sleep voor richting en breedte
+43	 – klik verwijdert, rechtsklik schuift naar links
+44	 – klik om te stempelen
+45	 – precies de C64-schermgrootte, 1:1 geïmporteerd
+46	 – hier:
+47	 – multicolor-pixels, 1:1 geïmporteerd
+48	 – multicolorversie
+49	 – gecomprimeerd
+50	 – zichtbare lagen samengevoegd. Sla op als .c64dp om de lagen te bewaren.
+51	 – wordt geschaald naar 320 × 200
+52	 – met randkleur
+53	! Druk op F1 voor hulp.
+54	" bestaat al. Klik nogmaals op Opslaan om het te vervangen.
+55	%.1f KB (%d bytes)
+56	%01 Scherm hoog
+57	%10 Scherm laag
+58	%11 Kleur-RAM
+60	%d %s – links: kleur 1, rechts: kleur 2, Ctrl+klik: achtergrond
+61	%d penselen
+62	%d cellen: achtergrondkleur in het gebied ($D021 is gelijk voor het hele scherm)
+63	%d cellen: pixels buiten het gebied zouden ook bewegen
+64	%d tekens geselecteerd
+65	%d tekens: $%02X – $%02X
+66	%d conflicten hersteld
+67	%d conflicten opgelost, %d pixels kregen een gelijkaardige celkleur
+68	%d verschillende tekens · %d in de set (van 256) · kaart 40 × 25
+69	%d groepen · %d bytes/frame
+70	%d nieuw
+71	%d van %d kunnen zonder zichtbaar verschil hersteld worden
+72	%d van %d cellen hebben te veel kleuren
+73	%d overschreven
+74	%d pixels
+75	%d pixels toegevoegd aan "%s" – de afbeelding blijft gelijk
+76	%d willekeurige stappen · cyclus %.2f s
+77	%d gebieden  ·  frame %d  ·  %s
+78	%d losse pixels verwijderd uit "%s"
+79	%d plaatsen liggen in twee gebieden – ze volgen het bovenste
+80	%d plaatsen in %d cellen
+81	%d sprites naast elkaar, %d onder elkaar
+82	%d stappen terug, %d vooruit
+83	%d stappen · cyclus %d frames = %.2f s
+84	%d stappen, elke %d ms één · cyclus %.2f s
+89	%s rand X %2d  Y %3d   Sprite %d   %s
+90	%s is geen tekenset (2048 bytes)
+91	%s wordt gebruikt door %d pixels in %d cellen.
+92	%s van %s gekopieerd naar pagina %d (%d pixels, achtergrond weggelaten)
+93	%s sprite %d: %s
+94	%s · %d × %d schermpixels
+95	%s → %s – klik: volgende kleur, rechtsklik: één stap donkerder
+97	(gevraagd bij het opslaan)
+98	(geen passende bestanden)
+99	(geen recente bestanden)
+100	(geen)
+101	) toegevoegd aan het penseel
+102	) is transparant  ·  Shift+B = standaardpenseel
+103	+ Nieuw
+104	, %d niet mogelijk
+105	, %d niet mogelijk (geen vrije kleurplaats in de cel)
+106	, alle zichtbare lagen worden samengevoegd en elke cel
+107	. De afbeelding ziet er hetzelfde uit.
+108	. Ongedaan maken met Ctrl+Z.
+110	.asm, _data.asm (!byte) en .prg
+111	.bin-bestanden voor je eigen programma's
+113	0  Transparant (achtergrond)
+114	16 met de hand gepixelde C64-scene-afbeeldingen, patroon voor patroon geanalyseerd
+115	160 × 200 pixels, twee keer zo breed
+116	1× en 2× (vergroten X/Y)
+117	2 kleuren bij export voor de C64
+118	2 schermpixels breed. 8×8 = precies één kleurcel.
+119	2×1 pixel
+120	3 kleuren
+121	3 kleuren: licht → donker
+122	3 × 7, één multicolor-cel
+123	320 × 200 pixels
+124	3D-blok
+125	4 kleuren
+126	4 kleuren: licht → donker
+127	4 × 8 cellen: achtergrond + 3 kleuren
+128	4 × 8 dubbelbrede pixels in vier kleuren (de bits blijven, zoals op de C64) – C schakelt
+129	40 × 25 cellen vormen de afbeelding van 160 × 200 pixels.
+130	5 kleuren
+131	5 kleuren: donker → licht → donker
+132	5 kleuren: licht → donker
+133	5 kleuren: licht → donker → licht
+134	8 × 8 cellen: elk 2 kleuren
+135	8 × 8 pixels in de tekenkleur
+136	8 × 8, kleine / hoofdletters
+137	8×8-cel
+138	: klik om te vergrendelen / ontgrendelen
+140	> **Op de Mac:** sneltoetsen gebruiken de Command-toets (als Cmd getoond) en de Option-toets. Voor kleur 2 gebruik je de rechtermuisknop of een klik met twee vingers op het trackpad. Wie Command of Control ingedrukt houdt tijdens het schilderen, tekent een rechte lijn. Op een trackpad verschuiven twee vingers de weergave, knijpen zoomt, en Cmd + twee vingers zoomt ook.
+144	Een hires-afbeelding kan niet als Koala (multicolor) opgeslagen worden. Kies .c64dp, .art, .dd, .png of .prg.
+145	Een multicolor-afbeelding kan niet als hires-bestand opgeslagen worden. Kies .c64dp, .kla, .png of .prg.
+146	Een tekenprogramma voor de bitmapmodi van de C64 (multicolor en hires) voor
+148	ACME-assemblerbron (*.asm)
+149	ACME-programma + data (.asm)
+150	ACME-programma + data (.asm, .prg) …
+151	ACME-programma + data …
+152	ACME-bron (*.asm)
+153	ACME-bron (.asm) …
+154	ACME-bron + ruwe data (*.asm)
+155	ACME-bron met zijrand (.asm) – experimenteel …
+156	Over
+157	Over C64 DPainter
+158	Boven de afbeelding
+159	Actieve laag
+160	Werkelijke grootte (100 %)
+161	Toevoegen
+162	Een kleur toevoegen:
+163	Een lettertype toevoegen
+164	Een lege laag boven de actieve toevoegen
+165	Lettertype toevoegen …
+166	Voegt de pixels die toch bewegen toe aan het gebied – ideaal voor water
+167	De afbeelding aanpassen
+168	Aanpassingen
+170	Na
+171	Na "Importeren" wordt de afbeelding meteen in dit formaat opgeslagen (de bestandsnaam wordt gevraagd)
+172	Na een reparatie zijn de celkleuren veranderd: neem deze afbeelding over in het tekenprogramma
+173	Airbrush
+174	Airbrush (A)
+175	Alles
+176	Alle %d cellen passen bij de C64 (≤ %d kleuren + achtergrond)
+177	Alle %d cellen passen bij de C64 (≤ 2 kleuren)
+178	Alle 256 tekens na elkaar, 40 per rij, als afbeelding van 320 × 200
+179	Alle 256 tekens na elkaar, 40 per rij, als C64-bitmap (hires: Art Studio, multicolor: Koala)
+180	Alle kleuren op helderheid
+181	Alle bestanden
+182	Alle lagen gewist (achtergrondkleur behouden)
+183	Alle ondersteunde bestanden
+184	Ook als animatie in de volgende sprites
+185	Ook geïnverteerde tekens
+191	Een lege tekenset
+192	Analyse
+193	Hoek
+194	Geanimeerde kleuren (klik verwijdert):
+195	Animatie
+196	Animatie geëxporteerd: %s (%d frames, %d bytes)
+197	Animatie: sprites %d–%d, %d° per stap – spatie speelt af
+198	Een ander getal geeft andere strepen
+199	Elke hoek, met of tegen de klok in, ook als animatie (Shift+R)
+200	Toevoegen
+201	Geldt bij het oppakken en voor "Als penseel gebruiken"
+202	Toepassen
+203	Bogen
+204	Vlak
+205	Indeling
+206	Indeling van de tekens (ook in het menu Tekens)
+213	Kunstenaar
+214	Kunstenaarsparen
+215	Zoals de webversie van Retropixels: Bayer 2×2, YUV, meest voorkomende kleuren, automatisch contrast
+216	Hooguit %d schilderlagen (plus de sjabloon)
+217	Hooguit 64 frames
+219	Auto
+220	Automatische back-up (elke 3 minuten)
+221	Automatische back-up mislukt:
+222	Automatische back-up uit
+223	Automatische back-up aan: elke 3 minuten naar
+224	Auto-dithering (%s): %d pixels veranderd
+225	Auto-dithering (experimenteel)
+226	Auto-dithering hele afbeelding …
+227	Auto-dithering werkt alleen in multicolor-afbeeldingen
+228	Auto-dithering … (experimenteel)
+229	Automatisch contrast
+230	Automatisch contrast: elk kleurkanaal uitrekken
+231	Gemiddeld
+232	As X
+233	As Y
+234	As naar het midden
+235	Heen en weer
+236	Terug naar het ROM-teken
+237	Terug naar het teken uit de C64-ROM
+238	Terug naar de originele afbeelding
+239	Terug naar de originele afbeelding (de gebieden blijven)
+240	Terug naar de afbeelding
+241	Terug naar de afbeelding zoals ze geladen werd (de gebieden blijven)
+242	Achtergrond
+243	Achtergrond $D021
+244	Achtergrond ($D021)
+245	Achtergrond ($D021, bitpaar %00)
+246	Achtergrond (transparant)
+247	Achtergrondkleur ($D021)
+248	Achtergrondkleur ($D021):
+249	Achtergrondkleur transparant
+250	Achtergrond: %s  ·  cellen met alle 4 kleuren: %d van 1000  ·  palet: %s
+252	Back-up opgeslagen in
+254	Achteruit
+255	Mand
+256	Mandvlechtwerk
+259	Bayer 4×4, YUV, beste keuze, automatisch contrast – rustige patronen, ware kleuren
+261	Voor
+262	Achter (muur)
+263	Onder de afbeelding
+264	Buigen (grepen)
+265	Penseel buigen …
+266	Buiggrepen
+267	De hele selectie buigen: sleep een greep dwars om te buigen, langs de rand om het hoogste punt te verschuiven
+268	Buigen: sleep een greep – dan "Als penseel gebruiken" of Toepassen
+269	Afschuining
+270	Grote stenen
+271	Groot dambord
+272	Grote cirkels
+273	Grote stippen
+274	Grote schubben
+275	Grote golven
+277	Bitmaplettertypen
+278	Mengen
+279	Blok (strikt)
+280	Blokpen 2×2
+281	Blokken
+282	Blokken & tinten
+283	Blauw
+284	Blauw (vol)
+285	Blauwe ruis
+286	Vet
+287	Rand
+288	Rand ($D020)
+289	Randkleur ($D020):
+290	Beide
+291	Bakstenen
+292	Helderheid
+293	Penseel
+294	Penseel %s %d (+/− verandert de grootte)
+295	Penseel als selectie (om het te transformeren)
+296	Penseel houdt zijn eigen kleuren
+297	Penseel geladen:
+298	Penseel markeert hele cellen
+299	Penseel opgeslagen:
+300	Penseelgrootte
+301	Penseel:
+302	Penseel: %d × %d schermpixels
+303	Penselen
+306	C64 DPainter-lettertype (*.c64font)
+307	C64 DPainter-project
+308	C64 DPainter-project met lagen (*.c64dp)
+309	C64 DPainter-sprites (*.c64sprites)
+311	C64 ROM hoog
+312	C64-basis
+314	C64-tekenset
+315	C64-tekenset (*.64c, *.bin, *.chr)
+316	C64-tekenset, multicolor
+317	C64-controle
+318	C64-lettertype kleine letters
+319	C64-lettertype hoofdletters
+320	C64-lettertypen: de tekenset hoofdletters / grafisch of kleine letters
+321	C64-afbeelding
+322	C64-programma (*.prg)
+323	C64-programma (.prg)
+324	C64-programma (.prg) …
+325	C64-programma met zijrand (.prg) – experimenteel …
+328	C: schakelen (de bits blijven, zoals op de C64)
+329	CRT-voorbeeld
+330	CRT-voorbeeld geopend (Shift+V sluit het)
+331	CRT-voorbeeldvenster
+332	CRT-voorbeeldvenster (Shift+V)
+333	Annuleren
+334	Kan het bestand niet openen:\n
+335	Kan bestand niet lezen:\n
+336	Kan afbeelding niet lezen: %v
+337	Kan het penseel niet lezen:\n
+338	Kan het bestand niet lezen:\n
+339	Kan het lettertypeblad niet lezen:\n
+340	Kan de afbeelding niet lezen:\n
+341	Kan deze afbeelding niet als penseel gebruiken:\n
+342	Celkleuren wisselen
+343	Celkleur-wisselpenseel
+344	Celkleur-wisselpenseel: een kleur cel voor cel wisselen
+345	Celkleuren
+346	Celkleuren:
+347	Celraster
+348	Celverschuiving
+349	Celreparatie
+350	Celreparatiepenseel
+351	Celreparatie: %d cellen hersteld
+352	Celreparatie: schilder over cellen met te veel kleuren
+353	Celwisselpenseel:
+354	Cel onder de muis
+355	Cellen
+356	Cellen mogen meer dan 2 kleuren hebben; ze worden verminderd bij export voor de C64.
+357	Cellen die minstens half gemarkeerd zijn worden vol, de andere leeg
+358	Cellen → tekens
+359	Midden
+360	Keten
+361	Kleuren wijzigen …
+362	Alleen de tekens wijzigen, hun kleuren behouden (3)
+363	Alleen de kleur van tekens wijzigen (2)
+364	Gewijzigde pixels: %d  ·  cellen met nieuwe kleuren: %d  ·  achtergrond blijft %s
+365	Wijzigingen
+366	Wijzigingen worden meteen in de afbeelding getoond. De kleur
+367	Teken
+368	Teken
+369	Teken $%02X   ·   %s   ·   %s
+370	Tekenkleur
+371	Tekenkleur (0–7)
+372	Tekenraster en volgorde …
+373	Tekenhoogte
+374	Alleen teken
+375	Tekenset
+376	Tekenset uit %s: %d tekens – Bestand "Afbeelding exporteren" slaat ook de kaart op
+377	Tekensets (*.c64font, *.bin, *.64c)
+378	Tekenbreedte
+379	Tekens
+380	Tekens 128–255 worden de geïnverteerde tekens 0–127
+381	Tekens die in hooguit zoveel pixels verschillen worden één
+382	Dambord
+383	Dambord 2×2
+384	Dambord 4×4
+385	Dambord 8
+386	Dambord 1/2
+387	Chevrons
+388	Automatisch kiezen
+389	Map kiezen
+390	Verloop kiezen …
+391	Palet kiezen (%d paletten)
+392	Palet kiezen …
+393	Kies de map voor je patronen (gebruikt door al je afbeeldingen)
+394	Kies de werkmap
+395	Kiezen …
+396	Chroom
+397	Cirkel
+398	Cirkel (C) / gevuld (Shift+C)
+399	Klassiek 25/50/75 %
+400	Klassiek 5×7
+401	Klassieke kleurcyclus: de kleuren lopen door een keten
+402	Opruimen
+403	Ongebruikte celkleuren opruimen
+404	Wissen
+405	Wissen:
+406	Actieve laag wissen
+407	Lijst wissen
+408	Afbeelding wissen
+409	Zijrand wissen
+410	Het masker wissen
+411	Wissen, inverteren, spiegelen, kopiëren en plakken werken op alle geselecteerde tekens.
+412	Klik op een cel en typ (6)
+413	Klik op een plaats om de sprite ervan te kiezen.
+414	Klik op een toestand om ernaar terug (of vooruit) te gaan. Grijs: ongedane stappen die je opnieuw kunt doen.
+415	Klik en typ – Enter of Esc beëindigt
+416	Klik in een vlak om het vanaf dat punt te vullen. Klik en sleep om richting en breedte te bepalen.
+417	Klik in een vlak: het verloop begint bij het klikpunt. Klik en sleep: het slepen bepaalt richting en breedte.
+418	Klik of sleep: kies het zichtbare gebied
+419	Klik of sleep: losse penseeltikken  ·  Ctrl = rechte lijn
+420	Klik om deze sectie in te klappen
+421	Klik om deze sectie te tonen
+422	Klik, en klik dan op de sprite voor deze plaats in de lijst hierboven
+423	Klik: een vlak van dezelfde kleur vullen (met patroon)
+424	Klik: een vlak vanaf dat punt met het verloop vullen  ·  slepen: richting en breedte  ·  Shift+F: verloop kiezen
+425	Klik: op deze laag schilderen
+426	Klik: een kleur kiezen (links = kleur 1, rechts = kleur 2)
+427	Klik: op kleur 1 zetten (rechtsklik: kleur 2). Al zijn pixels veranderen mee.
+428	Klik: het vlak van de geanimeerde kleuren (of van één kleur) · Alt verwijdert
+429	Klikken klikken vast aan het spriteraster (24×21)
+430	Klembord is leeg
+431	Sluiten
+432	PETSCII-editor sluiten
+433	Kleurcyclus sluiten
+434	Lettertype-editor sluiten
+435	Sprite-editor sluiten
+436	Wolken
+437	Gegroepeerde stippen
+439	Grove stippen
+440	Kol %2d  Rij %2d   $%02X  %s
+441	Kleur
+442	Kleur %d van %d (licht → donker) – klik, kies dan rechts een kleur
+443	Kleur %d: %d %s
+444	Kleur (A = automatisch, geïnverteerd)
+445	Kleur 1:
+446	Kleur 1: %s · Kleur 2: %s
+447	Kleur 2
+448	Kleur 2:
+449	Kleur-RAM $D800
+450	Kleurketen
+451	Kleurconflict (cel vol)
+452	Kleurcyclus
+453	Hulp bij kleurcyclus
+454	Kleurcyclusproject (*.d64cc)
+455	Kleurcyclus werkt met multicolor-afbeeldingen. Zet de afbeelding om naar multicolor (Bestand → Nieuw, of importeer als multicolor) – of laad een Koala-afbeelding in het kleurcyclusvenster.
+456	Kleurcyclus …
+457	Kleurafstemming
+458	Kleurafstemming:
+459	Pipet

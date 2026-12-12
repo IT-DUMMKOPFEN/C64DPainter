@@ -4,6 +4,7 @@ import (
 	"c64dpainter/internal/c64"
 	"c64dpainter/internal/font"
 	"c64dpainter/internal/gfx"
+	"strings"
 )
 
 // MenuItem ist ein Menüeintrag. Heading = nicht anklickbare Zwischenüberschrift.
@@ -69,6 +70,7 @@ func (a *App) buildMenus() {
 		{Title: "Edit", Items: []MenuItem{
 			{Label: "Undo", Key: "Ctrl+Z  U", Action: a.undo, Enabled: func() bool { return len(a.undos[a.page]) > 0 }},
 			{Label: "Redo", Key: "Ctrl+Y", Action: a.redo, Enabled: func() bool { return len(a.redos[a.page]) > 0 }},
+			item("Undo history …", "", func() { a.later(a.openHistory) }),
 			sep(),
 			{Label: "Cut", Key: "Ctrl+X", Action: a.selCut, Enabled: hasSel},
 			{Label: "Copy", Key: "Ctrl+C", Action: a.selCopy, Enabled: hasSel},
@@ -192,11 +194,39 @@ func (a *App) buildMenus() {
 			{Label: "Double size", Key: "Shift+H", Action: func() { a.transformQuick(qDouble) }, Enabled: selOrBrush},
 			sep(),
 			{Label: "Brush keeps its own colors", Check: func() bool { return a.customOwnColor }, Action: func() { a.customOwnColor = !a.customOwnColor }, Enabled: func() bool { return a.brushShape == BrushCustom && a.custom != nil }},
+			sep(),
+			{Label: "Outline the brush (color 1)", Action: func() { a.outlineBrush(false) }, Enabled: func() bool { return a.brushShape == BrushCustom && a.custom != nil }},
+			{Label: "Remove the outline", Action: func() { a.outlineBrush(true) }, Enabled: func() bool { return a.brushShape == BrushCustom && a.custom != nil }},
+		}},
+		{Title: "Animation", Items: []MenuItem{
+			item("New frame (copy of this one)", "", func() { a.animAdd(true) }),
+			item("New empty frame", "", func() { a.animAdd(false) }),
+			{Label: "Delete frame", Action: a.animDelete, Enabled: func() bool { return a.animCount() > 1 }},
+			{Label: "Move frame left", Action: func() { a.animMove(-1) }, Enabled: func() bool { return a.an().cur > 0 }},
+			{Label: "Move frame right", Action: func() { a.animMove(1) }, Enabled: func() bool { return a.an().cur < a.animCount()-1 }},
+			sep(),
+			{Label: "Previous frame", Key: "PgUp", Action: func() { a.animGoto(a.an().cur - 1) }, Enabled: func() bool { return a.an().cur > 0 }},
+			{Label: "Next frame", Key: "PgDn", Action: func() { a.animGoto(a.an().cur + 1) }, Enabled: func() bool { return a.an().cur < a.animCount()-1 }},
+			{Label: "Play", Check: func() bool { return a.an().playing }, Action: a.animPlay, Enabled: func() bool { return a.animCount() > 1 }},
+			{Label: "Onion skin", Check: func() bool { return a.an().onion }, Action: func() { a.an().onion = !a.an().onion }},
+			sep(),
+			head("Export"),
+			{Label: "C64 program (.prg) …", Action: func() { a.later(func() { a.animExport("prg") }) }, Enabled: func() bool { return a.animCount() > 1 }},
+			{Label: "ACME source (.asm) …", Action: func() { a.later(func() { a.animExport("asm") }) }, Enabled: func() bool { return a.animCount() > 1 }},
 		}},
 		{Title: "Tools", Items: []MenuItem{
 			item("PETSCII editor …", "", func() { a.later(a.openPetscii) }),
 			item("Sprite editor …", "", func() { a.later(a.openSprites) }),
 			item("Font editor …", "", func() { a.later(a.openFontEditor) }),
+			item("Color cycling …", "", func() { a.later(a.openCycling) }),
+			item("FlipperJ: FLI converter …", "", func() { a.later(a.openFlipperJ) }),
+			item("Mufflon: NUFLI/MUIFLI converter …", "", func() { a.later(a.openMufflon) }),
+			item("Intro generator …", "", func() { a.later(a.openIntroTool) }),
+			sep(),
+			item("Sprites over the picture …", "", func() { a.later(a.openOverlay) }),
+			sep(),
+			check("Cell repair brush", "", func() bool { return a.tool == ToolRepair }, func() { a.setTool(ToolRepair) }),
+			item("Repair all cells", "", a.repairAll),
 		}},
 		{Title: "View", Items: []MenuItem{
 			item("Zoom in", ">", func() { a.zoomStep(1, -1, -1) }),
@@ -216,10 +246,19 @@ func (a *App) buildMenus() {
 			sep(),
 			check("Mirrored view", "Shift+M", func() bool { return a.mirrorView }, a.toggleMirrorView),
 			check("CRT preview window", "Shift+V", func() bool { return a.crt.open }, a.toggleCRT),
+			check("Magnifier (second view)", "F6", func() bool { return a.mag.open }, a.toggleMagnifier),
 			check("Symmetry (paint mirrored)", "Shift+X", func() bool { return a.set.Sym.On }, a.toggleSymmetry),
 		}},
 		{Title: "Options", Items: []MenuItem{
 			item("Choose palette …", "P", a.openPaletteDialog),
+			sep(),
+			head("Paint modes"),
+			item("Paint modes (stencil, cycle draw …) …", "", func() { a.later(func() { a.modal = &modesDialog{} }) }),
+			check("Stencil (locked colors)", "", func() bool { return a.set.Paint.Stencil }, func() { a.set.Paint.Stencil = !a.set.Paint.Stencil; a.saveSettings() }),
+			check("Pixel-perfect freehand", "", func() bool { return a.set.Paint.PixelPerfect }, func() { a.set.Paint.PixelPerfect = !a.set.Paint.PixelPerfect; a.saveSettings() }),
+			check("Tile mode (wrap around)", "", func() bool { return a.set.Paint.Wrap }, func() { a.set.Paint.Wrap = !a.set.Paint.Wrap; a.saveSettings() }),
+			check("Cycle draw", "", func() bool { return a.set.Paint.Cycle }, func() { a.set.Paint.Cycle = !a.set.Paint.Cycle; a.saveSettings() }),
+			check("Antialias (smooth edges)", "", func() bool { return a.set.Paint.Antialias }, func() { a.set.Paint.Antialias = !a.set.Paint.Antialias; a.saveSettings() }),
 			sep(),
 			head("Color conflict (cell full)"),
 			check("Block (strict)", "", func() bool { return a.set.Conflict == 0 }, func() { a.setConflict(0) }),
@@ -268,8 +307,12 @@ func (a *App) drawMenuBar() {
 	logo := gfx.Rect{X: x - 1, Y: r.Y + 4, W: 16, H: 16}
 	drawLogo(m, logo)
 	x += 20
-	x += m.Text(font.UIB, x, r.Y+(r.H-font.UIB.Height)/2, AppName, th.MenuText) + 18
-	for i, mn := range a.menus {
+	title := AppName
+	if a.menuTitle != "" {
+		title = a.menuTitle
+	}
+	x += m.Text(font.UIB, x, r.Y+(r.H-font.UIB.Height)/2, title, th.MenuText) + 18
+	for i, mn := range a.menuList() {
 		w := font.UI.Width(mn.Title) + 20
 		mr := gfx.Rect{X: x, Y: r.Y, W: w, H: r.H - 1}
 		mn.x, mn.w = x, w
@@ -303,7 +346,7 @@ func (a *App) drawMenuBar() {
 	}
 	drawIcon(m, "help", hr.X+5, hr.Y+2, th.MenuText, th.Accent)
 	if c, _ := a.ui.press("helpbtn", hr, 0); c {
-		a.openHelp("")
+		a.openHelp(a.menuHelp)
 	}
 	a.ui.Tip("helpbtn", hr, "Help (F1)")
 	// Seite / Theme-Schalter
@@ -322,13 +365,45 @@ func (a *App) drawMenuBar() {
 		a.saveSettings()
 	}
 	a.ui.Tip("themebtn", tr, "Toggle light / dark")
-	if a.page == 1 {
+	// language
+	code := strings.ToUpper(a.set.Lang)
+	if code == "" {
+		code = "EN"
+	}
+	lr := gfx.Rect{X: tr.X - 34, Y: r.Y + 2, W: 30, H: r.H - 5}
+	if a.ui.hover(lr) && a.menuOpen < 0 {
+		m.FillA(lr, th.MenuSel, 40)
+	}
+	m.Frame(gfx.Rect{X: lr.X + 2, Y: lr.Y + 2, W: lr.W - 4, H: lr.H - 4}, th.MenuText)
+	m.TextC(font.UIB, lr, code, th.MenuText)
+	if c, _ := a.ui.press("langbtn", lr, 0); c && a.modal == nil {
+		a.later(func() { a.modal = &langDialog{} })
+	}
+	a.ui.Tip("langbtn", lr, "Language")
+	tr = lr
+	if a.menuClose != "" {
+		w := font.UI.Width(a.menuClose) + 20
+		cr := gfx.Rect{X: tr.X - w - 10, Y: r.Y + 2, W: w, H: r.H - 5}
+		if a.ui.ButtonEx("edclose", cr, a.menuClose, true, a.menuOpen < 0) && a.menuCloseFn != nil {
+			a.later(a.menuCloseFn)
+		}
+		a.ui.Tip("edclose", cr, "Back to the picture")
+	}
+	if a.page == 1 && a.menuTitle == "" {
 		s := "Page 2"
 		w := font.UIB.Width(s) + 12
 		pr := gfx.Rect{X: tr.X - w - 8, Y: r.Y + 4, W: w, H: r.H - 9}
 		m.Fill(pr, th.Accent)
 		m.TextC(font.UIB, pr, s, th.AccentText)
 	}
+}
+
+// menuList is the menu bar of the paint program or of an open tool.
+func (a *App) menuList() []*Menu {
+	if a.curMenus != nil {
+		return a.curMenus
+	}
+	return a.menus
 }
 
 func drawThemeIcon(m *gfx.Image, r gfx.Rect, c, bg uint32, dark bool) {
@@ -359,7 +434,7 @@ func circleOutline(m *gfx.Image, cx, cy, r int, c uint32) {
 func (a *App) drawMenuDropdown() {
 	th := a.th
 	m := a.img
-	mn := a.menus[a.menuOpen]
+	mn := a.menuList()[a.menuOpen]
 	f := font.UI
 	// Größe
 	w := 0

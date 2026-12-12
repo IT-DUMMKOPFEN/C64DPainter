@@ -1,0 +1,64 @@
+C64 Intro Generator - Changelog
+===============================
+
+Version 0.5
+-----------
+- The space key or the fire button of the joystick in port 2 ends the
+  intro; then the C64 makes a reset.
+- The intro generator is also part of C64 DPainter 1.3
+  (Tools -> Intro generator ...), there with "Use the current picture".
+
+Version 0.4
+-----------
+- Scroller font: fonts made with C64 DPainter (.c64font) can be loaded
+  or dropped onto the window, as well as raw character sets (.64c,
+  .bin, .chr, also 4096 bytes). A window shows the characters and asks
+  whether the whole character set is used or only the important
+  characters (letters, digits and + - ( ) . , : ; # ! " $ % & / = ? ');
+  the others stay empty. A ` in the text becomes an apostrophe.
+- Only the 64 characters the scroll text can show are stored; the
+  program code follows right after them (1.5 KB more room for music).
+- Colour movement is now simply on or off; the colours move with the
+  text.
+- Edge fade: dark colours no longer turn black at the first fade column.
+
+Version 0.3
+-----------
+- Scroller colours: a colour source (8 single colours, rainbows, fire,
+  ice, grey shine, the 13 Krajzewicz gradients, or the colours of the
+  raster bars), an edge fade of 0-12 columns that keeps the hue or runs
+  through all brightness levels, and colour movement with or against
+  the text, 1-10 frames per step.
+- Speed codes in the scroll text, inserted with buttons: {0} stops the
+  text (1-10 s, default 3), {1} normal speed, {+1}..{+5} 2x to 6x as
+  fast (at most 8 pixels per frame). A code acts when it enters the
+  screen at the right; the text starts again at normal speed.
+- Tested under full load: rolling bars, moving colours, fast scroller
+  and music in the same frame keep the raster stable.
+
+Version 0.2
+-----------
+- Raster bars: 13 new colour gradients after Daniel Krajzewicz,
+  "Stretching the c64 Palette" (CC BY 4.0), with 8 patterns: plain,
+  simple split, scaled split, dithering x2/x3/x4, full stacked and
+  half stacked. A "Gap" slider sets the black lines between two bars.
+  The source is named in the info window and in Licenses.
+- Raster bars: "Between the colour lines" puts one line in the
+  background colour after every colour line (0 or 1 line), which makes
+  the bars twice as high. Works with every bar preset and pattern.
+- Raster bars always repeat as whole patterns, whatever the number of
+  bar rows: still bars show only complete bars, centred in the bar area
+  (a bar higher than the area shows its middle). Rolling bars move
+  through the repeated pattern without a seam.
+- Position: "Raster bars up to the scroller" can be switched off. Then
+  "Bar rows" sets the height of the bars, and the scroller can move
+  further down while the rows in between stay free (background and
+  border colour, still cycle exact).
+- Fixed: at the start the paint program's mode window ("Welcome - which
+  mode ...") no longer appears.
+
+Version 0.1
+-----------
+- First stand-alone version for macOS (Apple silicon): logo from KLA,
+  ART or PNG, scroll text, own scroller font, stable raster bars, SID
+  music (1x speed), live preview, .prg and ACME source export.

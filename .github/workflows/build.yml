@@ -52,10 +52,13 @@ jobs:
       - name: Build all programs
         run: tools/build-all.sh
 
+      - name: Build the intro generator (macOS, Apple silicon)
+        run: DIST=dist tools/build-intro.sh
+
       - uses: actions/upload-artifact@v6
         with:
           name: C64DPainter-Windows
-          path: dist/C64DPainter.exe
+          path: dist/C64DPainter-Windows.zip
 
       - uses: actions/upload-artifact@v6
         with:
@@ -76,6 +79,11 @@ jobs:
         with:
           name: C64DPainter-Linux-arm64
           path: dist/c64dpainter-linux-arm64.tar.gz
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: C64IntroGenerator-macOS-Silicon
+          path: dist/C64IntroGenerator-macOS-Silicon.zip
 
   release:
     if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')

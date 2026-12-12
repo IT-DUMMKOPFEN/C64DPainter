@@ -73,6 +73,7 @@ func (h *helpDialog) back() {
 }
 
 func (h *helpDialog) Draw(a *App, r gfx.Rect) {
+	defer a.trOff()()
 	u := &a.ui
 	m := a.img
 	th := a.th
@@ -83,7 +84,7 @@ func (h *helpDialog) Draw(a *App, r gfx.Rect) {
 	m.Frame(lr, th.Border)
 	// the list scrolls when it is longer than the window
 	listH, selY := 6, 0
-	for _, t := range helpTopics {
+	for _, t := range activeHelp() {
 		if t.group != "" {
 			listH += 24
 		}
@@ -106,7 +107,7 @@ func (h *helpDialog) Draw(a *App, r gfx.Rect) {
 	h.listScroll = clampI(h.listScroll, 0, max(0, listH-lr.H+6))
 	oldClip := m.SetClip(lr.Inset(1).Intersect(m.Clip))
 	y := lr.Y + 6 - h.listScroll
-	for _, t := range helpTopics {
+	for _, t := range activeHelp() {
 		if t.group != "" {
 			m.TextL(font.UIB, gfx.Rect{X: lr.X + 10, Y: y + 4, W: lw - 20, H: 20}, t.group, th.TextDim)
 			y += 24
@@ -480,11 +481,19 @@ type helpTopic struct {
 	id, title, group, body string
 }
 
+// activeHelp: the help in the language of the interface (English or German).
+func activeHelp() []helpTopic {
+	if tr.lang == "de" && len(helpTopicsDE) > 0 {
+		return helpTopicsDE
+	}
+	return helpTopics
+}
+
 func findTopic(id string) helpTopic {
-	for _, t := range helpTopics {
+	for _, t := range activeHelp() {
 		if t.id == id {
 			return t
 		}
 	}
-	return helpTopics[0]
+	return activeHelp()[0]
 }

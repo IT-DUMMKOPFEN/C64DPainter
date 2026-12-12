@@ -1,0 +1,623 @@
+460	Pipette (,) – også Alt+klikk
+461	Fargeskala
+462	Fargelegg
+463	Farger
+464	Kolonne %d, rad %d  (4×8 piksler)
+465	Kolonne %d, rad %d  (8×8 piksler)
+466	Kolonner
+467	Tegneserie
+468	Sammenlign med C64-ROM-en
+469	Sammenlign med C64-ROM-en (B, hires)
+470	Datamaskin /
+471	Konflikt: blokker
+472	Konflikt: nærmeste farge
+473	Konflikt: erstatt
+474	Kontrast
+475	Konverter
+476	Konverter mal til C64-bilde …
+477	Konverter bildet eller et foto …
+478	Konverter til
+479	Konverter til PETSCII
+480	Konvertert
+481	Konvertert:
+482	Kopiert (Ctrl+V limer inn)
+483	Kopierer utvalget (eller hele bildet) fra det aktive laget til samme sted på den andre siden – bakgrunnspiksler utelates
+484	Kobber/Gull
+485	Kopier
+486	Kopier til annen side
+487	Kopier til den andre siden (bakgrunn gjennomsiktig)
+488	Kopier bilde til annen side
+489	Kopier utvalg til den andre siden (bakgrunn gjennomsiktig)
+490	Kopier sprite
+491	Kopier det aktive laget
+492	Tell i multicolor-piksler (bredere)
+493	Laget av
+494	Kryssskravering
+495	Kryss
+496	Kryss 16
+512	Gjeldende bilde
+513	Gjeldende:
+514	Kurve
+515	Kurve (Q)
+516	Kurver, diagonaler & symboler
+517	Egen
+518	Egen (skriv tegnene nedenfor)
+519	Egen pensel: %d × %d piksler
+520	Egen pensel: utvalg → "Bruk som pensel"
+521	Egne farger
+522	Klipp ut
+523	Skjær skriftarket opp i tegn
+524	Syklus-kode
+525	Syklustegning
+526	Syklustegning: fargen går gjennom en skala mens du maler
+527	Strøk per farge
+528	Mørk
+529	Mørkhet
+530	Streker
+531	Standardinnstillinger
+532	Grader
+535	Slett
+536	Slett:
+537	Slett (Del)
+538	Slett bilde
+539	Slett lag
+540	Slett område
+541	Slett utvalg
+542	Slett stil
+543	Slett det aktive laget
+545	Demologo
+546	Tetthet
+547	Skrivebord
+548	Detaljer
+549	Diagonal
+550	Diagonal /
+551	Diagonal \\
+552	Diagonal overgang
+553	Diagonal veving
+554	Rute
+555	Rute: et kvadrat dreid 45°
+556	Ruter
+557	Retning
+558	Avstand
+559	Dithering
+560	Dither-pensel (eksperimentell)
+561	Dither-penselen bruker nå:
+562	Dither-pensel, eksperimentell (Shift+D) · høyreklikk: auto-dithering
+563	Dither-trinn per side: 1 = 50 %, 2 = 25 % + 50 %, 3 = 12 % + 25 % + 50 %
+564	Dither-stiler
+565	Dither med
+566	Dithret
+567	Dithret overgang
+568	Dithering
+569	Dokumenter
+574	Doodle pakket
+577	Prikkrutenett 32
+578	Prikker
+579	Prikker (S)
+580	Dobbelt omriss
+581	Dobbel størrelse
+582	Dobbel størrelse (Shift+H)
+583	Nedlastinger
+584	Dra et rektangel for å kopiere det som pensel, klikk så for å stemple (5)
+585	Dra et rektangel · Alt fjerner
+586	Dra et rektangel; dra utvalget for å kopiere det, Del sletter, I inverterer, X / Y speiler (7)
+587	Dra fra hjørne til hjørne: fylt kvadrat (på skjermen)
+588	Dra fra hjørne til hjørne: kvadrat (på skjermen)
+589	Dra fra midten: sirkel
+590	Dra fra midten: ellipse
+591	Dra fra midten: fylt sirkel
+592	Dra fra midten: fylt ellipse
+593	Dra fra midten: fylt sekskant  ·  retning = rotasjon, Shift = oppreist
+594	Dra fra midten: fylt stjerne  ·  retning = rotasjon, Shift = oppreist
+595	Dra fra midten: fylt trekant  ·  retning = rotasjon, Shift = oppreist
+596	Dra fra midten: sekskant  ·  retning = rotasjon, Shift = oppreist
+597	Dra fra midten: stjerne  ·  retning = rotasjon, Shift = oppreist
+598	Dra fra midten: trekant  ·  retning = rotasjon, Shift = oppreist
+599	Dra inne i utvalget for å plassere en kopi et annet sted.
+600	Dra hjørnene for å forvrenge utvalget i perspektiv
+601	Dra spritene. Sprite 0 er fremst.
+602	Dra for å flytte
+603	Dra for å smøre fargene ut langs strøket. Penselform og -størrelse fra panelet Pensel. I fulle celler brukes nærmeste cellefarge.
+604	Dra: grunnlinje, flytt så musen og klikk for å bøye
+605	Dra: visk ut på det aktive laget (det blir gjennomsiktig)  ·  Ctrl = rett linje
+606	Dra: fylt rektangel  ·  Shift = kvadrat
+607	Dra: linje  ·  Shift = fest til 45°
+608	Dra: flytt visningen
+609	Dra: mal sammenhengende  ·  Ctrl = rett linje (Shift = 45°)  ·  høyre knapp = farge 2
+610	Dra: rektangel  ·  Shift = kvadrat
+611	Dra: velg  ·  dra inni = flytt en kopi (Shift = flytt og klipp ut)
+612	Dra: smør fargene ut langs strøket  ·  styrke i sidepanelet
+613	Tegn
+614	Tegn rundt et område (et klikk markerer én piksel) · Alt fjerner
+615	Tegn tegnet i fargen (1)
+617	Slipp pensel (Esc)
+618	Slagskygge
+619	Slipp penselen
+621	Dupliser
+622	Dupliser lag
+623	Skumring
+624	Hver 12×21-blokk: egen farge + MC 1/2
+625	Jord
+626	Kant → midte
+627	Rediger
+628	Rediger flere sprites som ett stort bilde.
+629	Rediger gruppen i midten
+630	Rediger sprite-gruppen
+631	Rediger …
+632	Ellipse
+633	Ellipse (E) / fylt (Shift+E)
+634	Glør
+635	Preget
+637	Visk ut masken
+638	Visk ut: mellomromstegn (4)
+639	Viskelær
+640	Viskelær (W) – gjør det aktive laget gjennomsiktig
+641	Feildiffusjon, begrenset så det ikke dukker opp løse farger
+643	Partallspiksler
+644	Hver 4×8-celle får bakgrunnsfargen pluss sine tre vanligste farger.
+645	Hver 4×8-celle får bakgrunnsfargen pluss de tre fargene som passer best.
+646	Hver 8 × 8-celle får det tegnet og den fargen som passer best.
+647	Hver 8×8-celle får sine to vanligste farger.
+648	Hver 8×8-celle får de to fargene som passer best.
+649	Hver celle får sine tre vanligste farger – ofte roligere (som i Retropixels)
+650	Hver celle får de tre fargene som passer best (standard)
+651	Hver celle beholder nøyaktig fargene sine. Trygt, men ingen blanding over cellegrenser der en celle mangler den andre fargen.
+652	Hvert hjørne flytter seg for seg
+653	Hvert pikselpar får den nærmeste av de fire fargene: bakgrunn, multicolor 1 og 2 og tegnfargen (0–7).
+654	Hver piksel som ikke har bakgrunnsfargen blir en satt piksel. Et multicolor-bilde leses med de dobbeltbrede pikslene sine.
+655	Alt du maler speiles i den stiplede aksen. Shift+X slår symmetri av og på.
+656	Bytt begge farger (A ↔ B)
+657	Bytt begge farger – ikke mulig med bakgrunnen
+658	Eksisterende cellefarger blir alltid; mellomfarger legges bare til i ledige plasser. Aldri en fargekonflikt. Anbefalt.
+659	Avslutt
+660	Utvid
+661	Utvid X
+662	Utvid Y
+663	Utvid området (legg til piksler som uansett flytter seg)
+664	Eksperimentell · bare PAL
+665	Eksporter
+666	Eksporter .asm …
+667	Eksporter .prg …
+668	Eksporter ACME-program + data (.asm, _data.asm, .prg)
+669	Eksporter ASM + PRG lagrer
+670	Eksporter ASM + PRG …
+671	Eksporter C64-program med sideramme
+672	Eksporter PETSCII
+673	Eksporter PNG 1280×800
+674	Eksporter PNG 160×200
+675	Eksporter PNG 320×200
+676	Eksporter PNG 640×400
+677	Eksporter PNG med ramme
+678	Eksporter animasjon
+679	Eksporter som
+680	Eksporter som Art Studio hires
+681	Eksporter som C64-program
+682	Eksporter som Doodle
+683	Eksporter som Koala
+684	Eksporter tegnsett
+685	Eksporter fargesykling
+686	Eksport mislyktes:\n
+687	Eksporter i et annet C64-format
+688	Eksporter kart (.asm, PRG) …
+689	Eksporter bilde
+690	Eksporter bildet som tegn (program .asm, data, PRG)
+691	Eksporter bilde med sprites
+692	Eksporter rådata for programmerere
+693	Eksporter siderammeprogram som ACME-kilde
+694	Eksporter sprites
+695	Eksporter tegnene som bilde
+696	Eksportert: %s (%d byte)
+697	Eksportert: %s (320 × 200, 40 tegn per rad)
+698	FRI ·
+699	Ton nedover
+700	Ton fra midten
+701	Ton ut
+702	Ton mot høyre
+703	Ton til farge 2
+704	Ton til
+705	Færre tegn gir plass til teksttegn – lignende tegn slås sammen
+706	Fil
+707	Filformater
+708	Filnavn
+709	Fant ikke filen:
+710	Fyll
+711	Fyll (F)
+712	Fyll plassene med gjeldende sprite og de etterfølgende
+713	Fylt boks
+714	Fylt sirkel
+715	Fylte ruter
+716	Fylt ellipse
+717	Fylt sekskant
+718	Fylt rektangel
+719	Fylt kvadrat
+720	Fylt stjerne
+721	Fylt trekant
+722	Finn automatisk
+723	Finn farger
+724	Fine prikker
+725	Ild
+726	Første celle
+727	Bruk først "Bilde → tegn" for å lage et kart
+728	Tilpass
+729	Tilpass til C64-cellene
+730	Tilpass til vinduet
+731	Faste tilstander med egen lengde: blink, flimring, løpelys …
+732	Flimring (ild)
+733	Speil vannrett
+734	Speil vannrett (X)
+735	Speil venstre ↔ høyre
+736	Speil venstre ↔ høyre (X)
+737	Speil topp ↕ bunn
+738	Speil topp ↕ bunn (Y)
+739	Speil loddrett
+740	Speil loddrett (Y)
+741	Speil ↔
+742	Speil ↕
+743	Speilet vannrett
+744	Speilet loddrett
+746	Floyd–Steinberg-feildiffusjon, YUV, beste tilpasning, automatisk kontrast – myke overganger
+747	Mappe:
+748	Skrift
+749	Skrifteditor
+750	Hjelp til skrifteditoren
+751	Skrifteditorens sett
+752	Skrifteditor …
+753	Skriftark (*.png, *.gif, *.bmp)
+754	Skrifter (*.ttf, *.otf, *.png, *.gif, *.bmp, *.64c, *.bin)
+755	Tving
+756	Tving (frigjør en plass, endrer noen få piksler)
+757	Skog/Jord
+758	Formater for
+759	Framover
+760	Bilde %d
+761	Bilde %d av %d
+762	Bilder per trinn (50 bilder = 1 sekund på PAL)
+763	Fri
+764	Gratis til privat bruk.
+765	Fritt lag (ingen fargeregler)
+766	Fritt lag: ignorerer multicolor-/hires-fargereglene (de andre lagene beholder dem). C64-filer konverterer da bildet.
+767	Frie lag: konverter for C64
+768	Frihånd
+769	Frihånd (D)
+770	Frigjør en plass i fulle celler – noen få piksler får en lignende cellefarge
+771	Fra sprite
+772	Fra sprite %d
+773	Fulle celler (4 farger): %d av 1000
+775	Mellomrom X / Y
+776	Mellomrom og hull i bakgrunnsfargen
+777	Kom i gang
+778	Gi det aktive laget et navn
+780	Gull
+781	Fargeovergangsfyll
+782	Fargeovergangsfyll (Shift+F) – åpner vinduet for fargeoverganger
+783	Fargeovergang:
+784	Fargeoverganger
+785	Grafikkmoduser (hires)
+786	Gress
+787	Grønn
+788	Grønn (full)
+789	Grå (kontrast)
+790	Grå (mørk)
+791	Grå (fin)
+792	Grå (full)
+793	Grå (lys)
+794	Rutenett
+795	Rutenett (G)
+796	Rutenett 16
+797	Rutenett av/på (G) · høyreklikk: innstillinger
+798	Rutenettinnstillinger
+799	Rutenettinnstillinger …
+800	HEI C64 DPAINTER 1234
+801	Halv størrelse
+802	Halv størrelse (H)
+803	Hjerter
+804	Høyde
+806	Hjelp
+807	Hjelp (F1)
+808	Innhold i hjelpen
+809	Hjelp –
+810	Sildebein
+811	Sekskant
+812	Sekskant (O) / fylt (Shift+O)
+813	Høyere = bare farger med lignende lysstyrke blandes, andre grenser forblir skarpe
+814	Uthev cellen under musen
+816	Hires 24×21
+817	Hires fri: hver piksel får den nærmeste av alle 16 farger.
+818	Hires fri: ingen fargegrenser
+819	Hires fri: ingen grenser (ved eksport 2 per celle)
+820	Hires – to farger per celle
+821	Hires: 2 farger per celle
+822	Historikk: trinn %d
+823	Hold museknappen nede for å se originalen
+824	Hold nede: spray  ·  radius/tetthet i panelet Pensel
+825	Hjem
+826	Bikube
+827	Vannrett
+828	Vannrette linjer
+829	Vannrett forskyvning
+830	Hvor langt fargene dras: høy = lange striper, lav = myk blanding
+831	Hvor langt overgangen når inn i hvert område (pikselrader)
+832	Hvordan fargene blandes i overgangene
+833	Hvor bred blandingssonen mellom to farger er: 0 = harde kanter, 100 = blandet hele veien
+834	Fargetone
+835	Jeg ble også inspirert av mange kommentarer fra brukere. Tusen takk! ❤
+837	Is
+838	Is/Himmel
+839	Bilde %d × %d piksler
+840	Bilde konvertert:
+841	Bilde for PETSCII
+842	Bilde med tegn
+843	Bilde med sprites
+844	Bilder (*.png, *.bmp, *.jpg, *.gif)
+845	Importer
+846	Importer & konverter
+847	Importer & konverter:
+848	Importer tegn
+849	Importer tegn …
+850	Importer fra bildet eller et foto …
+851	Importer foto (320×200)
+852	Importer foto (320×200) …
+853	Importer sprites
+854	Importerte %d tegn fra %s
+855	Importerte %d sprites fra %s
+856	Foran (gulv)
+857	I hires fri er hvert lag uansett fritt
+858	I hires øker aldri antall farger per celle: to farger i en celle kan bare smelte sammen.
+859	Mellomfarger
+860	Innerlinje
+861	Inspirasjon
+862	Inspirert av Deluxe Paint (Electronic Arts, 1985), PyDPainter og Multipaint.
+863	Grensesnittstørrelse
+864	Grensesnittstørrelse %d %%
+865	Tolkninger av de 16 C64-fargene (kilde: c64gfx.com/palettes).
+866	Invers halvdel (128–255 = invertert 0–127)
+867	Invers halvdel (128–255)
+868	Inverter
+869	Inverter (F)
+870	Inverter (I)
+871	Inverter tegnet
+872	Inverter tegnet (F)
+873	Kursiv
+875	Kobler farger som ligger for langt fra hverandre med en farge fra kunstnernes skalaer (f.eks. svart → blå → lilla). Bra for fargeoverganger, men gir også fargebånd rundt objekter.
+876	Behold farger
+877	Behold gjeldende
+878	Behold kanter
+879	Behold fargene til tegnsettet
+880	Behold fargene til skriften
+881	Tast
+882	Hurtigtaster
+887	Koala Painter pakket
+889	Språk
+890	Store murstein
+891	Større enn bildet – beskåret
+892	Lasso
+893	Lasso: %d piksler valgt
+894	Lasso: tegn rundt området
+895	Lava
+896	Lavendel
+897	Lag
+898	Lag %d
+899	Lag 1 (mal)
+900	Lag 1 · Mal
+901	Lag 2 (nederst)
+902	Lag 3
+903	Lag 4
+904	Laget over
+905	Laget under
+906	Lag omdøpt
+907	Lag
+908	Lag 3+
+909	Hell
+910	Venstre
+911	Venstre knapp lysner, høyre knapp mørkner, ett trinn om gangen. Farger utenfor den valgte skalaen forblir som de er.
+912	Venstre knapp: ett trinn lysere  ·  høyre knapp: ett trinn mørkere  ·  hver piksel endres én gang per strøk
+913	Venstre piksel
+914	Venstre → høyre
+915	Venstre ↔ høyre
+916	Lengde
+917	Bokstaver, sifre & tegn
+918	Lys
+919	Lys nede til venstre
+920	Lys nede til høyre
+921	Lys oppe til venstre
+922	Lys oppe til høyre
+923	Linje
+924	Linje (V)
+925	Lineær
+926	Linjer
+927	Linjer & rammer
+928	Linjer og flater tynnere enn dette (omriss, øyne, høylys) dithres aldri
+930	Last Koala-bilde
+931	Last Koala-bilde (.kla) …
+932	Last et foto (320×200) …
+933	Last et foto …
+934	Last pensel
+935	Last pensel …
+936	Last foto …
+937	Last mal (PNG/BMP)
+938	Last mal …
+939	Lastet:
+940	Lastet:
+941	Lås alt unntatt BG
+942	Lang skygge
+943	Lang skygge (3D)
+944	Små bokstaver
+945	Sett med små bokstaver
+946	Lite sett
+948	SPEILET VISNING
+949	Tryllestav
+950	Tryllestav: %d piksler av %s valgt
+951	Tryllestav: klikk på et område med én farge (Shift: alle piksler i den fargen)
+952	Lupe
+953	Lupe (andre visning)
+954	Lag et område, og marker så med verktøyene til høyre området som skal bevege seg.
+955	Lag animasjon
+956	Kart:
+957	Marker hele 4 × 8-celler · Alt fjerner
+958	Maske
+959	Maskepensel
+960	Maks. tegn
+961	Slå sammen lag nedover
+962	Slå sammen det aktive laget med laget under
+963	Slå sammen ↓
+964	Mynte
+965	Speil:
+966	Speil venstre/høyre (M)
+967	Speil venstre/høyre mens du maler
+968	Speil ↔ (X)
+969	Speil ↕ (Y)
+970	Speilet visning
+971	Speilet visning – selve bildet endres ikke (Shift+M bytter tilbake)
+972	Blandingsbredde
+973	Bland med farge 2
+974	Blander de to beste palettfargene i et mønster
+975	Modus
+976	Modus: %s  ·  papirfarge: %s  ·  palett: %s
+977	Mono myk
+978	Flere tegn enn tillatt (%d > %d): lignende tegn ble slått sammen.
+979	Mer i hjelpen
+980	Vanligste farge
+981	Musehjul: flere sprites
+982	Flytt bilde til venstre
+983	Flytt bilde til høyre
+984	Flytt lag ned
+985	Flytt lag opp
+986	Flytt til venstre
+987	Flytt til høyre
+988	Flytt det aktive laget ned
+989	Flytt det aktive laget opp
+990	Beveg musen over bildet
+991	Flytt →
+992	Flytter piksler til ledige fargeplasser – bildet ser likt ut
+996	Multicolor 1 og 2 (delt)
+997	Multicolor 1, 2 og tegnfargen (0–7) blir de vanligste fargene
+1001	Multicolor-tegnsett
+1002	Multicolor-bilde
+1003	Multicolor-piksler er dobbelt så brede som høye
+1004	Multicolor-regler
+1005	Multicolor: %d×%d piksler · hires: %d×%d
+1006	Mine pensler
+1007	Mine pensler …
+1008	Mine pensler: dine lagrede pensler
+1009	Mitt mønster:
+1010	Min stil
+1012	Navn
+1013	Stilens navn
+1014	Smal
+1015	Navigator
+1016	Naboer
+1018	Neonrosa
+1019	Neongul
+1020	Ny
+1021	Ny (tom skjerm)
+1022	Nytt tegnsett
+1023	Nytt tomt bilde
+1024	Nytt bilde (kopi av dette)
+1025	Nytt lag
+1026	Nytt lag – det er nå det aktive laget
+1027	Nytt mønster …
+1028	Nytt bilde – velg modus
+1029	Nytt bilde:
+1030	Nytt prosjekt fra tegneprogrammets bilde
+1031	Nytt område
+1032	Nytt område fra en forhåndsinnstilling
+1033	Ny sprite-bank
+1034	Ny …
+1035	Neste tegn til høyre (+1) og under (+16) i rutenettet
+1036	Neste farge
+1037	Neste bilde
+1038	Neste bilde (Page Down)
+1039	Neste sprite
+1040	Nattehimmel
+1041	Ingen automatisk kontrast
+1042	Ingen pensler ennå – lagre pensler med Pensler → Lagre pensel …
+1043	Ingen konflikter ✓
+1044	Ingen egen pensel – lag først en fra et utvalg
+1045	Ingen dithering, YUV, beste tilpasning, automatisk kontrast – flate områder, bra for grafikk og logoer
+1046	Ingen bokstaver
+1047	Ingen plass: dette er sprite 63, den siste.
+1048	Ikke noe utvalg og ingen egen pensel aktiv
+1049	Støy
+1050	Ingen
+1051	Normal visning
+1052	Ikke lagret – bildet har frie lag
+1053	Merk: en C64-celle kan bare inneholde 3 farger pluss bakgrunnsfargen. Fargeoverganger med 4 eller 5 farger virker best med brede fargebånd – smale overganger eller dithrede overganger kan gi fargekonflikter (da avgjør konfliktmodusen). Bakgrunnsfargen teller ikke.
+1054	Ingenting å kopiere –
+1055	Ingenting å gjøre om
+1056	Ingenting å bytte:
+1057	Ingenting å angre
+1058	Nå
+1059	Antall
+1061	Hav
+1062	Av
+1063	Av: bare A blir B.  På: A blir B og B blir A.
+1064	Forskyvning per cellekolonne (løpelys fra venstre mot høyre)
+1065	Forskyvning per cellerad: kjeden starter ett trinn senere i hver rad (bølger, fallende vann)
+1066	Forskyvninger
+1067	Eldste
+1068	På
+1069	På: rommet mellom fyll, innerlinje og omriss males i bakgrunnsfargen. Av: det forblir gjennomsiktig.
+1070	Én celle = 4 × 8 multicolor-piksler = 8 × 8 skjermpiksler.
+1071	En hel runde
+1072	Løkskall
+1073	Bare %d av %d passer (maks. %d sprites)
+1074	Bland bare fargepar som C64-kunstnere blander (målt i 16 bilder). Høyere = strengere, flere grenser forblir skarpe. 0 = alle par.
+1075	Bare i editoren
+1076	Dekkevne
+1077	Åpne
+1078	Åpne PETSCII (Petmate-fil)
+1079	Åpne tegnsett
+1080	Åpne fargesyklingsprosjekt
+1081	Åpne bilde
+1082	Åpne prosjekt (.d64cc) …
+1083	Åpne prosjekt …
+1084	Åpne sprites
+1085	Åpne sprite-editoren …
+1086	Åpne … (.c64font, .bin, .64c)
+1087	Åpne … (.c64sprites)
+1088	Åpne … (.petmate)
+1089	Åpne … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
+1090	Åpnet:
+1091	Motsatt
+1093	Alternativer
+1094	Tegnenes rekkefølge
+1096	Originalbilde
+1097	Andre C64-formater (OCP, AMI, DRZ, GG, HED, JJ …) …
+1098	Omriss
+1099	Omriss 1
+1100	Omriss 2
+1101	Omriss i farge 1 (
+1102	Omriss fjernet fra penselen
+1103	Omrissets form
+1104	Lag omriss rundt penselen (farge 1)
+1105	Omriss med mellomrom
+1106	Overlegg
+1107	Overleggssprite
+1108	Overleggssprite (O)
+1110	PETSCII-editor
+1111	Hjelp til PETSCII-editoren
+1112	PETSCII-editor …
+1114	PNG 1280×800 (4× større) …
+1115	PNG 160×200 (egne piksler) …
+1117	PNG 384×272 med ramme …
+1118	PNG 640×400 (2× større) …
+1119	PNG-pensel (*.png)
+1120	PNG-bilde (*.png)
+1121	PNG-bilde 320×200 (*.png)
+1122	PNG av alle 256 tegn …
+1123	PNG-ark med alle sprites …
+1124	PNG med ramme (384 × 272) …
+1126	Pakk bildedataene (CCPack)
+1127	Side %d (J bytter tilbake)
+1128	Side 2
+1129	Page Up/Down ruller · Backspace = tilbake · Esc lukker
+1130	Malemoduser
+1131	Malemoduser (sjablong, syklustegning …) …
+1132	Malemoduser …
+1133	Mal på
+1134	Mal over celler for å bytte fargene deres  ·  høyre knapp = omvendt  ·  ethvert verktøy eller Esc stopper
+1135	Mal over celler med penselen: i hver celle du berører, erstattes den første fargen av den andre.
+1136	Mal over celler med for mange farger: de mest brukte fargene blir, de andre blir den nærmeste av dem
+1137	Mal over celler. Hver celle du berører endres én gang per strøk. Høyre knapp: omvendt.
+1138	Mal over fargegrenser for å dithre dem  ·  stil og mykhet i sidepanelet  ·  Ctrl = rett linje
+1139	Mal masken · Alt fjerner

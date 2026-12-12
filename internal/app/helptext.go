@@ -33,7 +33,11 @@ The layout follows **Deluxe Paint** and **PyDPainter**: the menu bar at the top,
 
 ## Menu bar
 
-File, edit, selection, layer and view commands, options (palette, color conflicts, theme, interface size) and this help. The sun/moon icon at the top right switches between the light and the dark theme.
+File, edit, selection, layer, brush, animation, tools and view commands, options (palette, paint modes, color conflicts, theme, interface size) and this help. The sun/moon icon at the top right switches between the light and the dark theme.
+
+## Language
+
+The button with the language code at the top right (for example **EN**) left of the sun/moon icon chooses the language of the interface: English, Deutsch, Español, Français, Nederlands, Italiano, Dansk, Norsk, Suomi or Svenska. The choice is saved. The help and the About window are in German when German is chosen and in English for all other languages.
 
 **Options → Interface size** makes the whole interface 100 %, 200 % or 300 % large; the window is resized to match. Sizes that do not fit on your screen are greyed out.
 
@@ -66,9 +70,13 @@ All dialog windows (help, about, palette, grid, import, transform …) can be mo
 
 The **Rotate, scale and shear** window does not darken the picture, so you can move it aside and watch the selection change.
 
+## Undo history
+
+**Edit → Undo history …** shows the last steps as small pictures, the oldest at the top. Click a state to go back to it – or forward again: grey entries are undone steps you can still redo. As long as you do not paint anything new, no step is lost.
+
 ## Status bar (bottom)
 
-On the left you see hints for the active tool or messages. In the middle: position, cell, bit pair and color under the mouse. On the right: zoom, palette and conflict mode.
+On the left you see hints for the active tool or messages. In the middle: position, cell, bit pair and color under the mouse. On the right: layer, zoom, palette and conflict mode.
 `},
 	{id: "rules", title: "Multicolor rules", body: `
 # The multicolor rules
@@ -127,7 +135,7 @@ In the standard bitmap mode of the C64 every pixel is one bit. Each 8 × 8 cell 
 
 Paint with all 16 colors without any cell rules – handy for sketches and for pictures you keep editing. Nothing is marked or blocked; the cell info in the side panel shows the colors of the cell under the mouse.
 
-When you export for the C64 (Art Studio, Doodle, PRG), every cell keeps its two most frequent colors; the other pixels get the nearer of the two. PNG and the project file keep all colors.
+When you export for the C64 (Art Studio, Doodle, PRG), every cell keeps its two most frequent colors; the other pixels get the nearer of the two. PNG and the project file keep all colors. Use the **cell repair brush** to decide yourself beforehand which colors stay where.
 
 ## Files
 
@@ -202,6 +210,7 @@ Instead of the requested color, the **most similar** of the four existing cell c
 - Turn on the 8×8 grid (` + "`G`" + `). Every square is exactly one cell.
 - Watch **Cell under the mouse** on the left: you see right away which bit pairs are still free.
 - Put color transitions on cell borders where possible.
+- The **Stencil** mode (Options → Paint modes) protects finished colors from being painted over.
 `},
 	{id: "colors", title: "Colors & palettes", body: `
 # Colors and palettes
@@ -340,7 +349,11 @@ Everything you paint is also painted mirrored: **left ↔ right**, **top ↔ bot
 
 ## [select] Select (B)
 
-Drag a frame, then move, copy, flip, rotate, scale and shear. See "Selection & transform".
+Drag a frame, then move, copy, flip, rotate, scale and shear. In the side panel you choose the shape of the selection: **Rectangle**, **Lasso** (draw around an area) or **Magic wand** (click an area of one color). See "Selection & transform".
+
+## [repair] Cell repair brush
+
+Paint over cells that have **too many colors** – for example after painting on a free layer or in hires free, or after an import. In every cell you touch, the most used colors stay and the other pixels take the nearest of them. **Tools → Repair all cells** does the same for the whole picture at once.
 
 ## [picker] Color picker (,)
 
@@ -350,10 +363,20 @@ A click picks the color (left = color 1, right = color 2) and returns to the pre
 
 Moves the view. Faster: hold ` + "`Space`" + ` or drag with the middle mouse button.
 
+## Paint modes
+
+**Options → Paint modes …** (or the **Paint modes** section in the side panel while a paint tool is active) switches four modes that work with all paint tools:
+
+= Stencil | **locked colors** are never painted over. Click the colors in the window to lock or unlock them; **Lock all but BG** protects everything that is already painted, so you only paint on the background. **Invert** and **Unlock all** help to choose quickly.
+= Pixel-perfect | freehand with the 1-pixel brush leaves no double corners ("L" shapes) – clean, thin lines as pixel artists draw them.
+= Tile mode | what you paint over one edge of the picture comes in again at the opposite edge – for seamless patterns and backgrounds that repeat.
+= Cycle draw | the color steps through a **ramp** while you paint (the ramps of the gradient fill). **Dabs per color** sets how often it changes, **Back and forth** runs the ramp up and down – for rainbows, copper bars and glowing lines.
+
 -> brushes | Brushes
 -> patterns | Patterns
 -> dither | Dithering
 -> select | Selection & transform
+-> anim | Animation
 `},
 	{id: "brushes", title: "Brushes", body: `
 # Brushes
@@ -371,6 +394,12 @@ All tools except Fill and Select paint with the current brush.
 
 Multicolor pixels are twice as wide as high. With **"Round on screen"** turned on (default), the width is halved. A round size-16 brush is then 8 × 16 pixels and really looks round on screen. Without the option it is 16 × 16 pixels (twice as wide as high on screen). The same applies to square and diamond brushes: with the option, a diamond has equal sides on screen.
 
+## Antialias (smooth edges)
+
+For **dots, freehand, line, curve, circle, ellipse, triangle, hexagon and star** (also filled), the option **"Antialias (smooth edges)"** in the Brush section (or Options → Antialias) smooths the edges. The tool draws its pixels as always; then the pixels just outside the ideal shape get a color between the drawing color and the color below – the more the shape covers them, the closer to the drawing color. Lines and curves look softer, with fewer steps. The option is off by default.
+
+The C64 has only 16 colors, so the in-between color is the one that lies best on the way from the background to the drawing color (from black to white: dark grey, grey, light grey). Antialias only uses colors that fit into the cell, so it never makes a color conflict. That is why it works best in multicolor and in free hires; in normal hires a cell has only 2 colors, so there is seldom room for an in-between color. With a pattern or a custom brush with its own colors, antialias is not used.
+
 ## Custom brush
 
 Select an area with the select tool and click **"Use as brush"**. Now you paint with this part of the picture – just like in Deluxe Paint.
@@ -381,6 +410,7 @@ Select an area with the select tool and click **"Use as brush"**. Now you paint 
 - ` + "`Shift+B`" + ` returns to the standard brush.
 - As in Deluxe Paint, **color 2** (the color you choose with the **right** mouse button in the palette) becomes **transparent** in the brush. Choose the color around your motif as color 2 before you click "Use as brush".
 - With **"Background color transparent"** (Selection menu), background-colored pixels are skipped when stamping.
+- **Brushes → Outline the brush (color 1)** draws a one-pixel outline in color 1 around the custom brush – handy for text and stamped objects that should stand out from the picture. **Remove the outline** takes it away again.
 
 ## Brushes menu
 
@@ -390,17 +420,67 @@ Select an area with the select tool and click **"Use as brush"**. Now you paint 
 
 ## [text] Text
 
-The text button in the toolbox (or **Brushes → Text …**) writes text in multicolor pixels and turns it into the brush, so you place it like a stamp – and can flip and resize it with ` + "`X`" + `, ` + "`Y`" + `, ` + "`H`" + `.
+The text button in the toolbox (or **Brushes → Text …**) opens the text window. The text becomes the brush, so you place it like a stamp – and can flip and resize it with ` + "`X`" + `, ` + "`Y`" + `, ` + "`H`" + `. ` + "`Shift+Enter`" + ` starts a new line, ` + "`Enter`" + ` uses the text as brush.
 
-= C64 wide (8×8) | the C64 characters, every pixel a wide multicolor pixel: 16 × 8 screen pixels per letter – the classic look of C64 titles
-= C64 tall (8×16) | the same, twice as high
-= Narrow (4×8) | an own font of 3 × 7 pixels that fits one cell: about 40 letters per line (upper case, digits and signs)
+### Fonts (left)
 
-- **Letters**: upper case or lower case character set.
-- **Effect**: none, **shadow** (one pixel to the lower right) or **outline** – in a second color.
-- **Spacing** between the letters, **Shift+Enter** for a new line, **Enter** uses the text as brush.
+= C64 | the C64 ROM (upper or lower case set, also twice as high), **Narrow** (3 × 7 in one cell) and the **character set of the font editor**
+= C64 DPainter | own pixel fonts: **Tiny 3×5** and **Classic 5×7** with lower case and umlauts
+= Pixel fonts | 17 free pixel fonts (SIL Open Font License): Press Start 2P, Silkscreen, Tiny5, Micro 5, Bytesized, Bitcount Grid, Coral Pixels, VT323, Jersey 10 – 25, Handjet, Jacquarda Bastarda 9, Jacquard 12 and 24. They are drawn at the size where their pixels are sharp.
+= Bitmap fonts | 32 more free fonts: unscii (8 × 8 and 8 × 16), Spleen, Tamzen, Cozette, Gohufont, Creep2, Scientifica, Micro, Matrix Sans Screen, Proggy Clean, Monocraft and the font sheets Intrepid, Pixel Font 7×9 and Terminal 12×16 (licenses: public domain, CC0, BSD, MIT, OFL – the license texts are included with the source code).
+= Your fonts | **Add font …** adds a **TrueType / OpenType** file (.ttf, .otf; choose the pixel size), a **C64 character set** (.64c, .bin – hires or multicolor) or a **font sheet**: a picture with all characters in a grid, like the demo scene fonts. They stay in the list.
 
-Text and shadow/outline use only two colors, so the text always fits the multicolor rules (in full cells the conflict mode decides).
+**Font sheets**: the window **Character grid and order** cuts the picture into characters: width and height of a character (guessed from the file name, e.g. "32X32", or from the picture), where the grid starts, and the **order** of the characters (ASCII from space, A–Z first, C64 screen codes or your own – type them row by row). The color of the top left pixel is transparent. Colored fonts keep their colors (**Keep the colors of the font** in the Fill section); fonts with one color are colored by the effects. **Proportional** trims the empty columns of every character.
+
+### Fonts and the picture mode
+
+The list only shows the fonts that suit the mode of the picture:
+
+- **Multicolor**: every font is offered in its **multicolor version** – the font is halved in width so that it keeps its shape with the wide pixels; small fonts use one wide pixel per font pixel. Multicolor C64 character sets are only listed here.
+- **Hires**: the fonts with their single pixels; multicolor character sets are not listed.
+
+### Hires: strict and free
+
+In a hires picture the text tool works in two ways:
+
+- **Hires (strict)** – on a normal layer every 8 × 8 cell may only have **two colors**. The effects then use just the **text color** and the **background** chosen at the top of the effects; **Gaps and holes in the background color** fills the space between fill, inline and outlines (off: it stays transparent). So the text always fits into the cells.
+- **Hires free** – in a hires free picture or on a free layer all effects and colors are available, as in multicolor.
+
+### Layout (middle)
+
+- **Size** 1× – 6×, **Spacing** between the letters, **Lines** between the lines, **Left / Center / Right**, **Bold**, **Italic** and, for C64 fonts, the **upper or lower case set**.
+- **Pixels** (multicolor): **Wide** – every font pixel becomes one wide multicolor pixel (the classic look of C64 titles); **Even** – the font keeps its shape, at half the width (best at 2×, 4×, 6×); **Auto** – wide for small fonts, even for large ones.
+- The **preview** shows the brush on the background color: **Fit** or 1× – 6×, drag to move it.
+
+### Effects (right)
+
+All effects can be combined; each one has an **On** switch and folds in with a click on its title. From the bottom to the top:
+
+= Shadow | **Drop shadow** (direction and distance), **Long shadow (3D)** – the text extruded along the direction – or **Perspective shadow**: the text laid onto the **floor** in front of it or a **wall** behind it, with **Length** and **Lean**
+= Outline 2 | a second outline around outline 1
+= Outline 1 | around the text, with **Distance** (a transparent gap) and **Thickness**
+= Fill | the letters themselves; **Direction**: top → bottom, every line on its own, left → right, diagonal or from the edge to the middle
+= Inline | a line inside the letters, with **Distance** from the edge and **Thickness**
+= Bevel | a light and a dark edge – the letters look raised; choose where the light comes from
+
+Every layer has its own **color** and **Blend**:
+
+- **Solid** with a **Density** – below 100 % the color is dithered with the transparent background (a semi-transparent shadow, for example).
+- **Mix with color 2** – a dithered mix of two colors.
+- **Fade to color 2** / **Fade out** – along the layer: across the outline, along the shadow, in the direction of the fill.
+- **Color ramp** – all C64 ramps of the gradient fill.
+- **Dither**: every method of the gradient fill – Bayer, blue noise, lines, cluster dots, the artist styles and the error diffusion methods. **Mix width** sets how soft the transitions are, **Reverse** turns the fade around.
+
+**Outline shape**: **Round** or **Square**; distances are measured on the screen, so outlines are even although multicolor pixels are twice as wide (or **count in multicolor pixels**).
+
+**Style**: 20 ready-made looks (Outline, Drop shadow, Chrome, Gold, Fire, Ice, Neon, Comic, 3D block, Long shadow, Perspective floor and wall, Embossed, Demo logo …) – choose one with **<** / **>** and change it as you like. **Save style …** keeps your own, **Delete style** removes it. Hires (strict) has its own styles.
+
+### C64 check
+
+Many colors in one cell are more than the C64 allows. **C64 check** shows the cells of the brush on the cell grid and marks cells with too many colors in red (multicolor: 3 colors plus the background, hires: 2 colors).
+
+- **Fit to the C64 cells** reduces those cells: the most used colors stay, the others become the nearest of them.
+- **Cell offset** moves the grid within a cell; **Snap to the cell grid when placing** makes the brush land exactly on this grid, so the picture gets the checked result. Without it, the conflict mode decides when a cell is full.
 
 ## [stamp] My brushes
 
@@ -555,6 +635,16 @@ Where a color has to be replaced because a cell is full, **Color matching** deci
 
 Choose the select tool (` + "`B`" + `) and drag a frame. ` + "`Ctrl+A`" + ` selects the whole picture. Right-click or ` + "`Esc`" + ` drops the selection.
 
+## Lasso and magic wand
+
+The side panel of the select tool chooses the **shape**:
+
+- **Rectangle** – the classic frame.
+- **Lasso** – draw around any area; letting go closes the shape.
+- **Magic wand** – click an area: all connected pixels of that color are selected. With ` + "`Shift`" + ` every pixel of that color in the whole picture.
+
+Moving, copying, deleting, the transformations and **Use as brush** then only take the pixels inside the lasso or wand area; everything else in the frame stays transparent.
+
 ## Moving and copying
 
 - Dragging inside the selection moves a **copy** of the content – the original stays in the picture.
@@ -663,6 +753,10 @@ A separate window shows the picture with its border like on a TV. It does not bl
 - **100 %** – 384 × 272 screen pixels, the real size of a C64 picture with border; **200 %** twice as large. When the window does not fit, the middle part is shown.
 - **CRT** on: scanlines, the slightly soft picture and the PAL color bleed – good for judging dithering. Off: sharp pixels.
 
+## Magnifier (F6)
+
+**View → Magnifier** (` + "`F6`" + `) opens a small floating window that shows the area around the mouse much larger – while the picture itself stays at a zoom where you see the whole. You can **paint in the magnifier** like in the picture; while the mouse is inside the window the shown area stays where it is. The buttons in its title bar (or the mouse wheel over it) change the zoom. Drag the window by its title bar.
+
 ## More display aids
 
 - **Pixel grid** (` + "`M`" + `): thin lines around every pixel from zoom 4×.
@@ -694,7 +788,7 @@ A picture has a **template** (layer 1) and up to **15 paint layers** (side panel
 
 The **F** button of a layer (or **Layer → Free layer**) makes it a **free layer**: on this layer you can paint **every color everywhere**, the multicolor or hires rules do not apply. The other layers keep their rules, and a free layer **never changes the layers below it** – its colors do not count for their cells. Great for sketching, for details you want to place first, or for effects that are reduced later.
 
-A picture with free layers is not a valid C64 picture yet. When you save it as KLA, Art Studio, Doodle or PRG, a window warns and shows a **preview**: all layers are merged and every cell gets its **most frequent colors**. Switch between **Converted**, **Picture** and **Split**, then **Save converted**. Your layers stay as they are. PNG and the project file keep everything as you see it.
+A picture with free layers is not a valid C64 picture yet. When you save it as KLA, Art Studio, Doodle or PRG, a window warns and shows a **preview**: all layers are merged and every cell gets its **most frequent colors**. Switch between **Converted**, **Picture** and **Split**, then **Save converted**. Your layers stay as they are. PNG and the project file keep everything as you see it. With the **cell repair brush** you can decide beforehand which colors stay.
 
 What you see (the visible layers) is what you save as KLA, PNG or PRG. To keep the layers (with names, order and free flags), save as a **project (.c64dp)**.
 
@@ -713,14 +807,14 @@ Load a PNG, BMP, JPG or GIF image as a template (**File → Load template …**,
 
 ## Spare page
 
-Like Deluxe Paint there is a second page. ` + "`J`" + ` switches between both pages, **Edit → Copy picture to other page** keeps a backup. Each page has its own layers and undo history.
+Like Deluxe Paint there is a second page. ` + "`J`" + ` switches between both pages, **Edit → Copy picture to other page** keeps a backup. Each page has its own layers, undo history and animation.
 `},
 	{id: "formats", title: "Saving & file formats", body: `
 # Saving and file formats
 
 ## C64 DPainter project (.c64dp) – keeps the layers
 
-Saves **all layers** (also hidden ones), the active layer, the background and border color, the palette and the **template** with its settings. Use it for work in progress; export KLA, PNG or PRG for the C64 – these contain the visible layers merged into one picture.
+Saves **all layers** (also hidden ones), the active layer, the background and border color, the palette, the **template** with its settings, the frames of an **animation** and the **sprites over the picture**. Use it for work in progress; export KLA, PNG or PRG for the C64 – these contain the visible layers merged into one picture.
 
 ## Koala Painter (.kla / .koa) – standard format
 
@@ -793,7 +887,7 @@ The **File** menu lists the last 8 files you opened or saved. A click opens the 
 
 ## Crash recovery
 
-Independent of the auto backup, changed pictures (both pages) are saved quietly every minute next to the settings. When you quit normally, these files are removed. If the program or the computer crashed, the next start asks: **Restore the unsaved picture(s)?** – **Yes** brings them back with their file names (save them right away), **No** discards them. The editors (PETSCII, sprites, fonts) are not part of the recovery; save them yourself.
+Independent of the auto backup, changed pictures (both pages) are saved quietly every minute next to the settings. When you quit normally, these files are removed. If the program or the computer crashed, the next start asks: **Restore the unsaved picture(s)?** – **Yes** brings them back with their file names (save them right away), **No** discards them. The editors (PETSCII, sprites, fonts, color cycling) are not part of the recovery; save them yourself.
 
 -> prg | Running the C64 program
 -> import | Import & convert
@@ -898,14 +992,49 @@ The viewer disables interrupts (` + "`SEI`" + `), sets border ($D020) and backgr
 = $D018 = $18 | screen at $0400, bitmap at $2000
 = $DD00 | VIC bank 0 ($0000–$3FFF)
 `},
+	{id: "anim", title: "Animation", body: `
+# Animation
+
+A page can hold **up to 64 frames** – a small animation in the bitmap mode of the picture. The frame you see is the one you paint on; the **Animation** section in the side panel and the **Animation** menu manage the others.
+
+- **New frame (copy of this one)** adds a copy behind the current frame – the usual way: copy, then change a little. **New empty frame** starts from an empty picture.
+- **Delete frame**, **Move frame left / right** change the list. A click on a frame in the side panel shows it.
+- ` + "`Page Up`" + ` / ` + "`Page Down`" + ` go to the previous / next frame.
+- **Onion skin** shows the frame before (and after) faintly behind the current one, so movements are easy to draw.
+- **Play** runs the animation at the chosen **Speed** (frames per second); a click on Play or any frame stops it.
+
+Every frame is a complete picture with its own layers and its own undo steps. All frames share the mode; background and border come from the first frame. The project file (.c64dp) keeps all frames.
+
+## Export
+
+**Animation → C64 program (.prg)** writes a viewer that plays the animation on the C64 in a loop; **ACME source (.asm)** writes the same program as commented source. The first frame is stored in full; every further frame only stores the **cells that change** (bitmap, screen RAM and color RAM of the cell). So small movements need little memory, and the player switches frames in step with the raster beam without flicker. If the frames need more memory than the C64 has, the program says so – fewer frames or smaller changes help. **Space** resets the C64.
+
+-> overlay | Sprites over the picture
+`},
+	{id: "overlay", title: "Sprites over the picture", body: `
+# Sprites over the picture
+
+**Tools → Sprites over the picture …** lays up to **8 sprites** from the sprite editor over the bitmap – as in many C64 pictures and games: **hires sprites** add fine detail (eyes, outlines, highlights) to a multicolor picture, and every sprite brings **one more color** into its area.
+
+- The window has **8 places**. Click a place, then click a sprite in the list; **Sprites … in order** fills the places with the current sprite and the ones after it.
+- Drag the sprites on the preview to place them. **Sprite 0 is in front**, as on the C64.
+- The sprites come from the **sprite editor** (Tools → Sprite editor); their colors, multicolor and expand X / Y are taken from there. **Open the sprite editor …** jumps there.
+- **Show the sprites on the canvas** shows them over your picture while you paint (they are not part of the bitmap and are not changed by the paint tools).
+
+**Export picture with sprites** writes a C64 program (.prg) or ACME source (.asm) that shows the bitmap and switches the sprites on (sprite data at $0C00). The project file keeps the sprites and their places.
+`},
 	{id: "petscii", group: "C64 tools", title: "PETSCII editor", body: `
 # PETSCII editor
 
 **Tools → PETSCII editor …** opens an editor for **PETSCII** pictures: the normal text mode of the C64 with 40 × 25 characters from the character ROM. Every character has its own color, the background ($D021) is shared. PETSCII is independent of the multicolor rules. The editor fills the whole window; **Close PETSCII editor** brings back the multicolor editor. Your PETSCII picture stays in the editor until you quit the program.
 
+## The window
+
+The editor looks like the paint program: the **menu bar** at the top (with the light / dark switch, the help button and the close button), **sections** on the left and right that fold in with a click on their title, the **tool icons** on the far right and the **status bar** at the bottom. All commands are in the menus; the most used ones also as icons and buttons.
+
 ## Convert a picture
 
-**Convert …** turns the multicolor picture – or any image (**Load an image …**) – into PETSCII. For every 8 × 8 cell the character and color that match it best are chosen.
+**File → Convert the picture or an image …** turns the multicolor picture – or any image (**Load an image …**) – into PETSCII. For every 8 × 8 cell the character and color that match it best are chosen.
 
 - **Character set**: upper case (with graphics characters) or lower case.
 - **Characters**: all, no letters (only graphic characters), or only blocks and shades. **Also inverted characters** doubles the choice.
@@ -922,10 +1051,20 @@ The viewer disables interrupts (` + "`SEI`" + `), sets border ($D020) and backgr
 = 4  Eraser | sets spaces
 = 5  Brush | drag a rectangle to copy it, then click to stamp it; right-click or ` + "`Esc`" + ` drops it
 = 6  Text | click a cell and type; arrows move, Enter jumps to the next line
+= 7  Select | drag a rectangle of cells; drag inside it to place a copy elsewhere
+= 8  Block pen 2 × 2 | paints with quarter blocks: every cell is 2 × 2 blocks, the right block character is chosen by itself; the right button erases
 
 - ` + "`Alt`" + `+click picks the character and color under the mouse.
 - Hold ` + "`Shift`" + ` while drawing for a straight horizontal or vertical line.
 - ` + "`Alt`" + `+arrow keys shift the whole screen by one character.
+
+## Selection
+
+With the select tool (**7**) drag a rectangle of cells. The **Selection** section on the left then offers **Invert** (` + "`I`" + `), **Delete** (` + "`Del`" + `), **Mirror ↔** (` + "`X`" + `) and **Mirror ↕** (` + "`Y`" + `), **Turn 180°** and **Use as brush**. Mirroring also swaps the characters for their mirrored partners, so slopes and frames stay right. Drag inside the selection to place a copy elsewhere; ` + "`Ctrl+A`" + ` selects the whole screen.
+
+## Block pen 2 × 2
+
+The block pen (**8**) paints with a resolution of **80 × 50** "pixels": every character cell is divided into 2 × 2 quarters, and the matching PETSCII block character is set automatically. Ideal for big letters and simple drawings in text mode. The right button clears quarters.
 
 ## Characters and colors
 
@@ -935,7 +1074,7 @@ The viewer disables interrupts (` + "`SEI`" + `), sets border ($D020) and backgr
 
 ## Keys
 
-= 1 – 6 | tools
+= 1 – 8 | tools
 = Ctrl+Z / Ctrl+Y | undo / redo (also U / Shift+U)
 = Ctrl+S / Ctrl+O | save / open a Petmate file
 = G | grid
@@ -948,9 +1087,9 @@ The viewer disables interrupts (` + "`SEI`" + `), sets border ($D020) and backgr
 ## Files and export
 
 - **Save / Open**: Petmate workspace files (` + "`.petmate`" + `) – you can go on working in Petmate.
-- **Export PRG**: a runnable C64 program. It shows the picture until you press a key, then resets the C64.
-- **Export ASM**: source code for the **ACME** cross assembler with the screen codes and colors as ` + "`!byte`" + ` lines and the display code. Assemble it with ` + "`acme --cpu 6510 --format cbm --outfile picture.prg picture.asm`" + `.
-- **Export PNG**: 384 × 272 pixels with border.
+- **File → Export → C64 program**: a runnable C64 program. It shows the picture until you press a key, then resets the C64.
+- **File → Export → ACME source**: source code for the **ACME** cross assembler with the screen codes and colors as ` + "`!byte`" + ` lines and the display code. Assemble it with ` + "`acme --cpu 6510 --format cbm --outfile picture.prg picture.asm`" + `.
+- **File → Export → PNG with border**: 384 × 272 pixels.
 
 > Ideas from **Petmate** (nurpax, MIT license – also the "sorted by shape" order), **petsciirender** (gnacu), **PETSCII editor** (Marq, ventti/petscii, WTFPL) and **Image-to-PETSCII** (amb; only the idea, no code). The characters are the original C64 character ROM © Commodore.
 `},
@@ -958,6 +1097,10 @@ The viewer disables interrupts (` + "`SEI`" + `), sets border ($D020) and backgr
 # Sprite editor
 
 **Tools → Sprite editor …** opens an editor for up to **64 C64 sprites**. It fills the whole window like the PETSCII editor; **Close sprite editor** brings back the multicolor editor. The sprites stay in the editor until you quit the program.
+
+## The window
+
+The editor looks like the paint program: the **menu bar** at the top (with the light / dark switch, the help button and the close button), **sections** on the left and right that fold in with a click on their title, the **tool icons** on the far right and the **status bar** at the bottom. All commands are in the menus; the most used ones also as icons and buttons.
 
 ## Sprites on the C64
 
@@ -976,18 +1119,35 @@ Transparent pixels show the background ($D021). Switching between hires and mult
 - **Mirror left/right** (` + "`M`" + `) paints both halves at once.
 - **Overlay sprite** (` + "`O`" + `) shows a second sprite faded behind the one you draw – for example a hires outline over a multicolor sprite. The previews show both as on the C64 (the lower sprite number is in front).
 - **Edit**: flip, shift (also ` + "`Alt+arrows`" + `), invert, clear, copy and paste.
+
+## Rotate
+
+**Edit → Rotate …**, the rotate icon or ` + "`Shift+R`" + ` turns the sprite by **any angle**:
+
+- **Direction**: clockwise or counter-clockwise.
+- **Angle**: 1° to 359° with the slider, or 15°, 30°, 45°, 90° and 180° with one click.
+- The turn works on the screen: multicolor pixels are twice as wide, and Expand X / Y counts too, so the shape is not distorted. Each new pixel takes the color that covers it most; what leaves the 24 × 21 area is cut off.
+- **Also as animation in the next sprites**: the following sprites get the sprite turned one, two, three … steps further (**Steps**; **One full turn** fills 360°). The window shows which sprites are written, which are new and which are overwritten. The animation range is set to them – press ` + "`Space`" + ` to watch it turn. Undo takes the whole animation back.
 - **Expand X / Y** doubles width or height (only in the preview and the export).
 - **Use as brush** hands a multicolor sprite to the multicolor editor as brush.
+
+## Sprite groups
+
+Big objects are often made of several sprites side by side. In the **Sprite group** section choose a size from **1 × 2** up to **4 × 4**: with **Edit the group in the middle** the canvas shows the sprites of the group as **one large picture**, and lines, rectangles and fills run across the sprite borders.
+
+- The places of the group are filled with the current sprite and the ones after it (new sprites are added when needed). Click a place in the small group plan, then a sprite in the list, to put another sprite there.
+- All sprites of a group should have the same mode; in multicolor a pixel covers two hires columns, as on the C64.
+- **Off** switches back to single sprites. The group is saved with the sprite project.
 
 ## Sprite list and animation
 
 On the right are all sprites. **Add**, **Duplicate**, **Delete** and **Move** change the list; the arrow keys, ` + "`Page Up`" + ` / ` + "`Page Down`" + ` or ` + "`,`" + ` / ` + "`.`" + ` choose the sprite.
 
-Below the drawing area: a preview at 1× and 2×, and the **animation**: from sprite, to sprite, speed in frames per second and **Ping-pong** (forward and back). **Play** (` + "`Space`" + `) starts and stops it.
+On the left: a **preview** at 1× and 2×, and the **animation**: from sprite, to sprite, speed in frames per second and **Ping-pong** (forward and back). **Play** (` + "`Space`" + `) starts and stops it.
 
 ## Import from a picture
 
-**Import …** takes sprites from the **multicolor picture** or from an **image of 320 × 200 pixels**:
+**File → Import from the picture or an image …** takes sprites from the **multicolor picture** or from an **image of 320 × 200 pixels**:
 
 - Click or drag on the picture to place the frame (it snaps to the sprite grid; the arrow keys move it pixel by pixel).
 - **Columns / Rows** take a whole raster of sprites at once, **Gap** is the space between them.
@@ -998,9 +1158,9 @@ Tip: in the multicolor editor, **View → Sprite grid (24×21)** shows a grid of
 
 ## Files and export
 
-- **Save / Open**: sprite project (` + "`.c64sprites`" + `) with all sprites, colors and animation settings.
-- **Export ASM**: source code for the **ACME** assembler: constants for the background, multicolor 1 and 2 and the animation, every sprite as 21 lines of ` + "`!byte`" + ` (hires drawn with ` + "`.`" + ` and ` + "`#`" + `), the 64th byte with multicolor flag and color (as in SpritePad), and tables of colors, multicolor and expand flags. ` + "`acme --cpu 6510 sprites.asm`" + ` writes ` + "`sprites.prg`" + `. The data starts at $2000; change ` + "`*`" + ` to place it elsewhere (a multiple of 64).
-- **Export BIN**: 64 bytes per sprite, raw. **Export PNG**: all sprites as a sheet.
+- **Save / Open**: sprite project (` + "`.c64sprites`" + `) with all sprites, colors, animation settings and the group.
+- **File → Export → ACME source**: source code for the **ACME** assembler: constants for the background, multicolor 1 and 2 and the animation, every sprite as 21 lines of ` + "`!byte`" + ` (hires drawn with ` + "`.`" + ` and ` + "`#`" + `), the 64th byte with multicolor flag and color (as in SpritePad), and tables of colors, multicolor and expand flags. ` + "`acme --cpu 6510 sprites.asm`" + ` writes ` + "`sprites.prg`" + `. The data starts at $2000; change ` + "`*`" + ` to place it elsewhere (a multiple of 64).
+- **File → Export → Raw data**: 64 bytes per sprite. **PNG sheet**: all sprites as one picture.
 
 ## Keys
 
@@ -1024,6 +1184,10 @@ Tip: in the multicolor editor, **View → Sprite grid (24×21)** shows a grid of
 
 **Tools → Font editor …** opens an editor for **C64 character sets**: 256 characters of 8 × 8 pixels (2048 bytes), in **hires** or **multicolor**. It starts with the C64 font; **Close font editor** brings back the multicolor editor.
 
+## The window
+
+The editor looks like the paint program: the **menu bar** at the top (with the light / dark switch, the help button and the close button), **sections** on the left and right that fold in with a click on their title, the **tool icons** on the far right and the **status bar** at the bottom. All commands are in the menus; the most used ones also as icons and buttons.
+
 ## Hires or multicolor
 
 **Mode** on the left (or ` + "`C`" + `) switches the whole character set. The bits stay, as on the C64 – the characters look different afterwards.
@@ -1041,6 +1205,7 @@ Tip: in the multicolor editor, **View → Sprite grid (24×21)** shows a grid of
 - **Tile size** 1×1, 2×1, 1×2 or 2×2 edits several characters as one big character. **Neighbors**: the next character to the right (+1) and below (+16, as in the grid). **Quarters**: right +64, below +128 – the classic layout of 2×2 fonts.
 - **Edit**: flip, rotate (square tiles), invert, shift (` + "`Alt+arrows`" + `), copy and paste, clear and **Original** (back to the character of the C64 ROM).
 - **Compare with ROM** (` + "`B`" + `) shows new pixels green and removed ones red.
+- **Several characters**: drag over the character grid on the right (or ` + "`Shift`" + `+click) to select a **rectangle of characters**. Clear, invert, flip, copy, paste and Original then work on all of them – for example to copy a whole 2 × 2 letter at once.
 - **Inverse half** fills the characters 128–255 with the inverted characters 0–127, as in the C64 ROM.
 - **Reference ROM**: upper or lower case – used by Original, Compare and the test text.
 - **Test text**: click the field and type; the text is shown in your font (as tiles when a tile size is chosen).
@@ -1048,26 +1213,27 @@ Tip: in the multicolor editor, **View → Sprite grid (24×21)** shows a grid of
 
 ## New and import
 
-- **New …**: the C64 font (upper or lower case) or an empty set.
-- **Import …** reads characters from the **multicolor picture**, an **image of 320 × 200 pixels**, or the **C64 font** (upper or lower case). The picture is cut into 8 × 8 cells, read row by row: choose the **first cell** (or click it), the **number** and the **first character** to fill. Hires: every pixel that is not the background color becomes a set pixel (multicolor pixels count as two). **Multicolor**: every pixel pair gets the nearest of the four colors; **Find colors** takes the most frequent colors of the cells (the character color from 0–7), **Keep colors** uses the colors of the set.
+- **File → New …**: the C64 font (upper or lower case) or an empty set.
+- **File → Import characters …** reads characters from the **multicolor picture**, an **image of 320 × 200 pixels**, or the **C64 font** (upper or lower case). The picture is cut into 8 × 8 cells, read row by row: choose the **first cell** (or click it), the **number** and the **first character** to fill. Hires: every pixel that is not the background color becomes a set pixel (multicolor pixels count as two). **Multicolor**: every pixel pair gets the nearest of the four colors; **Find colors** takes the most frequent colors of the cells (the character color from 0–7), **Keep colors** uses the colors of the set.
 
 ## Picture → characters
 
-**Picture → chars …** turns a whole **320 × 200 picture** into a character set plus a **40 × 25 screen map** and the cell colors – the way C64 games and demos show big pictures with characters.
+**Picture → chars …** (File menu or left panel) turns a whole **320 × 200 picture** into a character set plus a **40 × 25 screen map** and the cell colors – the way C64 games and demos show big pictures with characters.
 
 - **Load image …** (PNG, BMP, JPG, GIF, scaled to 320 × 200) or **Current picture**.
 - **Hires** or **Multicolor**. **Background**, **$D022** and **$D023** are found automatically (**Auto**) or chosen by you; every cell gets its best character color.
 - Equal characters are stored **only once**. When the picture needs more than **Max chars** (at most 256), the most similar characters are merged – a warning tells you how many were needed. **Similar** also merges characters that differ in only a few pixels. A lower limit leaves room for text characters.
 - **Adjust the image**: automatic contrast, brightness, contrast, saturation, hue and gamma. Calmer pictures need fewer characters. There is no dithering – it would only create more characters.
 - **Result / Original / Split** compare the result with the picture.
-- **Use as character set** puts the characters into the editor; **Export picture …** in the toolbar saves the map later.
+- **Use as character set** puts the characters into the editor; **Export picture …** (left panel or File menu) saves the map later.
 - **Export ASM + PRG …** writes three files: ` + "`name.asm`" + ` (a small viewer program for ACME), ` + "`name_data.asm`" + ` (the colors, the map, the color RAM and the character set as ` + "`!byte`" + ` lines) and ` + "`name.prg`" + ` (ready to run on the C64 or in VICE). ` + "`acme --cpu 6510 name.asm`" + ` builds the same program.
 
 ## Files and export
 
 - **Save / Open**: font project (` + "`.c64font`" + `). **Open** also reads raw character sets (` + "`.bin`" + `, ` + "`.64c`" + `, 2048 or 4096 bytes, with or without load address).
-- **Export ASM**: source code for the **ACME** assembler: all 256 characters as ` + "`!byte`" + ` lines (hires drawn with ` + "`.`" + ` and ` + "`#`" + `, multicolor as bit pairs), with comments, the mode, all colors ($D021, $D022, $D023, the color RAM value) and the value for $D018. ` + "`acme --cpu 6510 font.asm`" + ` writes ` + "`font.prg`" + ` (data at $3000, a multiple of $800).
-- **Export BIN**: the raw 2048 bytes. **Export PNG**: all characters as 128 × 128 pixels.
+- **File → Export → ACME source**: source code for the **ACME** assembler: all 256 characters as ` + "`!byte`" + ` lines (hires drawn with ` + "`.`" + ` and ` + "`#`" + `, multicolor as bit pairs), with comments, the mode, all colors ($D021, $D022, $D023, the color RAM value) and the value for $D018. ` + "`acme --cpu 6510 font.asm`" + ` writes ` + "`font.prg`" + ` (data at $3000, a multiple of $800).
+- **File → Export → Raw character set**: the 2048 bytes. **PNG**: all characters as 128 × 128 pixels.
+- **File → Export → Picture of the characters** (also in the left panel, always available) saves **all 256 characters** one after another, 40 per row, as a picture of 320 × 200 – as **PNG** or as a C64 bitmap (**Art Studio** .art for hires, **Koala** .kla for multicolor). You can then paint with your characters in the paint program.
 
 ## Keys
 
@@ -1084,6 +1250,269 @@ Tip: in the multicolor editor, **View → Sprite grid (24×21)** shows a grid of
 = Ctrl+S / Ctrl+O | save / open
 
 > Ideas from **KANJI** (AMID64, MIT) and the **C64 BDF font editor** (garymeg, MIT). The start font is the original C64 character ROM © Commodore.
+`},
+	{id: "cycling", title: "Color cycling", body: `
+# Color cycling
+
+**Tools → Color cycling …** brings parts of a multicolor picture to life: water flows, torches flicker, neon glows. The idea comes from Deluxe Paint on the Amiga: the colors of a chain are switched on in turn. The C64 has no palette that could be changed – so the program changes the color values directly in **screen RAM and color RAM**. The bitmap is never touched, which costs very little CPU time. The color cycling window fills the whole program window; **Close color cycling** brings back the paint program.
+
+## The workflow
+
+- **Take the picture**: the window starts with the multicolor picture of the paint program. **File → Load Koala picture** opens a .kla file; **Take the paint program's picture** fetches the picture again later (the regions stay).
+- **Make a region** (**New region**, or **New region from a preset**) and mark the area that should move with the tools on the right.
+- **Set the color chain** or the steps, the speed and the direction – the preview plays it at once (**Space**).
+- **Check the analysis**: cells with problems are marked; **Repair** usually solves them.
+- **Export** a ready-to-run **C64 program (.prg)** or **ACME source (.asm)**.
+
+## Tools for the mask
+
+= Lasso | draw around an area; a click marks one pixel
+= Rectangle | drag a rectangle
+= Magic wand | click: the area of the animated colors (or of one color)
+= Cells | mark whole 4 × 8 cells – the cleanest choice, because the C64 keeps colors per cell
+= Mask brush | paint the mask (size 1 = exactly one pixel)
+= Eraser | erase the mask; **Brush marks whole cells** removes whole cells
+
+Hold ` + "`Alt`" + ` to remove from the mask. **Clean up** removes small islands and nearly empty cells, **Snap to cells** rounds the area to whole cells (cells at least half marked become full). **Expand** adds the pixels that would move anyway – ideal for water.
+
+## Regions
+
+Up to 8 regions run independently, for example one for water and one for fire. Each has its own mode, colors and speed; the switch turns a region on or off.
+
+- **Color chain** – the colors run round a chain: water, waves, fire, neon. Click a palette color to add it, a chain color to remove it. Only pixels in the region whose color is in the chain move; a grey rock in the waterfall stays grey.
+- **Steps** – fixed states one after another, each with its own length in frames: blink, flicker, chaser, police lights, traffic light, neon tube … For every animated color you set the color of each step.
+- **Speed** (frames per step, 50 frames = 1 second on PAL), **Direction**: forward, backward, ping-pong or **Flicker (fire)**.
+- **Offsets**: per cell row or column the chain starts a step later – waves and falling water; **Streaks** give every cell column a random offset (the **Random seed** chooses another arrangement). **Start offset** shifts the phase, so two regions can blink alternately.
+- **Presets** in groups – water, fire, light, colorful – set chain, speed and offsets with one click.
+
+## Analysis and repair
+
+Each cell can only change the colors of its own slots. The analysis shows when that is not enough:
+
+- **Pixels outside would move too** – a slot has pixels inside and outside the region. **Repair** moves the outside pixels to a free slot with the same color.
+- **Background color in the region** – $D021 is the same for the whole screen; Repair moves the pixels to a free local slot.
+- **Slot used by two regions** – the upper region in the list wins; change the masks.
+
+**Force** frees a slot in full cells; a few pixels then get a similar cell color. After a repair the cell colors changed: **Put the picture into the paint program** takes it over (undo there with Ctrl+Z).
+
+## Export and projects
+
+- **C64 program (.prg)** – runs on PAL (50 Hz) or NTSC (60 Hz); **Pack the picture data (CCPack)** makes the file smaller. The status line shows the measured **raster time** of the cycle code.
+- **ACME source (.asm)** – the same program as commented source.
+- **Projects (.d64cc)** keep the picture and all regions; they are compatible with the C64 Color Cycling app.
+
+> A port of **C64 Color Cycling** by IT-Dummköpfen into C64 DPainter.
+`},
+	{id: "flipperj", title: "FlipperJ: FLI converter", body: `
+# FlipperJ: FLI converter
+
+**Tools → FlipperJ: FLI converter …** turns any picture into an **FLI, AFLI, IFLI, NUFLI, MUFLI or MUIFLI** picture for the C64 and writes it as a runnable **C64 program (.prg)**, as **ACME source (.asm)** and as raw or editor files. Every change is shown at once in the preview. The window fills the whole program window; **Close FlipperJ** brings back the paint program.
+
+FlipperJ was written by **nanzee73** (github.com/nanzee73/FlipperJ). C64 DPainter contains a port of it: the converter gives exactly the same C64 data as the original.
+
+## Quick start
+
+- **Open a picture**: **File → Open picture** (` + "`Ctrl+O`" + `), the **Open …** button, or drop a file onto the window. **Paint picture** takes the picture of the paint program.
+- Pictures that are not 320×200 (or 160×200) open **Crop & scale** first: choose the part you want and press **OK**.
+- Choose the **mode** on the left. With **Live preview** on, the result appears after every change.
+- Try the dithering and the prepare sliders until you like the result.
+- Press **Convert & save** (` + "`Ctrl+Enter`" + `): the .prg, the .asm and – if switched on – the raw data are written next to each other.
+- On the C64 or in VICE: LOAD"NAME",8 and RUN (or SYS 2061).
+
+## The modes
+
+= FLI (multicolor) | 160×200 double-wide pixels. Per 4×8 cell: one color from the color RAM, two colors per cell and pixel line, one background color for the whole picture.
+= AFLI (hires FLI) | 320×200, two colors per 8×1 cell.
+= IFLI (multicolor interlace) | two FLI pictures shown alternately, the second one shifted by one pixel: the eye mixes more colors and finer detail; it flickers slightly.
+= NUFLI (hires + sprites) | hires FLI (two colors per 8×2 cell) over six double-wide sprites that add a third color per 48-pixel strip and line pair; even the FLI bug area gets colors from two more sprites.
+= MUFLI (hires + sprites) | like NUFLI, but the sprites can be multicolor per line pair; the FLI bug area stays black.
+= MUIFLI (MUFLI interlace) | two MUFLI pictures shown alternately for more colors.
+
+**The FLI bug:** on a real C64 the three leftmost character columns of every FLI line cannot show the picture's colors. The converter knows this and uses only the background color there; **Render FLI bug** shows these columns as the C64 does. Lines 197–199 repeat the colors of line 196 (no bad lines are possible there).
+
+NUFLI, MUFLI and MUIFLI are always written as files of the **NUFLI Editor (.nuf)**, **MUFLI Editor (.muf)** and **MUIFLI Editor (.mui)**. NUFLI and MUFLI also get a runnable .prg with FlipperJ's own displayer; MUIFLI has no displayer yet. The preview shows exactly what the displayer shows.
+
+## Opening pictures
+
+PNG, JPEG, GIF and BMP, and C64 pictures: Koala, Art Studio, Advanced Art Studio, Drazpaint, Drazlace, FLI, FLI Designer, FLI Graph, FLI Editor, AFLI, Gunpaint, Funpaint, NUFLI, MUFLI, MUIFLI and FlipperJ's raw files. C64 pictures are drawn with the **source palette**; interlace pictures are mixed as the eye sees them.
+
+## Crop & scale
+
+**Crop & scale …** (` + "`Ctrl+K`" + `):
+
+- **Frame**: drag inside to move it, drag the corner handle to resize, drag outside to draw a new frame. X, Y, Width and Height set it exactly; **Whole picture** and **Largest centred frame** are shortcuts.
+- **Display aspect**: C64 PAL (about 1.50:1) is right for a PAL monitor, Square pixels (1.60:1) keeps the picture as on the PC, NTSC (about 1.20:1), Free = no rule. **Lock the frame to the display aspect** keeps the frame in that shape.
+- **Scale mode**: Stretch fills 320×200 and may distort, Fit (letterbox) keeps the whole frame and adds borders in the **border color**, Fill (crop) fills the screen and cuts off what sticks out, 1:1 takes exactly 320×200 pixels without scaling.
+- **Filter**: Area average (smooth) is best for photos, Nearest neighbour keeps hard pixel edges (pixel art).
+
+**Reframe in the preview**: right-click the left preview (or ` + "`Ctrl+R`" + `) to choose another part of the original directly there: mouse wheel = size, drag = move, right click or Enter = apply, Esc = cancel.
+
+## Source palette and matching
+
+The **source palette** tells the converter which RGB colors the 16 C64 colors have when it compares them with your picture. **Custom palette …** changes single colors, loads .vpl, .gpl or hex files and saves .vpl files.
+
+= YUV | brightness apart from color, like a TV (default). **Weight U** and **Weight V** set how much the color differences count compared with brightness – lower values make brightness more important.
+= RGB | RGB distance weighted by how bright each channel looks.
+= HSL | hue, saturation and lightness.
+
+**Respect luma ramp** also punishes colors that are too bright or too dark: gradients and faces keep the right order of brightness.
+
+## Prepare
+
+These sliders change the picture before the conversion (see the **Pre-convert** view): **Contrast** and **Brightness** (−100 to 100), **Gamma %** (below 100 = brighter middle tones) and **Saturation %** (0 = grey). The C64 has few dark and few saturated colors, so a little more contrast and saturation often helps.
+
+Every group has a **Defaults** button. On the sliders a small mark shows the default value, the knob snaps to it and a double click puts it back.
+
+## Dithering and color selection
+
+- **Dither**: None = flat areas. Floyd-Steinberg, Atkinson, Jarvis-Judice-Ninke, Stucki and Sierra Lite spread the error to the neighbours (natural, grainy). Bayer 2×2/4×4/8×8 use a fixed pattern (regular, retro look).
+- **Strength %**: how much error is spread.
+- **Bleeding**: on = the error may run into the neighbouring cells (smoother); off = every cell is dithered on its own (cleaner cell edges).
+- **Serpentine**: every second line from right to left – avoids diagonal "worm" patterns.
+- **Passes**: after the first run the colors of each cell are chosen again from what the dithering wanted; the best run is kept. More = better, but slower.
+- **Background**: the one color all cells share; Auto picks the best one.
+
+## Destination palette and previews
+
+The **destination palette** is only used to show the result – choose the one that looks like your monitor or emulator; the C64 data stay the same. **PAL pixel aspect** shows the pictures slightly narrower, as on a PAL monitor.
+
+Left: **Original** or **Pre-convert** (cropped and prepared). Right: **Result** or **Error map** (bright = big difference). Mouse wheel = zoom, drag = pan, double click = fit; the buttons −, +, Fit and 4× do the same. **Link** zooms and pans both previews together, the **grid** shows pixel and 8×8 cell lines when zoomed in. The status bar shows the position and the C64 color under the mouse.
+
+## Output
+
+**Convert & save** writes into the folder of the output file (**Output file …**; by default next to the picture):
+
+= Runnable .prg | the picture and its displayer in one file, start with RUN or SYS 2061.
+= ACME source (.asm) | the same program as source for the ACME cross assembler: ` + "`acme -f cbm -o name.prg name.asm`" + ` gives exactly the same .prg. Comments explain the displayer.
+= Raw data | per frame (IFLI: _a and _b) NAME_bitmap.bin (8000 bytes), NAME_screens.bin (8 × 1024 bytes, picture line y uses screen y AND 7), NAME_colorram.bin (1000 bytes, multicolor) and NAME_bg.bin (1 byte), plus one combined file NAME.fli / .afl / .ifl with load address $3C00.
+
+Memory map of the .prg: $0801 BASIC line, $0900–$0BFF tables and displayer, $3C00–$3FE7 color RAM data, $4000–$5FFF eight screens, $6000–$7F3F bitmap, IFLI: frame B from $8000 (copied to $C000 at start).
+
+**File → Export** saves each kind on its own: .prg, ACME source, raw data or editor file, the result, the error map or the pre-converted picture as PNG.
+
+## Projects
+
+A project keeps the picture with all settings. **Save project** (` + "`Ctrl+S`" + `) creates a folder named after the picture in **Documents/FlipperJ/Projects** – the same place and format as FlipperJ itself, so projects can be opened in both programs. Inside are the project file (name.flipperj), **import/** with a copy of the picture and **export/** with all results (.prg, .asm, raw or editor files, PNG), written anew on every save. **Open project**, **Open recent**, **Save project as …**, **Close project** and **New project** are in the File menu; the title shows • while there are unsaved changes.
+
+**Undo** (` + "`Ctrl+Z`" + `) and **Redo** (` + "`Ctrl+Y`" + `) take back changes of the settings and of the frame – up to 100 steps; the menu names the setting. A slider drag counts as one step.
+
+**File → Settings …**: live preview, grid, linked previews, PAL aspect, which outputs new projects write and the output folder for new pictures.
+
+## FLI test picture for VICE
+
+**Help → FLI test picture for VICE …** writes a test program, its ACME source and a PNG of how the screen must look. Start it in VICE (PAL) or on a real C64 and compare: the three left columns are black in line 0 and light grey below, the color bar has its own color in every line without gaps.
+
+## Command line
+
+The converter also runs without a window: ` + "`c64dpainter --flipperj [options] picture.png out.prg`" + ` writes out.prg and out.asm (NUFLI/MUFLI/MUIFLI also the editor file). The options are those of FlipperJ: --mode, --palette, --space, --weight-u, --weight-v, --luma, --dither, --strength, --no-bleeding, --serpentine, --no-fli-bug, --passes, --bg, --brightness, --contrast, --gamma, --saturation, --scale, --raw, --no-prg, --no-asm and --preview FILE.png; ` + "`--help`" + ` lists them all. ` + "`c64dpainter --flipperj --test-picture out.prg`" + ` writes the FLI test picture.
+
+## Tips
+
+- Start with **YUV**, **Floyd-Steinberg** at 60–80 %, two passes.
+- Faces and skies: switch on **Respect luma ramp**, raise contrast a little.
+- Pixel art: **Nearest neighbour** and **Dither None**.
+- Fine patterns calm down with lower strength or **Bayer 4×4**.
+
+## License and thanks
+
+FlipperJ and C64GfxLib by **nanzee73** are licensed under the **PolyForm Noncommercial License 1.0.0** (polyformproject.org/licenses/noncommercial/1.0.0); the license texts come with the program (folder Licenses).
+
+Required Notice: Copyright (c) 2026 nanzee73 (https://github.com/nanzee73/FlipperJ)
+
+Required Notice: Copyright (c) 2026 nanzee73 (https://github.com/nanzee73/C64GfxLib)
+
+Commercial use needs the permission of nanzee73. **A big thank you to nanzee73** for FlipperJ and C64GfxLib, for all the work in them and for making them available!
+
+-> about | About C64 DPainter
+`},
+	{id: "mufflon", title: "Mufflon: NUFLI/MUIFLI converter", body: `
+# Mufflon: NUFLI/MUIFLI converter
+
+**Tools → Mufflon: NUFLI/MUIFLI converter …** is **Mufflon 3.0**, the high quality NUFLI and MUIFLI converter of the C64 scene by Bitbreaker, Crossbow and DeeKay, built into C64 DPainter. It gives the same files as the original program and writes every picture as a file of the **NUFLI Editor (.nuf)** or **MUIFLI Editor (.mui)**, as a runnable **C64 program (.prg)** and as **ACME source (.asm)**. The window fills the whole program window; **Close Mufflon** brings back the paint program.
+
+## The two modes
+
+- **NUFLI** – hires FLI over x-expanded sprites: every 8×2 block has two colours, the sprites add a third colour per 48-pixel strip, and with **Fill the FLI bug area** even the leftmost 24 pixels get colours. One picture, no flicker.
+- **MUIFLI** – two hires FLI pictures over sprites, shown alternately in every frame. The eye mixes the colours of both (interlace), so there are many more colours; the converter keeps the flicker low.
+
+The tabs **NUFLI** and **MUIFLI** at the top of the left panel switch between them; each tab keeps its own settings, as in the original program.
+
+## Picture
+
+**Open …** (` + "`Ctrl+O`" + `) or drop a file onto the window: any PC picture (PNG, JPEG, GIF, BMP), any C64 picture, or an interlace picture that Mufflon reads itself – **Gunpaint** (.gun), **Funpaint** (.fun, .fp2) and **Drazlace** (.drl). **Paint picture** takes the picture of the paint program.
+
+Like the original GUI, Mufflon stretches pictures of another size to 320×200 with nearest neighbour. **Crop & scale …** (` + "`Ctrl+K`" + `) chooses the part of the picture and the scaling instead.
+
+For interlace pictures, **Input interlace processing** decides how the two frames become one picture: **Rastered** (alternating pixel columns, best for NUFLI) or **Blended**. Their source palette is the destination palette, and they are not prepared.
+
+## Palettes
+
+**Source palette** is the palette the picture was made with, **Destination palette** the palette the converter matches the C64 colours with and that shows the result: **Pepto**, **DeeKay**, **PALette**, **Colodore** and **Custom** (the palettes of Mufflon 3.0).
+
+## Prepare
+
+A photo or a painting with many colours must first be fitted to colours the C64 can show. Switch on **Prepare** and choose the mode: **RGB** or **YUV** (nearest colours; YUV with the weights U and V) or **HSL** (picks one of seven C64 colour gradients by hue). **Dither** spreads the error with Floyd-Steinberg, **Respect luma ramp** keeps the brightness steps of the C64. **Contrast**, **Brightness**, **Gamma** and **Saturation** are applied before.
+
+The upper preview shows the **Pre-convert** picture at once after every change; **Original** shows the picture as it was loaded.
+
+## NUFLI settings
+
+- **Fill the FLI bug area** – the extra sprites also cover the leftmost 24 pixels. Highly recommended.
+- **FLI bug multiple passes (slow)** – tries all orders of the sprite colours there.
+- **Don't use for sprites** – the sprites never get this colour.
+- **Deblock (very slow)** – spreads the error between neighbouring pixels while choosing.
+
+## MUIFLI settings
+
+- **Different inks / papers / sprites** – the two frames may use different colours. This increases render time and flicker, but reduces bugs.
+- **FLI bug colour** – the colour of the leftmost 24 pixels.
+- **Deflicker** – sorts the pixel combinations of the two frames so that the picture flickers less.
+- **Brute force sprite colours** – tries all sprite colours: slow, but better.
+
+## Convert & save
+
+**Convert & save** (` + "`Ctrl+Enter`" + `) converts the picture and writes the files next to the picture (or into the folder chosen with **Output file …**). Converting can take from a few seconds to many minutes (multiple passes, deblock); the progress bar shows how far it is and the button becomes **Cancel**.
+
+- **name.nuf / name.mui** – always written. The NUFLI Editor and the MUIFLI Editor open it; on the C64 it starts with ` + "`SYS 12288`" + `, because Mufflon puts a displayer into every file.
+- **name.prg** – the same picture with a BASIC line in front: LOAD and RUN.
+- **name.asm** – ACME source; ` + "`acme -f cbm -o name.prg name.asm`" + ` gives exactly the .prg.
+
+The lower preview shows the **Result**, the **Error map** (red: where the C64 cannot show the picture exactly) and, for MUIFLI, the **Flicker map**. The overall error and the number of erroneous pixels are shown under the button. **Export** saves every file and map on its own, and **Command line …** shows the same conversion as a command.
+
+## View
+
+The mouse wheel zooms, dragging moves the picture, a double click fits it. **Link** in the tool column zooms and moves both previews together; **4×** shows 4 screen pixels per C64 pixel. Undo and redo (` + "`Ctrl+Z`" + `, ` + "`Ctrl+Y`" + `) cover all settings.
+
+## Command line
+
+Mufflon also runs without a window, with the options of the original mufflon3: ` + "`c64dpainter --mufflon --otype nufli --solid -p --flibug picture.png -o out.nuf`" + ` writes out.nuf, out.prg, out.asm and out_result.bmp, out_errormap.bmp (MUIFLI also out_flickermap.bmp). --no-prg, --no-asm and --no-maps leave files out; ` + "`--help`" + ` lists all options.
+
+## License and thanks
+
+Mufflon v2.0 (c) 2008-2014 by Crest & Metalvotze: **Bitbreaker/Metalvotze** (Tobias Bindhammer, converter code), **Crossbow/Crest** (Roland Tögel, NUFLI and MUIFLI formats and editors) and **DeeKay/Crest** (Daniel Kottmair, idea, strategies, GUI design, readme). GUI (c) 2010 **enthusi/Onslaught** (Martin Wendt); **Mr.SID/HVSC** (MacOS X GUI); **A Life in Hell** (Windows EXE). Version 3.0 modified in 2023 by **daddlerTL** (Tobias Laßmann: palettes PALette, Colodore and custom, bug fix).
+
+Mufflon is free to use under a zlib-style license; the license text comes with the program (folder Licenses). **This is an altered version:** the converter was ported to Go (it gives the same files as the original), the window was built anew after the original GUI, and the .prg and ACME source are new. The source of the altered version is part of the source code of C64 DPainter.
+
+**A big thank you** to Bitbreaker, Crossbow, DeeKay, enthusi, Mr.SID, A Life in Hell and daddlerTL for Mufflon and for making it free to use!
+
+-> flipperj | FlipperJ: FLI converter
+-> about | About C64 DPainter
+`},
+	{id: "intro", title: "Intro generator", body: `
+# Intro generator
+
+**Tools → Intro generator …** makes a small C64 intro: a logo made of characters, stable raster bars, a scroll text and a SID tune (1x speed). The result is a C64 program (.prg, LOAD and RUN) or ACME source (.asm). The preview in the middle runs the generated program in an emulator, as on the C64 (without sound). **Close the intro generator** brings back the paint program.
+
+- **Logo:** **Open logo …** reads a Koala (multicolour) or Art Studio (hires) picture, another C64 picture or a PNG of 320 × 200; **Use the current picture** takes the picture you are painting. The logo becomes a character set (up to 40 × 12 characters); cells that need other colours are marked red in the logo conversion.
+- **Scroll text:** typed letters become capitals. The buttons **0 1 +1 … +5** insert speed codes: 0 stops the text, 1 is the normal speed, +1 … +5 are faster.
+- **Scroller:** a font made with C64 DPainter (.c64font) or a C64 character set, colours from many sources (also the colours of the raster bars), an edge fade and moving colours.
+- **Raster bars:** presets and the gradients and patterns after Daniel Krajzewicz, "Stretching the c64 Palette" (CC BY 4.0); empty lines between the colour lines, bar height, rolling.
+- On the C64 the **space key** or the **fire button** of the joystick in port 2 ends the intro; then the C64 makes a reset.
+
+The intro generator is also a program of its own for macOS (C64 Intro Generator).
+
+-> mufflon | Mufflon: NUFLI/MUIFLI converter
+-> about | About C64 DPainter
 `},
 	{id: "keys", group: "Reference", title: "Keyboard shortcuts", body: `
 # Keyboard shortcuts
@@ -1121,6 +1550,10 @@ As in Deluxe Paint, letter keys work directly, without Ctrl.
 = 2 / 3 / 4 | paint on layer 2 / 3 / 4
 = T | template (layer 1) on/off
 
+## Animation
+
+= Page Up / Page Down | previous / next frame
+
 ## Brush, colors, patterns
 
 = + / - | brush larger / smaller
@@ -1151,6 +1584,7 @@ As in Deluxe Paint, letter keys work directly, without Ctrl.
 = M | pixel grid
 = Shift+M | mirrored view on/off
 = Shift+V | CRT preview window
+= F6 | magnifier
 = Tab | side panel on/off
 
 ## Edit and files
@@ -1215,6 +1649,7 @@ When sprites are combined with the picture, bit pairs ` + "`%00`" + ` and ` + "`
 - **Use luminance pairs.** The C64 has color pairs of similar brightness: blue/brown, red/dark grey, purple/orange, grey/light blue, green/light red, cyan/light grey and yellow/light green. They are great for smooth dithered transitions.
 - **Flat first, dither later.** Paint shapes in clean flat colors, then blend the borders with **Edit → Auto dither** or the **Dither brush** (both experimental), and shade with the style **Color**.
 - **Smear for soft forms.** The **Smear** brush pulls colors into each other – handy for clouds, hair and fabric folds.
+- **Protect finished colors.** With the **Stencil** (Options → Paint modes) you paint behind outlines without hitting them.
 - **Trace a template.** Load a photo as a template, set 40–60 % opacity and trace the outlines. Or let the converter do it and touch up the result.
 - **Convert with care.** In the converter, raise the contrast a little and try Bayer 4×4 or Floyd–Steinberg at 40–70 % strength.
 - **Use the spare page.** With ` + "`J`" + ` you have a second picture for experiments or as a parts bin for brushes.
@@ -1224,7 +1659,7 @@ When sprites are combined with the picture, bit pairs ` + "`%00`" + ` and ` + "`
 	{id: "about", title: "About C64 DPainter", body: `
 # About C64 DPainter
 
-**Version 1.1** – a paint program for C64 bitmap pictures (multicolor and hires).
+**Version 1.3** – a paint program for C64 bitmap pictures (multicolor and hires).
 
 Runs on **Windows 11** (Windows 10 may crash), **macOS** (Apple silicon and Intel) and **Linux**.
 
@@ -1249,6 +1684,9 @@ Thank you all for making your work available and letting us use it:
 - **Palettes:** collection from c64gfx.com/palettes. Two palettes were missing one color on the source page; it was taken from Pepto's palette and is marked with * in the palette dialog.
 - **Technical basics:** C64-Wiki (multicolor bitmap mode, MULTI) and retro-programming.de (VIC-II graphics modes).
 - **Font:** DejaVu Sans (Bitstream Vera / DejaVu fonts license).
+- **Text tool fonts:** from Google Fonts, all under the SIL Open Font License 1.1 (the license texts are included with the source code): Press Start 2P (The Press Start 2P Project Authors), Silkscreen (The Silkscreen Project Authors), Tiny5 (Gissio), Micro 5, Jersey 10 – 25, Jacquard 12 and 24 and Jacquarda Bastarda 9 (The Soft Type Project), Bytesized (balt-dev), Bitcount Grid (Petr van Blokland), Coral Pixels (tanukifont), VT323 (Peter Hull) and Handjet (Rosetta).
+- **TrueType:** golang.org/x/image (font, sfnt, vector) and golang.org/x/text by The Go Authors (BSD) – reading and rasterizing fonts.
+- **Font sheets:** the demo scene font collection BitmapFonts (github.com/ianhan/BitmapFonts) can be loaded as font sheets; the fonts themselves are not included.
 - **macOS:** purego by Ebitengine (Apache 2.0) – the Cocoa window without cgo.
 - **Linux:** xgb by BurntSushi and jezek (BSD) – the X11 connection.
 - **Windows:** rsrc by akavel (MIT) – the program icon resource.
@@ -1263,11 +1701,17 @@ Thank you all for making your work available and letting us use it:
 - **C64 character ROM** © Commodore – used by the PETSCII editor, the font editor and the text tool, as in Petmate and most PETSCII editors.
 - **Dither styles:** 16 hand-pixelled C64 scene pictures, analyzed pattern by pattern.
 - **Gradients:** color ramp table by IT-Dummköpfen, extended with more C64 ramps.
+- **Bitmap fonts of the text tool:** unscii by Viznut (public domain / CC0), Spleen by Frederic Cambus (BSD), Tamzen (based on Tamsyn by Scott Fial), Cozette by Samhain (MIT), Gohufont by Hugo Chargois (WTFPL), Creep2 by Romeo Van Snick (MIT), Scientifica by Akshay Oppiliappan (OFL), Micro (public domain), Matrix Sans by The Matrix Sans Project Authors (OFL), Proggy Clean by Tristan Grimmer (MIT), Monocraft by Idrees Hassan (OFL) and the font sheets Intrepid, Pixel Font 7×9 and Terminal 12×16 (CC0). The license texts are included with the source code (fonts/ext).
+- **Color cycling:** a port of C64 Color Cycling by IT-Dummköpfen; the idea comes from Deluxe Paint on the Amiga.
+- **FLI converter:** FlipperJ and C64GfxLib by nanzee73 (github.com/nanzee73/FlipperJ, github.com/nanzee73/C64GfxLib), PolyForm Noncommercial License 1.0.0 – ported to Go; the license texts and the Required Notices are included with the program (folder Licenses). Thank you, nanzee73, for all the work!
+- **NUFLI/MUIFLI converter:** Mufflon 3.0 by Bitbreaker/Metalvotze, Crossbow/Crest and DeeKay/Crest, GUI by enthusi/Onslaught, Mr.SID/HVSC and A Life in Hell, version 3.0 by daddlerTL – free to use (zlib-style license); an altered version, ported to Go. The license text is included with the program (folder Licenses). Thank you all for Mufflon!
+- **Intro generator, raster bar gradients:** the color gradients and bar patterns after Daniel Krajzewicz, "Stretching the c64 Palette" (Dilettante Habits, 2017, krajzewicz.de), CC BY 4.0 – the color sequences were read from the figures of the article.
+- **Translations** of the interface: made with the help of AI – corrections are welcome.
 - **Inspiration:** Deluxe Paint (Electronic Arts, 1985), PyDPainter and Multipaint (Marq/Kameli).
 
 ## Settings
 
-Settings (theme, palette, grid, conflict mode, import settings, window position and size …) are stored in ` + "`{SETTINGS}`" + `.
+Settings (theme, language, palette, grid, conflict mode, import settings, window position and size …) are stored in ` + "`{SETTINGS}`" + `.
 
 -> start | Back to "First steps"
 `},

@@ -1,0 +1,2274 @@
+# Deutsch – Übersetzung der Texte aus en.txt (gleiche Nummern).
+1	   ·   klicken oder ziehen setzt den Rahmen, Pfeiltasten verschieben ihn
+2	   ·   die erste Zelle anklicken; die Zellen werden zeilenweise gelesen
+3	   ·   Vergleich mit dem ROM
+4	  (Papier)
+5	  ·  erw.
+6	  ·  Rechtsklick: bearbeiten
+7	  ·  rastet am Zellenraster ein
+8	 (Umschalt+X schaltet sie aus)
+9	 (T blendet ein/aus)
+10	 (Ziehen legt die Richtung frei fest)
+11	 (freie Ebene – keine Farbregeln)
+12	 (ausgeblendete Ebene)
+13	 (ausgeblendet – einblenden, um zu sehen, was du malst)
+14	 (eigener)
+15	 (nur lesbar – als Projekt oder in einem anderen Format speichern)
+16	 (wird benutzt, wenn in einer vollen Zelle eine Farbe ersetzt werden muss)
+17	 [Seite 2]
+18	-Dateien können nur gelesen werden. Bitte ein anderes Format wählen.
+19	 hält sich wieder an die Farbregeln – Farben, die nicht passten, haben die ähnlichste Farbe ihrer Zelle bekommen
+20	-Format und kann dieses Bild nicht aufnehmen. Bitte ein anderes Format wählen.
+21	 ausgeblendet – ihre Farben zählen trotzdem für die Zellregeln
+22	 ist ein
+23	 ist schon leer
+24	 ist leer oder Hintergrund
+25	 ist jetzt frei: sie ignoriert die Farbregeln (C64-Dateien rechnen das Bild beim Speichern um)
+26	 kommt im Bild nicht vor
+27	 ist die Hintergrundfarbe – sie wird nie geändert
+28	 ist die Hintergrundfarbe – die Pixel werden zu Hintergrundpixeln (%00)
+29	 in die Ebene darunter übernommen
+30	 nach unten verschoben
+31	 nach oben verschoben
+32	 nach PETSCII
+33	 wurde beim letzten Mal nicht normal beendet.\n\n
+34	 mit allen ihren Pixeln?
+35	 · Animationsbereich %d–%d
+36	 · unten
+37	 · passt in den Rahmen (%d Hz)
+38	 · läuft ins sichtbare Bild (leichtes Flackern möglich)
+39	 · oben
+40	 – %d Pixel passten dort nicht zu den Farbregeln
+41	 – zum Beenden ein beliebiges Werkzeug wählen
+42	 – in eine Fläche klicken oder ziehen für Richtung und Breite
+43	 – Klick entfernt, Rechtsklick schiebt nach links
+44	 – Klick stempelt
+45	 – genaue C64-Bildschirmgröße, 1:1 übernommen
+46	 – hier: 
+47	 – Multicolor-Pixel, 1:1 übernommen
+48	 – Multicolor-Fassung
+49	 – gepackt
+50	 – sichtbare Ebenen zusammengeführt. Als .c64dp speichern, um die Ebenen zu behalten.
+51	 – wird auf 320 × 200 skaliert
+52	 – mit Rahmenfarbe
+53	! F1 öffnet die Hilfe.
+54	“ gibt es schon. Noch einmal auf Speichern klicken, um sie zu ersetzen.
+55	%.1f KB (%d Bytes)
+56	%01 Screen oben
+57	%10 Screen unten
+58	%11 Color-RAM
+60	%d %s – links: Farbe 1, rechts: Farbe 2, Strg+Klick: Hintergrund
+61	%d Pinsel
+62	%d Zellen: Hintergrundfarbe im Bereich ($D021 gilt für den ganzen Bildschirm)
+63	%d Zellen: Pixel außerhalb des Bereichs würden mitcyclen
+64	%d Zeichen ausgewählt
+65	%d Zeichen: $%02X – $%02X
+66	%d Konflikte repariert
+67	%d Konflikte gelöst, %d Pixel haben eine ähnliche Zellfarbe bekommen
+68	%d verschiedene Zeichen · %d im Satz (von 256) · Karte 40 × 25
+69	%d Gruppen · %d Bytes/Frame
+70	%d neu
+71	%d von %d ohne sichtbare Änderung reparierbar
+72	%d von %d Zellen haben zu viele Farben
+73	%d überschrieben
+74	%d Pixel
+75	%d Pixel zu „%s“ hinzugefügt – das Bild bleibt gleich
+76	%d zufällige Schritte · Zyklus %.2f s
+77	%d Bereiche  ·  Frame %d  ·  %s
+78	%d verstreute Pixel aus „%s“ entfernt
+79	%d Slots liegen in zwei Bereichen – sie folgen dem oberen
+80	%d Slots in %d Zellen
+81	%d Sprites nebeneinander, %d untereinander
+82	%d Schritte zurück, %d vorwärts
+83	%d Schritte · Zyklus %d Frames = %.2f s
+84	%d Schritte, einer alle %d ms · Zyklus %.2f s
+85	%d → %d Bytes
+86	%s   ·   Zoom %d×   ·   %s   ·   %s
+87	%s  ·  %d Pixel
+89	%s Rahmen X %2d  Y %3d   Sprite %d   %s
+90	%s ist kein Zeichensatz (2048 Bytes)
+91	%s wird von %d Pixeln in %d Zellen benutzt.
+92	%s von %s in Seite %d kopiert (%d Pixel, Hintergrund ausgelassen)
+93	%s Sprite %d: %s
+94	%s · %d × %d Bildschirmpixel
+95	%s → %s – Klick: nächste Farbe, Rechtsklick: eine Stufe dunkler
+97	(wird beim Speichern gefragt)
+98	(keine passenden Dateien)
+99	(keine zuletzt benutzten Dateien)
+100	(keine)
+101	) zum Pinsel hinzugefügt
+102	) ist durchsichtig  ·  Umschalt+B = Standardpinsel
+103	+ Neu
+104	, %d nicht möglich
+105	, %d nicht möglich (kein freier Farb-Slot in der Zelle)
+106	, alle sichtbaren Ebenen werden zusammengeführt und jede Zelle
+107	. Das Bild sieht gleich aus.
+108	. Rückgängig mit Strg+Z.
+109	.art (Art Studio) …
+110	.asm, _data.asm (!byte) und .prg
+111	.bin-Dateien für eigene Programme
+112	.kla (Koala) …
+113	0  Durchsichtig (Hintergrund)
+114	16 handgepixelte C64-Szenebilder, Muster für Muster ausgewertet
+115	160 × 200 Pixel, doppelt so breit
+116	1× und 2× (Expand X/Y)
+117	2 Farben beim Export für den C64
+118	ist 2 Bildschirmpunkte breit. 8×8 = genau eine Farbzelle.
+119	2×1 Punkt
+120	3 Farben
+121	3 Farben: hell → dunkel
+122	3 × 7, eine Multicolor-Zelle
+123	320 × 200 Pixel
+124	3D-Block
+125	4 Farben
+126	4 Farben: hell → dunkel
+127	4 × 8 Zellen: Hintergrund + 3 Farben
+128	4 × 8 doppelt breite Pixel in vier Farben (die Bits bleiben, wie auf dem C64) – C schaltet um
+129	40 × 25 Zellen ergeben das Bild mit 160 × 200 Punkten.
+130	5 Farben
+131	5 Farben: dunkel → hell → dunkel
+132	5 Farben: hell → dunkel
+133	5 Farben: hell → dunkel → hell
+134	8 × 8 Zellen: je 2 Farben
+135	8 × 8 Pixel in der Zeichenfarbe
+136	8 × 8, Groß- / Kleinbuchstaben
+137	8×8 Zelle
+138	: Klick sperrt / entsperrt
+140	> **Auf dem Mac:** Tastenkürzel benutzen die Befehlstaste (als Cmd angezeigt) und die Wahltaste. Für Farbe 2 die rechte Maustaste oder ein Zwei-Finger-Klick auf dem Trackpad. Mit gedrückter Befehls- oder Control-Taste wird beim Malen eine gerade Linie gezogen. Auf dem Trackpad verschieben zwei Finger die Ansicht, Auseinanderziehen zoomt, und Cmd + zwei Finger zoomt ebenfalls.
+144	Ein Hires-Bild kann nicht als Koala (Multicolor) gespeichert werden. Bitte .c64dp, .art, .dd, .png oder .prg wählen.
+145	Ein Multicolor-Bild kann nicht als Hires-Datei gespeichert werden. Bitte .c64dp, .kla, .png oder .prg wählen.
+146	Ein Malprogramm für die C64-Bitmap-Modi (Multicolor und Hires) für
+147	ABC abc 0123 !?
+148	ACME-Assembler-Quelltext (*.asm)
+149	ACME-Programm + Daten (.asm)
+150	ACME-Programm + Daten (.asm, .prg) …
+151	ACME-Programm + Daten …
+152	ACME-Quelltext (*.asm)
+153	ACME-Quelltext (.asm) …
+154	ACME-Quelltext + Rohdaten (*.asm)
+155	ACME-Quelltext mit Seitenrand (.asm) – experimentell …
+156	Über
+157	Über C64 DPainter
+158	Über Bild
+159	Aktive Ebene
+160	Originalgröße (100 %)
+161	Hinzufügen
+162	Farbe hinzufügen:
+163	Schrift hinzufügen
+164	Eine leere Ebene über der aktiven einfügen
+165	Schrift hinzufügen …
+166	Nimmt die Pixel, die sowieso mitlaufen würden, in den Bereich auf – ideal für Wasser
+167	Bild anpassen
+168	Anpassungen
+169	Advanced Art Studio
+170	Danach
+171	Nach „Importieren“ wird das Bild sofort in diesem Format gespeichert (der Dateiname wird gefragt)
+172	Nach einer Reparatur haben sich die Zellfarben geändert: dieses Bild ins Malprogramm übernehmen
+173	Sprühdose
+174	Sprühdose (A)
+175	Alle
+176	Alle %d Zellen passen zum C64 (≤ %d Farben + Hintergrund)
+177	Alle %d Zellen passen zum C64 (≤ 2 Farben)
+178	Alle 256 Zeichen nacheinander, 40 pro Zeile, als Bild 320 × 200
+179	Alle 256 Zeichen nacheinander, 40 pro Zeile, als C64-Bitmap (Hires: Art Studio, Multicolor: Koala)
+180	Alle Farben nach Helligkeit
+181	Alle Dateien
+182	Alle Ebenen gelöscht (Hintergrundfarbe bleibt)
+183	Alle unterstützten Dateien
+184	Auch als Animation in die folgenden Sprites
+185	Auch invertierte Zeichen
+190	Amica Paint
+191	Ein leerer Zeichensatz
+192	Analyse
+193	Winkel
+194	Animierte Farben (Klick entfernt):
+195	Animation
+196	Animation exportiert: %s (%d Bilder, %d Bytes)
+197	Animation: Sprites %d–%d, %d° pro Schritt – Leertaste spielt sie ab
+198	Eine andere Zahl ergibt andere Strähnen
+199	Beliebiger Winkel, im oder gegen den Uhrzeigersinn, auch als Animation (Umschalt+R)
+200	Anhängen
+201	Gilt beim Anheben und für „Als Pinsel benutzen“
+202	Übernehmen
+203	Bögen
+204	Bereich
+205	Anordnung
+206	Anordnung der Zeichen (auch im Menü Zeichen)
+207	Art Studio hires
+208	Art Studio hires (*.art)
+209	Art Studio hires (*.art, *.aas, *.hpi)
+210	Art Studio hires (.art)
+211	Art Studio hires (.art) …
+212	Art Studio hires, Doodle, PRG
+213	Künstler
+214	Künstlerpaare
+215	Wie die Webversion von Retropixels: Bayer 2×2, YUV, häufigste Farben, automatischer Kontrast
+216	Höchstens %d Malebenen (plus die Vorlage)
+217	Höchstens 64 Bilder
+218	Atkinson
+219	Auto
+220	Automatische Sicherung (alle 3 Minuten)
+221	Automatische Sicherung fehlgeschlagen:
+222	Automatische Sicherung aus
+223	Automatische Sicherung an: alle 3 Minuten nach
+224	Auto-Dither (%s): %d Pixel geändert
+225	Auto-Dither (experimentell)
+226	Auto-Dither für das ganze Bild …
+227	Auto-Dither geht nur in Multicolor-Bildern
+228	Auto-Dither … (experimentell)
+229	Automatischer Kontrast
+230	Automatischer Kontrast: jeden Farbkanal strecken
+231	Durchschnitt
+232	Achse X
+233	Achse Y
+234	Achse zur Mitte
+235	Hin und zurück
+236	Zurück zum ROM-Zeichen
+237	Zurück zum Zeichen des C64-ROMs
+238	Zurück zum Originalbild
+239	Zurück zum Originalbild (die Bereiche bleiben)
+240	Zurück zum Bild
+241	Zurück zum Bild, wie es geladen wurde (die Bereiche bleiben)
+242	Hintergrund
+243	Hintergrund $D021
+244	Hintergrund ($D021)
+245	Hintergrund ($D021, Bitpaar %00)
+246	Hintergrund (durchsichtig)
+247	Hintergrundfarbe ($D021)
+248	Hintergrundfarbe ($D021): 
+249	Hintergrundfarbe durchsichtig
+250	Hintergrund: %s  ·  Zellen mit allen 4 Farben: %d von 1000  ·  Palette: %s
+252	Sicherung gespeichert in
+254	Rückwärts
+255	Korb
+256	Korbgeflecht
+257	Bayer 2×2
+258	Bayer 4×4
+259	Bayer 4×4, YUV, beste Passung, automatischer Kontrast – ruhige Muster, echte Farben
+260	Bayer 8×8
+261	Vorher
+262	Dahinter (Wand)
+263	Unter Bild
+264	Biegen (Griffe)
+265	Pinsel biegen …
+266	Biegegriffe
+267	Die ganze Auswahl biegen: einen Griff quer ziehen biegt, entlang der Kante ziehen verschiebt den höchsten Punkt
+268	Biegen: einen Griff ziehen – dann „Als Pinsel benutzen“ oder Anwenden
+269	Fase
+270	Große Ziegel
+271	Großes Schachbrett
+272	Große Kreise
+273	Große Punkte
+274	Große Schuppen
+275	Große Wellen
+277	Bitmap-Schriften
+278	Mischen
+279	Blockieren (streng)
+280	Blockstift 2×2
+281	Blöcke
+282	Blöcke & Schattierungen
+283	Blau
+284	Blau (voll)
+285	Blaues Rauschen
+286	Fett
+287	Rahmen
+288	Rahmen ($D020)
+289	Rahmenfarbe ($D020): 
+290	Beide
+291	Ziegel
+292	Helligkeit
+293	Pinsel
+294	Pinsel %s %d (+/− ändert Größe)
+295	Pinsel als Auswahl (zum Umformen)
+296	Originalfarben des Pinsels
+297	Pinsel geladen:
+298	Pinsel markiert ganze Zellen
+299	Pinsel gespeichert:
+300	Pinselgröße
+301	Pinsel: 
+302	Pinsel: %d × %d Bildschirmpixel
+303	Pinsel
+304	C64 DPAINTER
+305	C64 DPainter
+306	C64-DPainter-Schrift (*.c64font)
+307	C64-DPainter-Projekt
+308	C64-DPainter-Projekt mit Ebenen (*.c64dp)
+309	C64-DPainter-Sprites (*.c64sprites)
+310	C64-ROM
+311	C64-ROM hoch
+312	C64-Grundlagen
+313	C64-Zeichensatz-ROM © Commodore
+314	C64-Zeichensatz
+315	C64-Zeichensatz (*.64c, *.bin, *.chr)
+316	C64-Zeichensatz, Multicolor
+317	C64-Prüfung
+318	C64-Schrift Kleinbuchstaben
+319	C64-Schrift Großbuchstaben
+320	C64-Schriften: der Satz mit Großbuchstaben / Grafikzeichen oder mit Kleinbuchstaben
+321	C64-Bild
+322	C64-Programm (*.prg)
+323	C64-Programm (.prg)
+324	C64-Programm (.prg) …
+325	C64-Programm mit Seitenrand (.prg) – experimentell …
+326	C64-Wiki und retro-programming.de
+328	C: umschalten (die Bits bleiben, wie auf dem C64)
+329	CRT-Vorschau
+330	CRT-Vorschau geöffnet (Umschalt+V schließt sie)
+331	CRT-Vorschaufenster
+332	CRT-Vorschaufenster (Umschalt+V)
+333	Abbrechen
+334	Die Datei lässt sich nicht öffnen:\n
+335	Die Datei lässt sich nicht lesen:\n
+336	Bild kann nicht gelesen werden: %v
+337	Der Pinsel lässt sich nicht lesen:\n
+338	Die Datei lässt sich nicht lesen:\n
+339	Das Schriftbild lässt sich nicht lesen:\n
+340	Das Bild lässt sich nicht lesen:\n
+341	Dieses Bild lässt sich nicht als Pinsel benutzen:\n
+342	Zellfarben tauschen
+343	Zellfarben-Tauschpinsel
+344	Zellfarben-Tauschpinsel: eine Farbe Zelle für Zelle tauschen
+345	Zellfarben
+346	Zellfarben:
+347	Zellenraster
+348	Zellenversatz
+349	Zellen reparieren
+350	Zellen-Reparaturpinsel
+351	Zellen reparieren: %d Zellen berichtigt
+352	Zellen reparieren: über Zellen mit zu vielen Farben malen
+353	Zellen-Tauschpinsel:
+354	Zelle unter der Maus
+355	Zellen
+356	Zellen dürfen mehr als 2 Farben haben; sie werden beim Export für den C64 reduziert.
+357	Zellen, die mindestens zur Hälfte markiert sind, werden voll, die anderen leer
+358	Zellen → Zeichen
+359	Mitte
+360	Kette
+361	Farben ändern …
+362	Nur die Zeichen ändern, ihre Farben behalten (3)
+363	Nur die Farbe der Zeichen ändern (2)
+364	Geänderte Pixel: %d  ·  Zellen mit neuen Farben: %d  ·  Hintergrund bleibt %s
+365	Änderungen
+366	Änderungen sind sofort im Bild zu sehen. Die Regeln
+367	Zeichen
+368	Zeichen
+369	Zeichen $%02X   ·   %s   ·   %s
+370	Zeichenfarbe
+371	Zeichenfarbe (0–7)
+372	Zeichenraster und Reihenfolge …
+373	Zeichenhöhe
+374	Nur Zeichen
+375	Zeichensatz
+376	Zeichensatz aus %s: %d Zeichen – Datei „Bild exportieren“ speichert auch die Karte
+377	Zeichensätze (*.c64font, *.bin, *.64c)
+378	Zeichenbreite
+379	Zeichen
+380	Die Zeichen 128–255 werden die invertierten Zeichen 0–127
+381	Zeichen, die sich in höchstens so vielen Pixeln unterscheiden, werden eins
+382	Schachbrett
+383	Schach 2×2
+384	Schach 4×4
+385	Schachbrett 8
+386	Schachbrett 1/2
+387	Winkel (Chevrons)
+388	Automatisch wählen
+389	Ordner wählen
+390	Verlauf wählen …
+391	Palette wählen (%d Paletten)
+392	Palette wählen …
+393	Den Ordner für deine Muster wählen (gilt für alle deine Bilder)
+394	Den Arbeitsordner wählen
+395	Wählen …
+396	Chrom
+397	Kreis
+398	Kreis (C) / gefüllt (Umschalt+C)
+399	Klassisch 25/50/75 %
+400	Klassisch 5×7
+401	Klassisches Color Cycling: die Farben laufen durch eine Kette
+402	Aufräumen
+403	Unbenutzte Zellfarben aufräumen
+404	Löschen
+405	Leeren:
+406	Aktive Ebene leeren
+407	Liste leeren
+408	Bild löschen
+409	Seitenrand leeren
+410	Die Maske leeren
+411	Löschen, Invertieren, Spiegeln, Kopieren und Einfügen wirken auf alle ausgewählten Zeichen.
+412	Eine Zelle anklicken und tippen (6)
+413	Einen Platz anklicken, um sein Sprite zu wählen.
+414	Einen Zustand anklicken, um zu ihm zurück (oder vor) zu gehen. Grau: rückgängig gemachte Schritte, die wiederholt werden können.
+415	Klicken und tippen – Enter oder Esc beendet
+416	In eine Fläche klicken, um sie von dort aus zu füllen. Klicken und ziehen legt Richtung und Breite fest.
+417	In eine Fläche klicken: der Verlauf beginnt am Klickpunkt. Klicken und ziehen: das Ziehen legt Richtung und Breite fest.
+418	Klicken oder ziehen: Ausschnitt wählen
+419	Klicken oder ziehen: einzelne Pinselabdrücke  ·  Strg = gerade Linie
+420	Klicken, um diesen Abschnitt einzuklappen
+421	Klicken, um diesen Abschnitt zu zeigen
+422	Klicken, dann das Sprite für diesen Platz in der Liste oben anklicken
+423	Klicken: Fläche gleicher Farbe füllen (mit Muster)
+424	Klick: eine Fläche mit dem Verlauf ab diesem Punkt füllen  ·  ziehen: Richtung und Breite  ·  Umschalt+F: Verlauf wählen
+425	Klick: auf dieser Ebene malen
+426	Klicken: Farbe aufnehmen (links = Farbe 1, rechts = Farbe 2)
+427	Klick: auf Farbe 1 setzen (Rechtsklick: Farbe 2). Alle ihre Pixel ändern sich mit.
+428	Klick: die Fläche der animierten Farben (oder einer Farbe) · Alt entfernt
+429	Klicks rasten am Sprite-Raster (24×21) ein
+430	Zwischenablage ist leer
+431	Schließen
+432	PETSCII-Editor schließen
+433	Color Cycling schließen
+434	Schrift-Editor schließen
+435	Sprite-Editor schließen
+436	Wolken
+437	Punkthaufen
+439	Grobe Punkte
+440	Spalte %2d  Zeile %2d   $%02X  %s
+441	Farbe
+442	Farbe %d von %d (hell → dunkel) – anklicken, dann rechts eine Farbe wählen
+443	Farbe %d: %d %s
+444	Farbe (A = automatisch, invertiert)
+445	Farbe 1: 
+446	Farbe 1: %s · Farbe 2: %s
+447	Farbe 2
+448	Farbe 2: 
+449	Farbspeicher $D800
+450	Farbkette
+451	Farbkonflikt (Zelle voll)
+452	Color Cycling
+453	Hilfe zu Color Cycling
+454	Color-Cycling-Projekt (*.d64cc)
+455	Color Cycling arbeitet mit Multicolor-Bildern. Bitte das Bild auf Multicolor umstellen (Datei → Neu oder als Multicolor importieren) – oder im Color-Cycling-Fenster ein Koala-Bild laden.
+456	Color Cycling …
+457	Farbabgleich
+458	Farbabgleich:
+459	Pipette
+460	Pipette (,) – auch Alt+Klick
+461	Farbrampe
+462	Einfärben
+463	Farben
+464	Spalte %d, Zeile %d  (4×8 Punkte)
+465	Spalte %d, Zeile %d  (8×8 Pixel)
+466	Spalten
+467	Comic
+468	Mit dem C64-ROM vergleichen
+469	Mit dem C64-ROM vergleichen (B, Hires)
+470	Computer /
+471	Konflikt: blockieren
+472	Konflikt: ähnlichste Farbe
+473	Konflikt: ersetzen
+474	Kontrast
+475	Umwandeln
+476	Vorlage in C64-Bild umwandeln …
+477	Das Bild oder ein Bild umwandeln …
+478	Umwandeln in
+479	In PETSCII umwandeln
+480	Umgewandelt
+481	Umgewandelt:
+482	Kopiert (Strg+V fügt ein)
+483	Kopiert die Auswahl (oder das ganze Bild) der aktiven Ebene an dieselbe Stelle der anderen Seite – Hintergrundpixel werden ausgelassen
+484	Kupfer/Gold
+485	Kopieren
+486	In die andere Seite kopieren
+487	In die andere Seite kopieren (Hintergrund durchsichtig)
+488	Bild auf andere Seite kopieren
+489	Auswahl in die andere Seite kopieren (Hintergrund durchsichtig)
+490	Sprite kopieren
+491	Die aktive Ebene kopieren
+492	In Multicolor-Pixeln zählen (breiter)
+493	Erstellt von
+494	Kreuzschraffur
+495	Kreuze
+496	Kreuze 16
+512	Aktuelles Bild
+513	Aktuell: 
+514	Kurve
+515	Kurve (Q)
+516	Kurven, Diagonalen & Symbole
+517	Eigener
+518	Eigene (Zeichen unten eintippen)
+519	Eigener Pinsel: %d × %d Bildpunkte
+520	Eigener Pinsel: Auswahl → „Als Pinsel benutzen“
+521	Eigene Farben
+522	Ausschneiden
+523	Das Schriftbild in Zeichen zerschneiden
+524	Cycle-Code
+525	Farbwechsel beim Malen
+526	Farbwechsel beim Malen: die Farbe läuft beim Malen durch eine Rampe
+527	Abdrücke pro Farbe
+528	Dunkel
+529	Dunkelheit
+530	Striche
+531	Standardeinstellungen
+532	Grad
+533	DejaVu Sans (Lizenz der Bitstream-Vera- / DejaVu-Schriften)
+535	Löschen
+536	Löschen:
+537	Löschen (Entf)
+538	Bild löschen
+539	Ebene löschen
+540	Bereich löschen
+541	Auswahl löschen
+542	Stil löschen
+543	Die aktive Ebene löschen
+544	Deluxe Paint (Electronic Arts, 1985), PyDPainter und Multipaint (Marq/Kameli)
+545	Demo-Logo
+546	Dichte
+547	Schreibtisch
+548	Details
+549	Diagonal
+550	Diagonale /
+551	Diagonal \\
+552	Diagonaler Verlauf
+553	Diagonales Geflecht
+554	Raute
+555	Raute: ein um 45° gedrehtes Quadrat
+556	Rauten
+557	Richtung
+558	Abstand
+559	Dithering
+560	Dither-Pinsel (experimentell)
+561	Der Dither-Pinsel benutzt jetzt:
+562	Dither-Pinsel, experimentell (Umschalt+D) · Rechtsklick: Auto-Dither
+563	Dither-Stufen pro Seite: 1 = 50 %, 2 = 25 % + 50 %, 3 = 12 % + 25 % + 50 %
+564	Dither-Stile
+565	Dithern mit der
+566	Gedithert
+567	Geditherter Verlauf
+568	Dithering
+569	Dokumente
+571	Doodle
+572	Doodle (*.dd)
+573	Doodle (.dd)
+574	Doodle gepackt
+575	Doodle hires (*.dd, *.ddl)
+576	Doodle hires (.dd) …
+577	Punktraster 32
+578	Punkte
+579	Punkte (S)
+580	Doppelte Kontur
+581	Doppelte Größe
+582	Doppelte Größe (Umschalt+H)
+583	Downloads
+584	Ein Rechteck ziehen, um es als Pinsel zu kopieren, dann klicken zum Stempeln (5)
+585	Ein Rechteck ziehen · Alt entfernt
+586	Ein Rechteck ziehen; die Auswahl ziehen kopiert sie, Entf löscht, I invertiert, X / Y spiegeln (7)
+587	Von Ecke zu Ecke ziehen: gefülltes Quadrat (auf dem Bildschirm)
+588	Von Ecke zu Ecke ziehen: Quadrat (auf dem Bildschirm)
+589	Ziehen vom Mittelpunkt: Kreis
+590	Ziehen vom Mittelpunkt: Ellipse
+591	Ziehen vom Mittelpunkt: gefüllter Kreis
+592	Ziehen vom Mittelpunkt: gefüllte Ellipse
+593	Vom Mittelpunkt ziehen: gefülltes Sechseck  ·  Richtung = Drehung, Umschalt = aufrecht
+594	Vom Mittelpunkt ziehen: gefüllter Stern  ·  Richtung = Drehung, Umschalt = aufrecht
+595	Vom Mittelpunkt ziehen: gefülltes Dreieck  ·  Richtung = Drehung, Umschalt = aufrecht
+596	Vom Mittelpunkt ziehen: Sechseck  ·  Richtung = Drehung, Umschalt = aufrecht
+597	Vom Mittelpunkt ziehen: Stern  ·  Richtung = Drehung, Umschalt = aufrecht
+598	Vom Mittelpunkt ziehen: Dreieck  ·  Richtung = Drehung, Umschalt = aufrecht
+599	In die Auswahl ziehen, um eine Kopie woanders abzulegen.
+600	Die Ecken ziehen, um die Auswahl perspektivisch zu verzerren
+601	Die Sprites ziehen. Sprite 0 liegt vorne.
+602	Ziehen zum Verschieben
+603	Ziehen verschmiert die Farben entlang des Strichs. Pinselform und -größe aus dem Pinsel-Bereich. In vollen Zellen wird die ähnlichste Zellfarbe benutzt.
+604	Ziehen: Grundlinie, dann Maus bewegen und klicken zum Biegen
+605	Ziehen: auf der aktiven Ebene radieren (sie wird durchsichtig)  ·  Strg = gerade Linie
+606	Ziehen: gefülltes Rechteck  ·  Umschalt = Quadrat
+607	Ziehen: Linie  ·  Umschalt = 45°-Raster
+608	Ziehen: Ansicht verschieben
+609	Ziehen: durchgehend malen  ·  Strg = gerade Linie (Umschalt = 45°)  ·  rechte Taste = Farbe 2
+610	Ziehen: Rechteck  ·  Umschalt = Quadrat
+611	Ziehen: auswählen  ·  in der Auswahl ziehen = Kopie verschieben (Umschalt = verschieben und ausschneiden)
+612	Ziehen: Farben entlang des Strichs verschmieren  ·  Stärke in der Seitenleiste
+613	Zeichnen
+614	Um eine Fläche herum zeichnen (ein Klick markiert ein Pixel) · Alt entfernt
+615	Das Zeichen in der Farbe zeichnen (1)
+616	Drazpaint
+617	Pinsel ablegen (Esc)
+618	Schlagschatten
+619	Den Pinsel ablegen
+621	Duplizieren
+622	Ebene duplizieren
+623	Dämmerung
+624	Jeder 12×21-Block: eigene Farbe + MC 1/2
+625	Erde
+626	Rand → Mitte
+627	Bearbeiten
+628	Mehrere Sprites als ein großes Bild bearbeiten.
+629	Die Gruppe in der Mitte bearbeiten
+630	Die Sprite-Gruppe bearbeiten
+631	Bearbeiten …
+632	Ellipse
+633	Ellipse (E) / gefüllt (Umschalt+E)
+634	Glut
+635	Geprägt
+637	Die Maske radieren
+638	Radieren: Leerzeichen (4)
+639	Radierer
+640	Radierer (W) – macht die aktive Ebene durchsichtig
+641	Fehlerverteilung, begrenzt, damit keine fremden Farben entstehen
+643	Gerade Pixel
+644	Jede 4×8-Zelle bekommt die Hintergrundfarbe und ihre drei häufigsten Farben.
+645	Jede 4×8-Zelle bekommt die Hintergrundfarbe und die drei Farben, die am besten passen.
+646	Jede 8 × 8-Zelle bekommt das Zeichen und die Farbe, die am besten passen.
+647	Jede 8×8-Zelle bekommt ihre zwei häufigsten Farben.
+648	Jede 8×8-Zelle bekommt die zwei Farben, die am besten passen.
+649	Jede Zelle bekommt ihre drei häufigsten Farben – oft ruhiger (wie bei Retropixels)
+650	Jede Zelle bekommt die drei Farben, die am besten passen (Standard)
+651	Jede Zelle behält genau ihre Farben. Sicher, aber kein Übergang über Zellgrenzen, wo einer Zelle die andere Farbe fehlt.
+652	Jede Ecke bewegt sich einzeln
+653	Jedes Pixelpaar bekommt die nächste der vier Farben: Hintergrund, Multicolor 1 und 2 und die Zeichenfarbe (0–7).
+654	Jedes Pixel, das nicht die Hintergrundfarbe hat, wird ein gesetztes Pixel. Ein Multicolor-Bild wird mit seinen doppelt breiten Pixeln gelesen.
+655	Alles, was du malst, wird an der gestrichelten Achse gespiegelt. Umschalt+X schaltet die Symmetrie ein und aus.
+656	Beide Farben tauschen (A ↔ B)
+657	Beide Farben tauschen – mit dem Hintergrund nicht möglich
+658	Vorhandene Zellfarben bleiben immer; Zwischenfarben kommen nur in freie Slots. Nie ein Farbkonflikt. Empfohlen.
+659	Beenden
+660	Erweitern
+661	Breite verdoppeln (Expand X)
+662	Höhe verdoppeln (Expand Y)
+663	Den Bereich erweitern (Pixel aufnehmen, die sowieso mitlaufen)
+664	Experimentell · nur PAL
+665	Exportieren
+666	.asm exportieren …
+667	.prg exportieren …
+668	ACME-Programm + Daten exportieren (.asm, _data.asm, .prg)
+669	Export ASM + PRG speichert
+670	ASM + PRG exportieren …
+671	C64-Programm mit Seitenrand exportieren
+672	PETSCII exportieren
+673	PNG 1280×800 exportieren
+674	PNG 160×200 exportieren
+675	PNG 320×200 exportieren
+676	PNG 640×400 exportieren
+677	PNG mit Rahmen exportieren
+678	Animation exportieren
+679	Exportieren als
+680	Als Art Studio hires exportieren
+681	Als C64-Programm exportieren
+682	Als Doodle exportieren
+683	Als Koala exportieren
+684	Zeichensatz exportieren
+685	Color Cycling exportieren
+686	Export fehlgeschlagen:\n
+687	In einem anderen C64-Format exportieren
+688	Karte exportieren (.asm, PRG) …
+689	Bild exportieren
+690	Bild als Zeichen exportieren (Programm .asm, Daten, PRG)
+691	Bild mit Sprites exportieren
+692	Rohdaten für Programmierer exportieren
+693	Seitenrand-Programm als ACME-Quelltext exportieren
+694	Sprites exportieren
+695	Die Zeichen als Bild exportieren
+696	Exportiert: %s (%d Bytes)
+697	Exportiert: %s (320 × 200, 40 Zeichen pro Zeile)
+698	FREI ·
+699	Verlauf nach unten
+700	Verlauf aus der Mitte
+701	Ausblenden
+702	Verlauf nach rechts
+703	Übergang zu Farbe 2
+704	Übergang zur
+705	Weniger Zeichen lassen Platz für Textzeichen – ähnliche Zeichen werden zusammengelegt
+706	Datei
+707	Dateiformate
+708	Dateiname
+709	Datei nicht gefunden:
+710	Füllen
+711	Füllen (F)
+712	Die Plätze mit dem aktuellen Sprite und den folgenden füllen
+713	Gefüllte Box
+714	Kreis gefüllt
+715	Gefüllte Rauten
+716	Ellipse gefüllt
+717	Gefülltes Sechseck
+718	Rechteck gefüllt
+719	Gefülltes Quadrat
+720	Gefüllter Stern
+721	Gefülltes Dreieck
+722	Automatisch finden
+723	Farben finden
+724	Feine Punkte
+725	Feuer
+726	Erste Zelle
+727	Zuerst „Bild → Zeichen“ benutzen, um eine Karte zu machen
+728	Alles
+729	An die C64-Zellen anpassen
+730	Einpassen
+731	Feste Zustände mit eigener Dauer: Blinken, Flackern, Lauflicht …
+732	Flackern (Feuer)
+733	Horizontal spiegeln
+734	Horizontal spiegeln (X)
+735	Spiegeln links ↔ rechts
+736	Spiegeln links ↔ rechts (X)
+737	Spiegeln oben ↕ unten
+738	Spiegeln oben ↕ unten (Y)
+739	Vertikal spiegeln
+740	Vertikal spiegeln (Y)
+741	Spiegeln ↔
+742	Spiegeln ↕
+743	Horizontal gespiegelt
+744	Vertikal gespiegelt
+745	Floyd-Steinberg
+746	Floyd–Steinberg-Fehlerverteilung, YUV, beste Passung, automatischer Kontrast – weiche Übergänge
+747	Ordner:
+748	Schrift
+749	Schrift-Editor
+750	Hilfe zum Schrift-Editor
+751	Zeichensatz des Schrift-Editors
+752	Schrift-Editor …
+753	Schriftbild (*.png, *.gif, *.bmp)
+754	Schriften (*.ttf, *.otf, *.png, *.gif, *.bmp, *.64c, *.bin)
+755	Erzwingen
+756	Erzwingen (macht einen Slot frei, ändert wenige Pixel)
+757	Wald/Erde
+758	Formate für
+759	Vorwärts
+760	Bild %d
+761	Bild %d von %d
+762	Frames pro Schritt (50 Frames = 1 Sekunde bei PAL)
+763	Frei
+764	Frei für den privaten Gebrauch.
+765	Freie Ebene (keine Farbregeln)
+766	Freie Ebene: ignoriert die Multicolor-/Hires-Farbregeln (die anderen Ebenen behalten sie). C64-Dateien rechnen das Bild dann um.
+767	Freie Ebenen: für den C64 umrechnen
+768	Freihand
+769	Freihand (D)
+770	Macht in vollen Zellen einen Slot frei – einige Pixel bekommen eine ähnliche Zellfarbe
+771	Ab Sprite
+772	Ab Sprite %d
+773	Volle Zellen (4 Farben): %d von 1000
+774	Gamma
+775	Abstand X / Y
+776	Lücken und Löcher in der Hintergrundfarbe
+777	Erste Schritte
+778	Der aktiven Ebene einen Namen geben
+779	Go und seine Standardbibliothek (BSD), The Go Authors
+780	Gold
+781	Verlaufsfüllung
+782	Verlaufsfüllung (Umschalt+F) – öffnet das Verlaufsfenster
+783	Verlauf:
+784	Verläufe
+785	Grafikmodi (Hires)
+786	Gras
+787	Grün
+788	Grün (voll)
+789	Grau (Kontrast)
+790	Grau (dunkel)
+791	Grau (fein)
+792	Grau (voll)
+793	Grau (hell)
+794	Gitter
+795	Raster (G)
+796	Raster 16
+797	Gitter ein/aus (G) · rechts: einstellen
+798	Gitter einstellen
+799	Gitter einstellen …
+800	HALLO C64 DPAINTER 1234
+801	Halbe Größe
+802	Halbe Größe (H)
+803	Herzen
+804	Höhe
+806	Hilfe
+807	Hilfe (F1)
+808	Hilfe-Übersicht
+809	Hilfe – 
+810	Fischgrät
+811	Sechseck
+812	Sechseck (O) / gefüllt (Umschalt+O)
+813	Höher = nur Farben ähnlicher Helligkeit werden gemischt, andere Grenzen bleiben hart
+814	Zelle unter der Maus markieren
+815	Hires
+816	Hires 24×21
+817	Hires frei: jedes Pixel bekommt die nächste der 16 Farben.
+818	Hires frei: keine Farbgrenzen
+819	Hires frei: keine Grenzen (beim Export 2 pro Zelle)
+820	Hires – zwei Farben pro Zelle
+821	Hires: 2 Farben pro Zelle
+822	Verlauf: Schritt %d
+823	Die Maustaste halten, um das Original zu sehen
+824	Gedrückt halten: sprühen  ·  Radius/Dichte im Pinsel-Bereich
+825	Home
+826	Waben
+827	Waagerecht
+828	Waagerechte Linien
+829	Versatz waagerecht
+830	Wie weit die Farben gezogen werden: hoch = lange Schlieren, niedrig = weiches Mischen
+831	Wie weit der Übergang in jede Fläche reicht (Pixelzeilen)
+832	Wie sich die Farben in den Übergängen mischen
+833	Wie breit die Mischzone zwischen zwei Farben ist: 0 = harte Kanten, 100 = ganz gemischt
+834	Farbton
+835	Inspiriert haben mich auch viele Kommentare von Nutzern. Vielen herzlichen Dank! ❤
+836	IT-Dummköpfen
+837	Eis
+838	Eis/Himmel
+839	Bild %d × %d Pixel
+840	Bild umgewandelt:
+841	Bild für PETSCII
+842	Bild mit Zeichen
+843	Bild mit Sprites
+844	Bilder (*.png, *.bmp, *.jpg, *.gif)
+845	Importieren
+846	Importieren & umwandeln
+847	Importieren & umwandeln:
+848	Zeichen importieren
+849	Zeichen importieren …
+850	Aus dem Bild oder einem Bild importieren …
+851	Bild importieren (320×200)
+852	Bild importieren (320×200) …
+853	Sprites importieren
+854	%d Zeichen aus %s importiert
+855	%d Sprites aus %s importiert
+856	Davor (Boden)
+857	Im Modus Hires frei ist jede Ebene sowieso frei
+858	In Hires wächst die Zahl der Farben pro Zelle nie: zwei Farben einer Zelle können nur zusammenfallen.
+859	Zwischenfarben
+860	Innenkontur
+861	Inspiration
+862	Inspiriert von Deluxe Paint (Electronic Arts, 1985), PyDPainter und Multipaint.
+863	Oberflächengröße
+864	Bedienoberfläche %d %%
+865	Interpretationen der 16 C64-Farben (Quelle: c64gfx.com/palettes).
+866	Invertierte Hälfte (128–255 = invertierte 0–127)
+867	Invertierte Hälfte (128–255)
+868	Invertieren
+869	Invertieren (F)
+870	Invertieren (I)
+871	Das Zeichen invertieren
+872	Das Zeichen invertieren (F)
+873	Kursiv
+874	Jarvis
+875	Verbindet Farben, die zu weit auseinander liegen, mit einer Farbe aus den Rampen der Künstler (z. B. Schwarz → Blau → Lila). Gut für Verläufe, legt aber auch Farbbänder um Objekte.
+876	Farben behalten
+877	Aktuelle behalten
+878	Kanten behalten
+879	Die Farben des Zeichensatzes behalten
+880	Die Farben der Schrift behalten
+881	Taste
+882	Tastenkürzel
+883	Koala Painter (*.kla)
+884	Koala Painter (*.kla, *.koa)
+885	Koala Painter (.kla)
+886	Koala Painter (.kla) …
+887	Koala Painter gepackt
+888	Koala, Art Studio (OCP), PRG
+889	Sprache
+890	Große Ziegel
+891	Größer als das Bild – abgeschnitten
+892	Lasso
+893	Lasso: %d Pixel ausgewählt
+894	Lasso: um die Fläche herum zeichnen
+895	Lava
+896	Lavendel
+897	Ebene
+898	Ebene %d
+899	Ebene 1 (Vorlage)
+900	Ebene 1 · Vorlage
+901	Ebene 2 (unten)
+902	Ebene 3
+903	Ebene 4
+904	Ebene darüber
+905	Ebene darunter
+906	Ebene umbenannt
+907	Ebenen
+908	Ebenen 3+
+909	Neigung
+910	Links
+911	Linke Taste hellt um eine Stufe auf, rechte Taste dunkelt um eine Stufe ab. Farben außerhalb der gewählten Rampe bleiben, wie sie sind.
+912	Linke Taste: eine Stufe heller  ·  rechte Taste: eine Stufe dunkler  ·  jedes Pixel ändert sich einmal pro Strich
+913	Linkes Pixel
+914	Links → rechts
+915	Links ↔ rechts
+916	Länge
+917	Buchstaben, Ziffern & Zeichen
+918	Hell
+919	Licht unten links
+920	Licht unten rechts
+921	Licht oben links
+922	Licht oben rechts
+923	Linie
+924	Linie (V)
+925	Linear
+926	Linien
+927	Linien & Rahmen
+928	Linien und Flächen, die dünner sind (Umrisse, Augen, Glanzlichter), werden nie gedithert
+929	Linux
+930	Koala-Bild laden
+931	Koala-Bild laden (.kla) …
+932	Ein Bild laden (320×200) …
+933	Ein Bild laden …
+934	Pinsel laden
+935	Pinsel laden …
+936	Bild laden …
+937	Vorlage laden (PNG/BMP)
+938	Vorlage laden …
+939	Geladen:
+940	Geladen: 
+941	Alle außer Hintergrund sperren
+942	Langer Schatten
+943	Langer Schatten (3D)
+944	Kleinbuchstaben
+945	Satz mit Kleinbuchstaben
+946	Klein
+947	MC%d %s
+948	GESPIEGELTE ANSICHT
+949	Zauberstab
+950	Zauberstab: %d Pixel in %s ausgewählt
+951	Zauberstab: eine Fläche einer Farbe anklicken (Umschalt: jedes Pixel dieser Farbe)
+952	Lupe
+953	Lupe (zweite Ansicht)
+954	Einen Bereich anlegen, dann mit den Werkzeugen rechts die Fläche markieren, die sich bewegen soll.
+955	Animation erstellen
+956	Karte:
+957	Ganze 4 × 8-Zellen markieren · Alt entfernt
+958	Maske
+959	Maskenpinsel
+960	Höchstzahl Zeichen
+961	Ebene nach unten zusammenführen
+962	Die aktive Ebene in die Ebene darunter übernehmen
+963	Zusammen ↓
+964	Mint
+965	Spiegeln:
+966	Links/rechts spiegeln (M)
+967	Beim Malen links/rechts spiegeln
+968	Spiegeln ↔ (X)
+969	Spiegeln ↕ (Y)
+970	Gespiegelte Ansicht
+971	Gespiegelte Ansicht – das Bild selbst wird nicht geändert (Umschalt+M schaltet zurück)
+972	Mischbreite
+973	Mit Farbe 2 mischen
+974	Mischt die zwei besten Palettenfarben in einem Muster
+975	Modus
+976	Modus: %s  ·  Papierfarbe: %s  ·  Palette: %s
+977	Mono weich
+978	Mehr Zeichen als erlaubt (%d > %d): ähnliche Zeichen wurden zusammengelegt.
+979	Mehr in der Hilfe
+980	Häufigste Farbe
+981	Mausrad: mehr Sprites
+982	Bild nach links schieben
+983	Bild nach rechts schieben
+984	Ebene nach unten
+985	Ebene nach oben
+986	Nach links
+987	Nach rechts
+988	Die aktive Ebene nach unten schieben
+989	Die aktive Ebene nach oben schieben
+990	Maus über das Bild bewegen
+991	Schieben →
+992	Schiebt Pixel in freie Farb-Slots – das Bild sieht gleich aus
+993	Multicolor
+994	Multicolor 1
+995	Multicolor 1 ($D025)
+996	Multicolor 1 und 2 (gemeinsam)
+997	Multicolor 1, 2 und die Zeichenfarbe (0–7) werden die häufigsten Farben
+998	Multicolor 12×21
+999	Multicolor 2
+1000	Multicolor 2 ($D026)
+1001	Multicolor-Zeichensatz
+1002	Multicolor-Bild
+1003	Multicolor-Punkte sind doppelt so breit wie hoch
+1004	Multicolor-Regeln
+1005	Multicolor: %d×%d Pixel · Hires: %d×%d
+1006	Meine Pinsel
+1007	Meine Pinsel …
+1008	Meine Pinsel: deine gespeicherten Pinsel
+1009	Mein Muster:
+1010	Mein Stil
+1011	NTSC 60 Hz
+1012	Name
+1013	Name des Stils
+1014	Schmal
+1015	Übersicht
+1016	Nachbarn
+1017	Neon
+1018	Neonpink
+1019	Neongelb
+1020	Neu
+1021	Neu (leerer Bildschirm)
+1022	Neuer Zeichensatz
+1023	Neues leeres Bild
+1024	Neues Bild (Kopie von diesem)
+1025	Neue Ebene
+1026	Neue Ebene – sie ist jetzt die aktive Ebene
+1027	Neues Muster …
+1028	Neues Bild – Modus wählen
+1029	Neues Bild:
+1030	Neues Projekt aus dem Bild des Malprogramms
+1031	Neuer Bereich
+1032	Neuer Bereich aus einer Vorlage
+1033	Neue Sprite-Bank
+1034	Neu …
+1035	Nächstes Zeichen rechts (+1) und darunter (+16) im Raster
+1036	Nächste Farbe
+1037	Nächstes Bild
+1038	Nächstes Bild (Bild ab)
+1039	Nächstes Sprite
+1040	Nachthimmel
+1041	Kein automatischer Kontrast
+1042	Noch keine Pinsel – Pinsel speichern mit Pinsel → Pinsel speichern …
+1043	Keine Konflikte ✓
+1044	Kein eigener Pinsel – zuerst aus einer Auswahl einen machen
+1045	Kein Dithering, YUV, beste Passung, automatischer Kontrast – flache Flächen, gut für Grafiken und Logos
+1046	Keine Buchstaben
+1047	Kein Platz: das ist Sprite 63, das letzte.
+1048	Keine Auswahl und kein eigener Pinsel aktiv
+1049	Rauschen
+1050	Keins
+1051	Normale Ansicht
+1052	Nicht gespeichert – das Bild hat freie Ebenen
+1053	Hinweis: Eine C64-Zelle kann nur 3 Farben plus die Hintergrundfarbe aufnehmen. Verläufe mit 4 oder 5 Farben gelingen am besten mit breiten Farbbändern – schmale Verläufe oder geditherte Übergänge können Farbkonflikte auslösen (dann entscheidet der Konfliktmodus). Die Hintergrundfarbe zählt nicht mit.
+1054	Nichts zu kopieren – die
+1055	Nichts zu wiederholen
+1056	Nichts zu tauschen:
+1057	Nichts rückgängig zu machen
+1058	Jetzt
+1059	Nummer
+1060	OCP- und AMI-Details aus RECOIL von Piotr Fusik
+1061	Ozean
+1062	Aus
+1063	Aus: nur A wird B.  An: A wird B und B wird A.
+1064	Versatz pro Zellspalte (Lauflicht von links nach rechts)
+1065	Versatz pro Zellzeile: die Kette beginnt in jeder Zeile einen Schritt später (Wellen, fallendes Wasser)
+1066	Versatz
+1067	Ältester
+1068	An
+1069	An: der Raum zwischen Füllung, Innenkontur und Konturen wird in der Hintergrundfarbe gemalt. Aus: er bleibt durchsichtig.
+1070	Eine Zelle = 4 × 8 Multicolor-Punkte = 8 × 8 Bildschirmpunkte.
+1071	Eine ganze Drehung
+1072	Zwiebelhaut
+1073	Nur %d von %d passen (höchstens %d Sprites)
+1074	Nur Farbpaare mischen, die C64-Künstler mischen (gemessen in 16 Bildern). Höher = strenger, mehr Grenzen bleiben hart. 0 = jedes Paar.
+1075	Nur in den Editor
+1076	Deckkraft
+1077	Öffnen
+1078	PETSCII öffnen (Petmate-Datei)
+1079	Zeichensatz öffnen
+1080	Color-Cycling-Projekt öffnen
+1081	Bild öffnen
+1082	Projekt öffnen (.d64cc) …
+1083	Projekt öffnen …
+1084	Sprites öffnen
+1085	Den Sprite-Editor öffnen …
+1086	Öffnen … (.c64font, .bin, .64c)
+1087	Öffnen … (.c64sprites)
+1088	Öffnen … (.petmate)
+1089	Öffnen … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
+1090	Geöffnet:
+1091	Gegenüber
+1093	Optionen
+1094	Reihenfolge der Zeichen
+1095	Original
+1096	Originalbild
+1097	Andere C64-Formate (OCP, AMI, DRZ, GG, HED, JJ …) …
+1098	Kontur
+1099	Kontur 1
+1100	Kontur 2
+1101	Kontur in Farbe 1 (
+1102	Kontur vom Pinsel entfernt
+1103	Konturform
+1104	Den Pinsel umranden (Farbe 1)
+1105	Kontur mit Abstand
+1106	Überlagerung
+1107	Überlagerungs-Sprite
+1108	Überlagerungs-Sprite (O)
+1109	PAL 50 Hz
+1110	PETSCII-Editor
+1111	Hilfe zum PETSCII-Editor
+1112	PETSCII-Editor …
+1114	PNG 1280×800 (4× größer) …
+1115	PNG 160×200 (Originalpunkte) …
+1116	PNG 320×200 …
+1117	PNG 384×272 mit Rahmen …
+1118	PNG 640×400 (2× größer) …
+1119	PNG-Pinsel (*.png)
+1120	PNG-Bild (*.png)
+1121	PNG-Bild 320×200 (*.png)
+1122	PNG mit allen 256 Zeichen …
+1123	PNG-Bogen mit allen Sprites …
+1124	PNG mit Rahmen (384 × 272) …
+1125	PNG …
+1126	Die Bilddaten packen (CCPack)
+1127	Seite %d (J wechselt zurück)
+1128	Seite 2
+1129	Bild ↑/↓ blättert · Rücktaste = zurück · Esc schließt
+1130	Malmodi
+1131	Malmodi (Schablone, Farbwechsel …) …
+1132	Malmodi …
+1133	Malen auf
+1134	Über Zellen malen, um ihre Farben zu tauschen  ·  rechte Taste = umgekehrt  ·  ein beliebiges Werkzeug oder Esc beendet
+1135	Mit dem Pinsel über Zellen malen: in jeder berührten Zelle wird die erste Farbe durch die zweite ersetzt.
+1136	Über Zellen mit zu vielen Farben malen: die meistbenutzten Farben bleiben, die anderen werden zur ähnlichsten davon
+1137	Über Zellen malen. Jede berührte Zelle wird pro Strich einmal geändert. Rechte Taste: umgekehrt.
+1138	Über Farbgrenzen malen, um sie zu dithern  ·  Stil und Weichheit in der Seitenleiste  ·  Strg = gerade Linie
+1139	Die Maske malen · Alt entfernt
+1140	Mit Viertelblöcken malen: jede Zelle hat 2 × 2 Blöcke, das passende Zeichen wird gewählt; rechte Taste radiert (8)
+1141	Mit diesem Sprite im Bild malen (Hires-Sprites nur in Hires-Bildern)
+1142	Malen auf
+1143	Paletten
+1144	Verschieben
+1145	Ansicht verschieben (Leertaste halten)
+1146	Papier (leere Pixel)
+1147	Papierfarbe (leere Pixel)
+1148	Einfügen
+1149	Sprite einfügen
+1150	Eingefügt – ziehen zum Platzieren, Eingabe übernimmt
+1151	Pastellblau
+1152	Muster-Editor
+1153	Musterordner …
+1154	Musterordner:
+1155	Muster gespeichert:
+1156	Muster verschiebt die Helligkeit (50 % = Retropixels)
+1157	Muster: 
+1158	Muster
+1159	Pause
+1160	Pfirsich
+1161	Stift
+1162	Stift: links: gewählte Farbe (0–3), rechts: Hintergrund, Umschalt: gerade Linie
+1163	Pro Zellspalte
+1164	Pro Zellzeile
+1165	Perspektive (Griffe)
+1166	Perspektive Boden
+1167	Perspektivgriffe
+1168	Perspektivischer Schatten
+1169	Perspektive Wand
+1170	Petmate (MIT), petsciirender, ventti/petscii (WTFPL), Image-to-PETSCII
+1171	Petmate-Datei (*.petmate)
+1174	Zuerst einen Pinsel aufnehmen
+1175	Bild
+1176	Bild nach Seite %d kopiert
+1177	Bilddaten
+1178	Bild für den Zeichensatz (320 × 200)
+1179	Bild aus Zeichen (.asm, Daten, .prg) …
+1180	Bild der Zeichen: Art Studio / Koala …
+1181	Bild der Zeichen: PNG (320 × 200) …
+1182	Bild zu Zeichensatz + Karte
+1183	Bild → Zeichen
+1184	Bild → Zeichen + Karte …
+1185	Bild → Zeichen …
+1186	Bilder
+1187	Bilder und Daten werden in diesem Ordner gespeichert. Die Dialoge zum Speichern und Öffnen beginnen hier, und F2 speichert hier ein nummeriertes PNG-Bild.
+1188	Ping-Pong
+1189	Pixelschriften (TrueType)
+1190	Bildpunktraster (ab Zoom 4×)
+1191	Pixelgröße
+1192	Pixelgenau
+1193	Pixelgenaues Freihandzeichnen
+1194	Pixelgenaue Linien (1-Pixel-Pinsel, keine doppelten Ecken)
+1195	Pixel: auto
+1196	Platz %d: ein Sprite in der Liste oben anklicken.
+1197	Plätze
+1198	Schlicht
+1199	Abspielen
+1200	Abspielen / Pause (Leertaste)
+1201	Die Animation abspielen
+1202	Die Animation abspielen (Leertaste)
+1203	Bitte zwei verschiedene Farben wählen.
+1204	Plus
+1205	Position und Raster
+1206	Voreinstellung
+1207	Voreinstellungen – eine Vorschau anklicken
+1208	Vorgaben:
+1209	Vorschau
+1210	Vorherige Farbe
+1211	Vorheriges Bild
+1212	Vorheriges Bild (Bild auf)
+1213	Vorheriges Sprite
+1214	Projekt geladen:
+1215	Projekt gespeichert: %s (%d Bytes, alle Ebenen)
+1216	Proportional (leere Spalten abschneiden)
+1217	Andere Ebenen bei Konflikten schützen
+1218	Lila
+1219	Lila Nacht
+1220	Das Bild zurück ins Malprogramm geben
+1221	Das Bild ins Malprogramm übernehmen
+1222	Q / E: vorherige / nächste
+1223	Viertel
+1224	PNG schnell speichern (nummeriert)
+1225	Schnellspeichern fehlgeschlagen:\n
+1226	Rampe
+1227	Zufallszahl
+1228	Rasterzeit (gemessen): max. %.1f Zeilen = %.1f %% CPU · ruhig %.1f Zeilen
+1229	Roher Zeichensatz (*.bin)
+1230	Roher Zeichensatz (.bin, 2048 Bytes) …
+1231	Rohdaten (.bin, 64 Bytes pro Sprite) …
+1232	Rohdaten + ACME-Include
+1233	Rohdaten + ACME-Quelltext (.bin, .asm) …
+1234	Rohdaten + ACME-Quelltext …
+1235	Rohe Sprite-Daten (*.bin)
+1236	Strahlen
+1237	Zuletzt benutzte Dateien
+1238	Empfohlen
+1239	Wiederherstellung
+1240	Rechteck
+1241	Rechteck (R) / gefüllt (Umschalt+R)
+1242	Rot
+1243	Wiederholen
+1244	Wiederholen (Strg+Y)
+1245	Wiederholen (Umschalt+U, Strg+Y)
+1246	Jede Zelle auf die Farben verringern, die der C64 erlaubt (die meistbenutzten bleiben)
+1247	Referenz-ROM
+1248	Bereich
+1249	Bereich an / aus
+1250	Bereiche
+1251	Bereiche  %d / %d
+1252	Neu laden
+1253	Entfernen
+1254	Die Kontur entfernen
+1255	Entfernt kleine Inseln und fast leere Zellen
+1256	Ebene umbenennen
+1257	Ebene umbenennen …
+1258	Bereich umbenennen
+1259	Umbenennen …
+1260	Umbenennen:
+1261	Reparieren
+1262	Alle Zellen reparieren
+1263	Konflikte reparieren (das Bild bleibt gleich)
+1264	Seltenste Zellfarbe ersetzen
+1265	Seltenste Farbe ersetzen
+1266	Diese Farbe ersetzen:
+1267	Ersetzt eine Farbe durch eine andere in jeder Zelle des Bildes.
+1268	Zurücksetzen
+1269	Anpassungen zurücksetzen
+1270	Transformation zurücksetzen
+1271	Die nicht gespeicherten Bilder wiederherstellen?\n\n
+1272	Die Bilder der letzten Sitzung wurden wiederhergestellt – jetzt speichern
+1273	Ergebnis
+1274	Retropixels-Look
+1275	Umkehren
+1276	Farben umkehren
+1277	Rechts
+1278	Rechts +64, darunter +128 (klassische 2×2-Schriften)
+1279	Rechtes Pixel
+1280	Ringe
+1281	Ringe 16
+1282	Drehen
+1283	Um 90° drehen
+1284	90° drehen (Z)
+1285	90° drehen (im Uhrzeigersinn)
+1286	Um 90° im Uhrzeigersinn drehen (T, quadratische Hires-Kacheln)
+1287	90° drehen (gegen Uhrzeigersinn)
+1288	Sprite drehen
+1289	Drehen …
+1290	Drehen … (beliebiger Winkel, auch als Animation)
+1291	Drehen … (beliebiger Winkel, auch als Animation) – Umschalt+R
+1292	Drehen ↻
+1293	−90° drehen (Umschalt+Z)
+1294	Drehen, Skalieren, Scheren und Perspektive
+1295	Drehen, Skalieren, Scheren, Perspektive …
+1296	90° gedreht
+1297	−90° gedreht
+1298	Rund
+1299	Pinsel rund am Bildschirm (2:1 ausgleichen)
+1300	Rund am Bildschirm (2:1)
+1301	Zeilen
+1302	Rost
+1303	Sand/Stein
+1304	Sättigung
+1305	Speichern
+1306	Speichern (ersetzen)
+1307	PETSCII speichern (Petmate-Datei)
+1308	Speichern unter
+1309	Neu speichern
+1310	Speichern unter …
+1311	Pinsel speichern
+1312	Pinsel speichern …
+1313	Zeichensatz speichern
+1314	Color-Cycling-Projekt speichern
+1315	Umgewandelt speichern
+1316	Projekt speichern (.d64cc) …
+1317	Projekt speichern …
+1318	Sprites speichern
+1319	Stil speichern
+1320	Stil speichern …
+1321	Speichern …
+1322	Speichern … (.petmate)
+1323	Gespeichert:
+1324	%s.asm und %d .bin-Dateien gespeichert
+1325	%s.asm, %s und %s.prg gespeichert (%d Zeichen)
+1326	%s.asm, %s_data.asm und %s.prg gespeichert
+1327	Umgewandelt gespeichert: %s (alle Ebenen zusammengeführt, freie Ebenen an die Farbregeln angepasst)
+1328	Gespeichert:
+1329	Gespeichert: %s (%d Byte)
+1330	Gespeichert: %s (%d Bytes) – nur PAL, experimentell
+1331	Speichern fehlgeschlagen:\n
+1332	Speichern des Pinsels fehlgeschlagen:\n
+1333	Speichern des Musters fehlgeschlagen:\n
+1334	Schuppen
+1335	Rasterzeilen
+1337	Bildschirmspeicher Bits 0–3
+1338	Bildschirmspeicher Bits 4–7
+1339	Meer
+1340	Auswahl
+1341	Auswahl (B)
+1342	Alles auswählen
+1343	Alles auswählen (Strg+A)
+1344	Alle Zeichen auswählen
+1345	Erst einen Bereich auswählen
+1346	Zuerst einen Bereich auswählen (Auswahlwerkzeug, B)
+1347	Ein Zeichen auswählen
+1348	Auswahlwerkzeug
+1349	Auswahl
+1350	Auswahl übernommen
+1351	Auswahl als Pinsel
+1352	Auswahl als Muster …
+1353	Auswahl: 
+1354	Schlangenlinien-Abtastung (weniger Streifen)
+1355	Einstellungen
+1356	Schattieren
+1357	Schattieren (Umschalt+W): links = heller, rechts = dunkler
+1358	Schatten
+1359	Form
+1360	Anteil
+1361	Anteil der dunkleren Farbe: 1 = 25 %, 2 = 50 %, 3 = 75 %. Noch einmal malen dunkelt weiter ab.
+1362	Scharf
+1363	Neigen ↔
+1364	Neigen ↕
+1365	Nach unten schieben
+1366	Nach links schieben
+1367	Nach rechts schieben
+1368	Bildschirm nach unten schieben
+1369	Bildschirm nach links schieben
+1370	Bildschirm nach rechts schieben
+1371	Bildschirm nach oben schieben
+1372	Nach oben schieben
+1373	Schieben ←
+1374	Schieben ↑
+1375	Schieben →
+1376	Schieben ↓
+1380	Umschalt+Enter: neue Zeile  ·  Enter: als Pinsel benutzen
+1389	Zeigen
+1390	Ein-/ausblenden
+1391	Rahmen ($D020) anzeigen
+1392	Gitter anzeigen (G)
+1393	Vorlage anzeigen
+1394	Die Konflikte zeigen
+1395	Die Konflikte zeigen (rote Zellen)
+1396	Die Masken zeigen
+1397	Die Sprites auf der Zeichenfläche zeigen
+1398	Zeigt die Zellen des Pinsels auf dem Zellenraster; rot: zu viele Farben für eine Zelle
+1399	Seitenrand geschlossen (die Sprites bleiben im Projekt)
+1400	Seitenrand offen (experimentell): links und rechts vom Bild malen – 10 Sprites pro Seite
+1401	Seitenrand-Sprites
+1402	Seitenrand-Sprites (experimentell)
+1403	Seitenrand-Sprites gelöscht
+1404	Seitenrand-Sprites gehen nur in Multicolor-Bildern.
+1405	Seitenleiste
+1406	Sierra
+1407	Ähnlich
+1408	Sinusstreifen
+1409	Einzelklick:
+1410	Größe
+1411	Größe (Bildschirmpixel)
+1412	Größe und Pixelpaare
+1413	Maße in Bildschirmpunkten (320×200). Ein Multicolor-Punkt
+1414	Haut
+1415	Schiefer
+1416	Verschmieren
+1417	Verschmieren (Umschalt+S)
+1418	Weich
+1419	An Zellen ausrichten
+1420	Am Raster ausrichten
+1421	Beim Ablegen am Zellenraster einrasten
+1422	An Zellen ausgerichtet: %d Pixel ergänzt, %d entfernt
+1423	Weicher Schatten
+1424	Voll
+1425	Nach Form sortiert (Petmate)
+1426	Quelle:
+1427	Quelle: %d × %d Pixel
+1428	Quellen & Dank
+1430	Abstand
+1431	Lockere waagerechte Linien
+1432	Lockere senkrechte Linien
+1433	Tempo
+1434	Teilen
+1435	Fleck
+1436	Sprühradius
+1437	Sprite
+1438	Sprite
+1439	Sprite %d
+1440	Sprite %d als Pinsel – klicken zum Ablegen
+1441	Sprite %d von %d   ·   %s   ·   Zoom %d×
+1442	Sprite %d um %d° gedreht %s
+1443	Sprite 24×21 (Multicolor 12×21)
+1444	Sprite-Farbe
+1445	Sprite-Editor
+1446	Hilfe zum Sprite-Editor
+1447	Sprite-Editor …
+1448	Sprite-Format
+1449	Sprite-Raster (24×21)
+1450	Sprite-Gruppe
+1451	Sprite-Gruppe 2 × 2 ab dem aktuellen Sprite
+1452	Sprite-Multicolor %d: %s
+1453	Spritemate, MagSpriteEd, Sprite Studio 64, KANJI, C64 BDF font editor (MIT)
+1454	Sprites  %d / %d
+1455	Sprites %d … der Reihe nach
+1456	Sprites & Schriften
+1457	Sprites über dem Bild
+1458	Sprites über dem Bild …
+1459	Eckig
+1460	Quadrat (N) / gefüllt (Umschalt+N)
+1461	Treppen
+1462	Standard-PETSCII
+1463	Standardpinsel
+1464	Stern
+1465	Stern (L) / gefüllt (Umschalt+L)
+1466	Sterne
+1467	Start X
+1468	Start Y
+1469	Startpinsel
+1470	Startversatz
+1471	Beginnen mit:
+1472	Stahl
+1473	Stahlblau
+1474	Schablone
+1475	Schablone (gesperrte Farben)
+1476	Schablone an: gesperrte Farben werden nicht übermalt
+1477	Schritt %d
+1478	Schritt 1 (Sprite %d)
+1479	Schritte
+1480	Stufen (3, 4 oder 5 Farben)
+1481	Punktiert
+1482	Stopp
+1483	Gerade richten
+1484	Strähnen (zufälliger Versatz pro Spalte)
+1485	Stärke
+1486	Strecken
+1487	Jeden Farbkanal von seinem dunkelsten bis zu seinem hellsten Wert strecken (wie Retropixels) – am besten für flaue Fotos
+1488	Nur die Helligkeit strecken – die Farben behalten ihren Farbton
+1489	Streifen
+1490	Stucki
+1491	Noppen
+1492	Stil
+1493	Stil-Rampe
+1494	Sonnenuntergang
+1495	Tauschen
+1496	Farbe in Zellen tauschen (Pinsel)
+1497	Farbe in Zellen tauschen (Pinsel) …
+1498	Farbe im Bild tauschen
+1499	Farbe im Bild tauschen …
+1500	Seite wechseln (Zweitbild)
+1501	Getauscht %s%s%s: %d Pixel in %d Zellen
+1502	Zuerst die oberen Ebenen einschalten (Schalter neben „Ebenen“)
+1503	Die Ebenen über Ebene 2 ein- oder ausschalten
+1504	Symmetrie
+1505	Symmetrie (gespiegelt malen)
+1506	Symmetrie aus
+1507	Symmetrie an/aus (Umschalt+X): gespiegelt malen
+1508	Symmetrie an:
+1510	Das Bild des Malprogramms übernehmen (die Bereiche bleiben)
+1511	Ziel
+1512	Vorlage
+1513	Vorlage geladen: 
+1514	Vorlage ein/aus (T) · rechts: laden
+1515	Vorlage scheint nur durch Hintergrund-Punkte (%00)
+1516	Testtext
+1517	Text
+1518	Text-Pinsel – klicken zum Ablegen  ·  X / Y spiegeln, H / Umschalt+H Größe
+1519	Text …
+1520	Text: Text in Multicolor-Pixeln als Pinsel schreiben
+1521	Danke an alle, die ihre Arbeit zur Verfügung stellen und uns sie benutzen lassen.
+1522	Die C64-Schrift, Klein- / Großbuchstaben
+1523	Die C64-Schrift, Großbuchstaben / Grafik
+1524	Der Dither-Pinsel (Umschalt+D) übernimmt Stil und Einstellungen
+1525	Das PETSCII-Bild wurde geändert.\n\nZuerst speichern?
+1526	Die Animation lässt sich nicht exportieren:\n
+1527	Die Hintergrundfarbe ($D021) selbst wird nie geändert, aber eine Farbe kann zum Hintergrund werden.
+1528	Der Pinsel ist jetzt eine schwebende Auswahl – umformen, dann „Als Pinsel benutzen“
+1529	Der Pinsel landet genau so wie hier geprüft
+1530	Der Zeichensatz wurde geändert.\n\nZuerst speichern?
+1531	Die Zeichen von oben links, Zeile für Zeile.
+1532	Die Farbe des Pixels oben links ist durchsichtig.
+1533	Die Spalten bewegen sich nach oben oder unten: ein Bogen (Griffe an der oberen und unteren Kante)
+1534	Die Ecken der linken und rechten Kante bewegen sich nach oben und unten
+1535	Die Ecken der oberen und unteren Kante bewegen sich nach links und rechts
+1536	Der Dither-Pinsel geht nur in Multicolor-Bildern
+1537	Die Datei gibt es nicht mehr:\n
+1538	Die am wenigsten benutzte Zellfarbe wird umgefärbt
+1539	Der Modus bestimmt die Größe der Pixel und die Farbregeln. Mit Datei → Neu kannst du neu wählen.
+1540	Es wird die ähnlichste der vorhandenen Zellfarben gemalt
+1541	Die andere Ecke der Kante bewegt sich in die Gegenrichtung
+1542	Die andere Seite hat einen anderen Grafikmodus – kopieren geht zwischen Bildern im selben Modus.
+1543	Die Palette ändert nur die Darstellung und den PNG-Export – KLA/PRG bleiben gleich.
+1544	Das Bild wurde geändert.\n\nZuerst speichern?
+1545	Das Bild aus Zeichen: Programm .asm, Daten .asm und PRG
+1546	Das Bild aus dem Color Cycling ist jetzt im Malprogramm (dort rückgängig mit Strg+Z)
+1547	Die Bilder ließen sich nicht wiederherstellen.
+1548	Der Punkt wird nicht gesetzt, die Zelle blinkt rot
+1549	Das Programm lässt sich nicht erzeugen:\n
+1550	Der Bereich beginnt bei dieser Phase (z. B. Wechselblinken)
+1551	Das Ergebnis folgt immer den Hires-Regeln (2 Farben pro Zelle).
+1552	Das Ergebnis folgt immer den Multicolor-Regeln.
+1553	Die Zeilen bewegen sich nach links oder rechts (Griffe an der linken und rechten Kante)
+1554	Die Auswahl umfasst ganze Rasterzellen (Raster %d × %d, Ansicht → Raster-Einstellungen)
+1555	Die Auswahl ist jetzt der Pinsel – Farbe 2 (
+1556	Die Sprites kommen aus dem Sprite-Editor (Werkzeuge → Sprite-Editor). Farben, Multicolor und Expand werden von dort übernommen.
+1557	Die Sprites wurden geändert.\n\nZuerst speichern?
+1558	Die drei Farben jeder geänderten Zelle werden neu gewählt – der weichste Übergang, aber kleine Details können die Farbe wechseln.
+1559	Die oberen Ebenen sind ausgeschaltet – den Schalter neben „Ebenen“ benutzen
+1560	Das ganze Bild benutzt die Hintergrundfarbe und dieselben drei Farben.
+1561	Das ganze Bild benutzt den Hintergrund und dieselben drei Farben – gut für Spielgrafik
+1562	Das ganze Bild benutzt dieselben zwei Farben.
+1563	Farbschema
+1564	Dann speichern als
+1565	Dicke Diagonale
+1566	Dicke
+1567	Das ist kein C64-Zeichensatz (2048 Bytes, wahlweise mit Ladeadresse).
+1568	Das ist keine TrueType- / OpenType-Schrift:\n
+1569	Dieses Bild hat freie Ebenen – sie folgen nicht den C64-Farbregeln.
+1570	Kachel
+1571	Kachelmodus (umlaufend)
+1572	Kachelmodus (umlaufend)
+1573	Der Kachelmodus hilft beim Malen nahtloser Muster und Hintergründe.
+1574	Kachelmodus: was über den Rand gemalt wird, kommt auf der anderen Seite wieder herein
+1575	Kachelgröße
+1576	Fliesen
+1577	Kacheln 32
+1578	Winzig 3×5
+1579	Tipp: weniger Kontrast, weniger Sättigung oder weniger Details brauchen weniger Zeichen.
+1580	Tipp: die letzte Rampe, „Eigene“, gehört dir – auswählen, um ihre Farben zu wählen.
+1581	Zum Zeichen
+1582	Zum Speichern:
+1583	Bis Sprite
+1584	Hell / Dunkel umschalten
+1585	Werkzeuge
+1586	Oben → unten
+1587	Oben → unten, jede Zeile
+1588	Oben ↔ unten
+1589	Giftig
+1590	Transformation zurückgesetzt
+1591	Durchsichtig
+1592	Dreieck
+1593	Dreieck (I) / gefüllt (Umschalt+I)
+1594	Dreiecke
+1595	TrueType / OpenType (*.ttf, *.otf)
+1596	TrueType / OpenType (.ttf, .otf), ein Schriftbild (.png, .gif, .bmp) oder ein C64-Zeichensatz (.64c, .bin)
+1597	TrueType, %g px
+1598	Um 180° drehen
+1599	Ein Bild 320 × 200 in einen Zeichensatz plus eine Karte 40 × 25 verwandeln (gleiche Zeichen nur einmal)
+1600	Dreht das aktuelle Sprite. Pixel, die
+1601	Zwielicht
+1602	Zwei Bildschirmpixel werden ein breites Multicolor-Pixel
+1603	Art
+1604	Rückgängig
+1605	Rückgängig (Strg+Z)
+1606	Rückgängig (U, Strg+Z)
+1607	Verlauf der Schritte
+1608	Verlauf der Schritte …
+1609	Alle entsperren
+1610	Unbenannt
+1611	Unbenutzte Bitpaar-Farben auf Schwarz gesetzt (Bild unverändert)
+1612	Großbuchstaben
+1613	Satz mit Großbuchstaben
+1614	Obere Ebenen ausgeschaltet – ihre Farben zählen trotzdem für die Zellregeln
+1615	Obere Ebenen eingeschaltet
+1616	Groß
+1617	Benutzen als
+1618	Als Pinsel
+1619	Als Pinsel im Bild benutzen
+1620	Als Zeichensatz benutzen
+1621	Schrift benutzen
+1622	Ähnlichste Zellfarbe nehmen
+1623	Ähnlichste Farbe nehmen
+1624	Auswahl als Pinsel verwenden
+1625	Einstellungen für den Pinsel übernehmen
+1626	Das Multicolor-Bild benutzen
+1627	Die Vorlage benutzen
+1628	Die Schablone benutzen
+1629	Die oberen Ebenen benutzen (3+)
+1630	Version
+1631	Senkrecht
+1632	Senkrechte Linien
+1633	Versatz senkrecht
+1634	Ansicht
+1635	W A S D: in den Zeichen bewegen
+1636	Zauberstab
+1637	Warnung: das Bild braucht %d Zeichen – ein Zeichensatz hat nur 256. Ähnliche Zeichen wurden zusammengelegt.
+1638	Wellen
+1639	Flechtwerk
+1640	Geflecht 16
+1641	Willkommen bei
+1642	Willkommen – in welchem Modus möchtest du malen?
+1643	Wenn eine Zelle voll ist (2 Farben):
+1644	Wenn eine Zelle voll ist (4 Farben):
+1645	Wenn eine Zelle voll ist, dürfen nur Farben der aktiven Ebene ersetzt werden – die anderen Ebenen bleiben, wie sie sind
+1646	Wo zwei Flächen ähnlicher Farben aneinanderstoßen, wird ein gestufter Übergang (25 % · 50 %) mit zwei Farben im gewählten Stil gezeichnet. Flächen, Umrisse, kleine Details und Umrisse von Objekten bleiben scharf. Die Stile wurden aus handgepixelten C64-Bildern nachgebaut; das Ergebnis folgt immer den Multicolor-Regeln.
+1647	Ganzes Bild
+1648	Breite Säulen
+1649	Breite Diagonale /
+1650	Breite Diagonale \\
+1651	Breite Pixel
+1652	Breite Streifen
+1653	Breit: jedes Schriftpixel wird ein breites Multicolor-Pixel. Gerade: die Schrift behält ihre Form (halbe Breite; am besten mit den Größen 2×, 4×, 6×). Auto: breit für kleine Schriften, die Multicolor-Fassung für große.
+1654	Breite
+1655	Windows
+1656	Windows 11 (Windows 10 kann abstürzen) · macOS (Apple Silicon und Intel) · Linux
+1657	Windows-Bitmap (*.bmp)
+1658	Holz
+1659	Arbeitsordner
+1660	Arbeitsordner …
+1661	Arbeitsordner:
+1662	Schreibt die Sprites %d–%d (%d° … %d°)
+1663	X %2d  Y %2d   Sprite-Pixel %d, %d   %s
+1664	X %3d  Y %3d   Zelle %2d,%2d   %%%02b  %s
+1665	X %3d  Y %3d   Zelle %2d,%2d   %s
+1666	Gelb/Braun
+1667	Ja: wiederherstellen  ·  Nein: verwerfen
+1668	Deine Schriften
+1669	Dein Bild und seine Ebenen bleiben, wie sie sind.
+1670	Zickzack
+1671	Zickzack groß
+1672	Vergrößern
+1673	Vergrößern (>) · Mausrad
+1674	Verkleinern
+1675	Verkleinern (<) · rechts: einpassen
+1679	aktiv ·
+1680	alle 16 Farben überall
+1682	von unten nach oben
+1684	c64gfx.com-Palettensammlung (zwei fehlende Farben aus der Palette von Pepto)
+1685	%s lässt sich nicht lesen: %v
+1686	der Farbzellen gelten auch für das Ergebnis.
+1687	Color-RAM
+1688	Ideen zum Farbabgleich aus Retropixels von Michel de Bree (MIT)
+1689	Farbrampen-Tabelle von IT-Dummköpfen, erweitert
+1690	Spalte %d, Zeile %d
+1708	beschädigte Projektdatei (Ebene %d)
+1709	beschädigte Projektdatei (Seitenrand)
+1710	beschädigte Projektdatei: %v
+1711	dunkel → hell → dunkel
+1712	eine gefüllte Box ziehen
+1713	eine Linie ziehen
+1714	ein Rechteck ziehen
+1715	ziehen: auswählen
+1716	leeres Bild
+1717	leer – Farben unten anklicken
+1718	eine Fläche füllen
+1727	Schriftbild, %d × %d
+1728	zum Zeichnen; die Zellen werden verringert auf
+1729	Bild %d hat einen anderen Grafikmodus
+1730	je Zelle frei wählbar
+1731	von unten links
+1732	von unten rechts
+1733	aus der Auswahl
+1734	von oben links
+1735	von oben rechts
+1736	Hires 24 × 21
+1738	behält ihre häufigsten Farben; andere Pixel nehmen die ähnlichste davon.
+1739	linke Taste: Farbe, rechte Taste: durchsichtig, Umschalt: gerade Linie
+1740	von links nach rechts
+1741	links: setzen (auf einem gesetzten Pixel: löschen), rechts: löschen, Umschalt: gerade Linie
+1742	hell → dunkel → hell
+1743	wie der Hintergrund
+1744	Kleinbuchstaben
+1747	macOS
+1750	Multicolor 12 × 21
+1751	name.asm · name_data.asm · name.prg
+1753	keine animierte Farbe im Bereich
+1754	keine Farben / Schritte
+1755	kein C64-DPainter-Projekt
+1756	kein C64-DPainter-Projekt: %v
+1757	nichts überschrieben
+1770	pixelparmesan.com, pixel-editor.com, pixnote.net, divoom.com, pixie.haus
+1772	purego von Ebitengine (Apache 2.0)
+1773	Bereich leer
+1774	entfernt (ROM-Vergleich)
+1775	von rechts nach links
+1776	rsrc von akavel (MIT) für die Icon-Ressource
+1777	läuft auf dem C64 – Leertaste setzt zurück
+1778	Screen oben
+1779	Screen unten
+1789	ausgeschaltet
+1790	Textfarbe
+1791	die 24 × 21-Fläche verlassen, werden abgeschnitten.
+1792	die C64-Schrift (Kleinbuchstaben)
+1793	die C64-Schrift (Großbuchstaben)
+1794	der Pinsel ist zu groß (höchstens 320 × 200 Pixel)
+1795	der Zeichensatz des Schrift-Editors
+1796	der Schrift-Editor hat keinen Zeichensatz
+1797	das Multicolor-Bild
+1798	für das ganze Bild gleich
+1799	dieses Projekt wurde von einer neueren Version von %s gespeichert
+1800	von oben nach unten
+1801	unbekannte Schrift
+1802	unbekannte Schriftart
+1803	Großbuchstaben
+1804	mit Kleinbuchstaben
+1805	durch diese Farbe:
+1806	x %3d y %3d  Zelle %d,%d  %s (%s)
+1807	xgb von BurntSushi und jezek (BSD)
+1812	• Farbkarte: 1000 Bytes für $D800
+1813	• Farben: $D021
+1814	• Farben: $D021, $D022, $D023
+1815	• Schrift: %d Zeichen, %d Bytes (%s)
+1816	• Karte: 40 × 25 Bildschirmcodes, 1000 Bytes
+1817	← Zurück
+1818	← Schieben
+1819	↑ Hoch
+1820	↓ Runter
+1821	↔ Oben / unten
+1822	↕ Links / rechts
+1823	↺  Gegen den Uhrzeigersinn
+1824	↻  Im Uhrzeigersinn
+2000	Schwarz
+2001	Weiß
+2002	Cyan
+2003	Gelb
+2004	Orange
+2005	Braun
+2006	Hellrot
+2007	Dunkelgrau
+2008	Grau
+2009	Hellgrün
+2010	Hellblau
+2011	Hellgrau
+2012	Hires frei
+2013	Die häufigste Technik in allen ausgewerteten Bildern: 25 % = Schachbrettpunkte in jeder zweiten Zeile, 50 % = jede zweite Zeile.
+2014	Abwechselnde Rasterzeilen mit verstreuten Punkten – feine, ruhige Verläufe wie bei Porträts und glänzenden Objekten.
+2015	Das klassische Schachbrett: 25 % = verstreute Punkte, 50 % = Schachbrett. Weich und gleichmäßig, gut für Haut und Wolken.
+2016	Linien, die sich zu Streifen verbreitern, immer parallel zur Grenze (senkrecht an senkrechten Grenzen) – grafisch, plakativ.
+2017	Schattieren durch Abdunkeln: jede Farbe wird mit einer dunkleren Farbe gedithert, die schon in der 4×8-Zelle ist (oder in einen freien Slot passt). Auto-Dither dunkelt Flächen zu dunkleren Nachbarn hin ab; der Pinsel dunkelt ab, was du übermalst.
+2018	Behalten
+2019	Neu wählen
+2020	Punkthaufen
+2021	Linienmuster
+2022	Floyd–Steinberg
+2023	Jarvis-Judice-Ninke
+2024	Burkes
+2025	Sierra Lite
+2026	Yliluoma (2 Farben)
+2027	Zellmuster
+2028	Blinken
+2029	Pulsieren
+2030	Ab und zu flackern
+2031	An / aus (schwarz)
+2032	Lauflicht
+2033	Doppelblitz
+2034	Wechselblinker
+2035	Herzschlag
+2036	Stroboskop
+2037	Ein- und ausblenden
+2038	Ampel
+2039	Neonröhre
+2040	Funkeln
+2041	Wasser
+2042	Wasserfall
+2043	Wasser (weich)
+2044	Ozean (tief)
+2045	Regen
+2046	Glut
+2047	Lagerfeuer
+2048	Rost / Herbst
+2049	Gold-Glanz
+2050	Nordlicht
+2051	Grünes Leuchten
+2052	Regenbogen
+2053	Plasma
+2054	Disco
+2055	Gift / Säure
+2056	Graustufen
+2057	Rauch
+2058	Bunt
+2070	leer
+# FlipperJ (1.2)
+2071	Rückgängig: 
+2072	Wiederholen: 
+2073	Quellpalette
+2074	Vergleich in
+2075	Vorbereiten
+2076	Helligkeitsstufen beachten
+2077	Gewicht U
+2078	Gewicht V
+2079	Ausbluten
+2080	Schlangenlinie
+2081	Durchgänge
+2082	Zielpalette
+2083	FLI-Fehler zeigen
+2084	PAL-Pixelformat
+2085	.prg schreiben
+2086	ACME-Quelltext schreiben
+2087	Rohdaten schreiben
+2088	Zuschneiden & Skalieren
+2089	Abgebrochen
+2090	Umwandlung fehlgeschlagen: 
+2091	Vorschau fehlgeschlagen: 
+2092	Umgewandelt in %.1f s, mittlerer Fehler %.1f
+2093	Bitte zuerst ein Bild öffnen.
+2094	Wandle um …
+2095	Ausschnitt: Mausrad = Größe · Ziehen = Verschieben · Rechtsklick oder Enter = Übernehmen · Esc = Abbrechen
+2096	Bild öffnen: Datei → Bild öffnen, oder eine Datei auf das Fenster ziehen
+2097	Wandle um … %d %%
+2098	  ·  mittlerer Fehler %.1f
+2099	FlipperJ schließen
+2100	Bild öffnen oder hierher ziehen (Datei → Bild öffnen)
+2101	Das Ergebnis erscheint hier automatisch
+2102	Vorbereitet
+2103	Fehlerkarte
+2104	4 Bildschirmpixel pro C64-Pixel
+2105	In das Feld einpassen (oder Doppelklick)
+2106	Vergrößern (oder Mausrad)
+2107	Ausschnitt
+2108	Alten Ausschnitt behalten (Esc)
+2109	Diesen Ausschnitt nehmen (Enter oder Rechtsklick)
+2110	veraltet – die Einstellungen haben sich geändert
+2111	veraltet
+2112	Ausschnitt abgebrochen
+2113	Ausschnitt übernommen
+2114	Umwandeln & speichern (Strg+Enter)
+2115	Zuschneiden & Skalieren … (Strg+K)
+2116	Ausschnitt in der Vorschau wählen (Strg+R, oder Rechtsklick in die linke Vorschau)
+2117	Fehlerkarte zeigen
+2118	Vergrößern (+)
+2119	Verkleinern (−)
+2120	Pixel- und Zellenraster beim Vergrößern
+2121	Koppeln: beide Vorschauen zusammen zoomen und verschieben
+2122	Nach oben
+2123	Nach links (oder ziehen)
+2124	Nach rechts
+2125	Nach unten
+2126	FLI (Multicolor)
+2127	AFLI (Hires-FLI)
+2128	IFLI (Multicolor-Interlace)
+2129	NUFLI (Hires + Sprites)
+2130	MUFLI (Hires + Sprites)
+2131	MUIFLI (MUFLI-Interlace)
+2132	160×200 doppelt breite Pixel. Pro 4×8-Zelle: eine Farbe aus dem Farb-RAM, zwei Farben pro Zelle und Pixelzeile, eine Hintergrundfarbe für das ganze Bild.
+2133	320×200. Zwei Farben pro 8×1-Zelle (eine Zelle, eine Pixelzeile).
+2134	Zwei FLI-Bilder im Wechsel, das zweite um einen Pixel verschoben: mehr Farben und feinere Details, flimmert leicht.
+2135	Hires-FLI (zwei Farben pro 8×2-Zelle) über sechs doppelt breiten Sprites, die pro 48-Pixel-Streifen und Zeilenpaar eine dritte Farbe hinzufügen. Gespeichert als NUFLI-Editor-Datei (.nuf) und .prg.
+2136	Wie NUFLI, aber die Sprites können pro Zeilenpaar Multicolor sein; der FLI-Fehler-Bereich bleibt schwarz. Gespeichert als MUFLI-Editor-Datei (.muf) und .prg.
+2137	Zwei MUFLI-Bilder im Wechsel. Gespeichert als MUIFLI-Editor-Datei (.mui); ein Anzeigeprogramm (.prg) gibt es dafür noch nicht.
+2138	Klick für die Liste · ◂ ▸ blättern
+2139	Voreinstellung
+2140	Diese Gruppe auf die Voreinstellung zurücksetzen
+2141	Noch kein Bild. Jedes PC-Bild (PNG, JPEG, GIF, BMP) oder C64-Bild (Koala, FLI, Gunpaint, Drazlace …). Bilder, die nicht 320×200 oder 160×200 groß sind, öffnen das Werkzeug Zuschneiden & Skalieren.
+2142	mit der Quellpalette gezeichnet
+2143	Öffnen …
+2144	Ein Bild öffnen (Strg+O) – oder eine Datei auf das Fenster ziehen
+2145	Malbild
+2146	Das Bild des Malprogramms umwandeln
+2147	Zuschneiden …
+2148	Den Bildausschnitt wählen und wie er auf 320×200 skaliert wird (Strg+K)
+2149	Den Ausschnitt direkt in der linken Vorschau wählen (Strg+R oder Rechtsklick)
+2150	Quellpalette & Farbvergleich
+2151	Die RGB-Farben der 16 C64-Farben, mit denen das Bild verglichen wird
+2152	Eigene Palette …
+2153	Einzelne Farben ändern, .vpl-, .gpl- oder Hex-Dateien laden, als .vpl speichern
+2154	YUV: Helligkeit getrennt von der Farbe, wie beim Fernseher · RGB: gewichteter RGB-Abstand · HSL: Farbton, Sättigung, Helligkeit
+2155	Bestraft zusätzlich zu helle oder zu dunkle Farben: Verläufe und Gesichter behalten die richtige Reihenfolge der Helligkeit
+2156	Wie stark der U-Farbunterschied im Vergleich zur Helligkeit zählt (YUV)
+2157	Wie stark der V-Farbunterschied im Vergleich zur Helligkeit zählt (YUV)
+2158	Bild vorbereiten
+2159	Das Bild vor der Umwandlung ändern (siehe Ansicht Vorbereitet)
+2160	Gamma %
+2161	Unter 100 = hellere Mitteltöne, über 100 = dunklere
+2162	Sättigung %
+2163	0 = grau, über 100 = farbiger
+2164	Dithering & Farbwahl
+2165	Fehlerstreuung (Floyd-Steinberg …): natürlich, körnig · Bayer: regelmäßiges Muster, Retro-Look
+2166	Stärke %
+2167	Wie viel Fehler verteilt wird: weniger = ruhiger, mehr = mehr Details und mehr Rauschen
+2168	Ausbluten (Fehler über Zellgrenzen)
+2169	An: weichere Übergänge · aus: jede Zelle wird für sich gedithert (sauberere Zellkanten)
+2170	Jede zweite Zeile von rechts nach links: vermeidet schräge „Wurm“-Muster
+2171	Nach dem ersten Lauf werden die Farben jeder Zelle aus dem, was das Dithering wollte, neu gewählt; der beste Lauf bleibt. Mehr = besser, langsamer.
+2172	Die eine Farbe, die alle Zellen teilen. Auto wählt die beste.
+2173	NUFLI, MUFLI und MUIFLI wählen ihre Farben selbst (keine Hintergrundfarbe).
+2174	Nur für die Anzeige des Ergebnisses – wähle die, die wie dein Monitor oder Emulator aussieht. Die C64-Daten bleiben gleich.
+2175	Zeigt die drei linken Spalten so, wie der C64 sie zeigt (der Umwandler nutzt dort nur die Hintergrundfarbe)
+2176	PAL-Pixelformat in den Vorschauen
+2177	Zeigt die Bilder etwas schmaler, wie auf einem PAL-Monitor
+2178	Ausgabe
+2179	Die Dateien bekommen den Namen des Bildes.
+2180	Ausgabedatei …
+2181	Name und Ordner der Dateien, die Umwandeln & speichern schreibt
+2182	Startbare .prg (RUN / SYS 2061)
+2183	Das Bild mit seinem Anzeigeprogramm in einem C64-Programm
+2184	ACME-Quelltext (.asm)
+2185	Dasselbe Programm als ACME-Assembler-Quelltext: acme -f cbm -o name.prg name.asm ergibt genau die .prg
+2186	Rohdaten (Bitmap, Screens, Farb-RAM)
+2187	Für ein eigenes Anzeigeprogramm: _bitmap.bin, _screens.bin, _colorram.bin, _bg.bin und eine Gesamtdatei mit Ladeadresse $3C00
+2188	Die Editor-Datei .%s wird immer geschrieben.
+2189	MUIFLI hat noch kein Anzeigeprogramm: keine .prg und keine .asm.
+2190	Live-Vorschau
+2191	Bei jeder Änderung einer Einstellung automatisch umwandeln
+2192	Umwandeln & speichern
+2193	Die Dateien schreiben (wandelt erst um, wenn die Vorschau nicht aktuell ist) · Strg+Enter
+2194	Programm: %d Bytes ($0801–$%04X)
+2195	Kein Programm: 
+2196	.prg …
+2197	Das C64-Programm speichern
+2198	ACME .asm …
+2199	Den ACME-Quelltext des Programms speichern
+2200	Rohdaten …
+2201	Editor-Datei …
+2202	Die Rohdaten speichern (NUFLI/MUFLI/MUIFLI: die Editor-Datei)
+2203	PNG Ergebnis …
+2204	Das Ergebnis als PNG speichern (mit der Zielpalette)
+2205	PNG Fehlerkarte …
+2206	Die Fehlerkarte als PNG speichern
+2207	PNG vorbereitet …
+2208	Das vorbereitete Bild als PNG speichern
+2209	FLI-Testbild für VICE …
+2210	Ein Testprogramm und ein PNG, wie der Bildschirm aussehen muss: prüft das Timing des Anzeigeprogramms
+2211	Neues Projekt
+2212	Bild öffnen …
+2213	Bild des Malprogramms übernehmen
+2214	Zuletzt geöffnet
+2215	Projekt speichern
+2216	Projekt speichern unter …
+2217	Projekt schließen
+2218	Projektordner zeigen
+2219	Ausschnitt in der Vorschau wählen
+2220	Rohdaten / Editor-Datei …
+2221	PNG des Ergebnisses …
+2222	PNG der Fehlerkarte …
+2223	PNG des vorbereiteten Bildes …
+2224	Einstellungen …
+2225	Alle Einstellungen auf Voreinstellung
+2226	Vorschauen koppeln
+2227	Pixelraster beim Vergrößern
+2228	Vorschauen: automatisch
+2229	Vorschauen nebeneinander
+2230	Vorschauen untereinander
+2231	Beide einpassen
+2232	FlipperJ-Hilfe
+2233	Über FlipperJ …
+2234	Hex
+2235	C64-Farben:
+2236	Eigene Palette
+2237	Laden …
+2238	Palette laden
+2239	.vpl speichern …
+2240	Palette speichern
+2241	VICE-Palette (*.vpl)
+2242	Paletten (*.vpl, *.gpl, *.hex, *.txt)
+2243	Eine Farbe anklicken, um sie zu ändern:
+2244	%d %s – Doppelklick zum Ändern
+2245	Farbe ändern …
+2246	FlipperJ-Einstellungen
+2247	Beide Vorschauen zusammen zoomen und verschieben
+2248	PAL-Pixelformat in den Vorschauen (für neue Projekte)
+2249	Ausgabe (für neue Projekte)
+2250	Startbare .prg schreiben
+2251	ACME-Quelltext schreiben (.asm)
+2252	Ausgabeordner für neue Bilder
+2253	Neben dem Eingabebild
+2254	Zuletzt gewählter Ausgabeordner (sonst neben dem Bild)
+2255	Voreinstellungen wiederherstellen
+2256	Über FlipperJ
+2257	FLI-/AFLI-/IFLI-/NUFLI-/MUFLI-/MUIFLI-Umwandler für den Commodore 64, inspiriert von Mufflon.
+2258	C64 DPainter enthält eine Portierung von FlipperJ und C64GfxLib nach Go: der Umwandler liefert genau dieselben C64-Daten wie das Original. Das Fenster, der Export als ACME-Quelltext und die Übersetzungen kamen für C64 DPainter dazu.
+2259	Ein großes Dankeschön an nanzee73 für FlipperJ und C64GfxLib, für die viele Arbeit darin und dafür, dass sie frei verfügbar sind!
+2260	Lizenz
+2261	FlipperJ und C64GfxLib stehen unter der PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0). Die Lizenztexte liegen dem Programm bei (Ordner Licenses). Für eine kommerzielle Nutzung ist die Erlaubnis von nanzee73 nötig.
+2262	Alle Bilder
+2263	PC-Bilder (PNG, JPEG, GIF, BMP)
+2264	C64-Bilder (Koala, FLI, Gunpaint, Drazlace …)
+2265	Das FlipperJ-Projekt „%s“ hat ungespeicherte Änderungen.\n\nZuerst speichern?
+2266	Bild konnte nicht gelesen werden: 
+2267	Laden abgebrochen – das bisherige Bild bleibt
+2268	%s geladen (%d×%d)
+2269	Ausgabedatei
+2270	Schreiben fehlgeschlagen: 
+2271	%d Rohdatendateien
+2272	Nichts zu schreiben (alle Ausgaben sind ausgeschaltet)
+2273	C64-Programm speichern
+2274	ACME-Quelltext speichern
+2275	Rohdaten speichern
+2276	PNG speichern
+2277	FLI-Testbild speichern
+2278	Testbild geschrieben: %s – vergleiche den Bildschirm in VICE mit %s
+2279	Der Projektordner:
+2280	Projekt speichern unter
+2281	FlipperJ-Projekt (*.flipperj)
+2282	Das Projekt konnte nicht gespeichert werden: 
+2283	Projekt gespeichert: 
+2284	Projekt öffnen
+2285	Das Projekt hat kein Bild.
+2286	Projekt geöffnet: 
+2287	Das Bild des Projekts fehlt: %s
+2288	Das Projekt konnte nicht geöffnet werden: 
+2289	Zuschneiden & Skalieren (%d×%d → 320×200)
+2290	Im Rahmen ziehen verschiebt ihn, am Eckgriff ziehen ändert die Größe, außerhalb ziehen zieht einen neuen Rahmen auf
+2291	Bildformat
+2292	Skalierung
+2293	Randfarbe …
+2294	Randfarbe
+2295	Farbe der Ränder, die Einpassen hinzufügt
+2296	Rahmen an das Bildformat binden
+2297	Größter mittiger Ausschnitt
+2298	Vorschau des Ergebnisses
+2299	Bayer 2×2 (geordnet)
+2300	Bayer 4×4 (geordnet)
+2301	Bayer 8×8 (geordnet)
+2302	Einpassen (mit Rand)
+2303	Füllen (beschneiden)
+2304	1:1 (320×200-Ausschnitt)
+2305	Nächster Nachbar
+2306	Bilinear
+2307	Bikubisch
+2308	Flächenmittel (weich)
+2309	C64 PAL (≈1,50:1)
+2310	Quadratische Pixel (1,60:1)
+2311	C64 NTSC (≈1,20:1)
+2312	FlipperJ: FLI-Umwandler …
+2313	FLI-Umwandler
+2314	FlipperJ, C64GfxLib von nanzee73 (PolyForm Noncommercial) – danke!
+2315	Mufflon: NUFLI/MUIFLI-Umwandler …
+2316	NUFLI/MUIFLI-Umwandler
+2317	Mufflon 3.0 von Bitbreaker, Crossbow, DeeKay, enthusi, daddlerTL (frei nutzbar) – danke!
+2318	Mufflon schließen
+2319	Wird vorbereitet …
+2320	Umwandeln & speichern (Strg+Enter) zeigt hier das Ergebnis
+2321	Flimmerkarte
+2322	NUFLI: Hires-FLI über Sprites, ein Bild (.nuf)
+2323	MUIFLI: zwei MUFLI-Bilder im Wechsel (.mui)
+2324	Hires-FLI über x-gedehnten Sprites: eine dritte Farbe je 48-Pixel-Streifen, Farben auch im FLI-Bug-Bereich. Format des NUFLI Editors (.nuf).
+2325	Zwei Hires-FLI-Bilder über Sprites im Wechsel: Interlace-Mischfarben, wenig Flimmern. Format des MUIFLI Editors (.mui).
+2326	Jedes PC-Bild (PNG, JPEG, GIF, BMP) – andere Größen werden auf 320×200 gestreckt – oder ein IFLI- (Gunpaint .gun, Funpaint .fun / .fp2) oder Drazlace-Bild (.drl).
+2327	IFLI (Gunpaint / Funpaint)
+2328	Bildausschnitt wählen und wie er auf 320×200 skaliert wird (Strg+K). Mufflon selbst streckt jedes Bild mit „nächster Nachbar“.
+2329	Interlace-Eingabe verarbeiten
+2330	Gerastert
+2331	Gemischt
+2332	Gerastert: die zwei Bilder in abwechselnden Pixelspalten (am besten für NUFLI) · Gemischt: die Bilder gemischt
+2333	Die Palette, mit der das Bild gemacht wurde (bei Interlace-Bildern ist es die Zielpalette)
+2334	Die Palette, mit der der Umwandler die C64-Farben vergleicht und die das Ergebnis zeigt
+2335	Interlace-Bilder haben schon C64-Farben: Mufflon bereitet sie nicht vor.
+2336	Ein Bild, das nicht in C64-Farben ist, an C64-ähnliche Farbverläufe anpassen (nötig für Fotos)
+2337	RGB und YUV: nächste Farben · HSL: wählt nach dem Farbton einen von sieben C64-Farbverläufen
+2338	Floyd-Steinberg-Dithering beim Vorbereiten
+2339	Wie stark der U-Farbunterschied zählt (YUV)
+2340	Wie stark der V-Farbunterschied zählt (YUV)
+2341	Kontrast & Farben
+2342	100 = unverändert
+2343	100 = unverändert, 0 = grau
+2344	Auch die linken 24 Pixel (den FLI-Bug-Bereich) mit den zusätzlichen Sprites füllen – sehr empfohlen
+2345	FLI-Bug in mehreren Durchgängen (langsam)
+2346	Alle Reihenfolgen der Spritefarben im FLI-Bug ausprobieren
+2347	Nicht für Sprites verwenden
+2348	Die Sprites bekommen nie diese Farbe (Option --block-sprite-col)
+2349	Entblocken (sehr langsam)
+2350	Den Fehler beim Wählen zwischen benachbarten Pixeln verteilen (Option --deblock)
+2351	Farben je Bild
+2352	Verschiedene Vordergrundfarben
+2353	Verschiedene Hintergrundfarben
+2354	Verschiedene Sprites
+2355	Das verlängert die Rechenzeit und erhöht das Flimmern, verringert aber Fehler.
+2356	FLI-Bug-Farbe
+2357	Entflimmern
+2358	Die Pixel-Kombinationen der zwei Bilder so sortieren, dass das Bild weniger flimmert
+2359	Spritefarben durchprobieren (Brute Force)
+2360	Alle Spritefarben ausprobieren: langsam, aber besser
+2361	Die Datei des NUFLI Editors (.nuf) wird immer geschrieben. Sie startet mit SYS 12288.
+2362	Die Datei des MUIFLI Editors (.mui) wird immer geschrieben. Sie startet mit SYS 12288.
+2363	Startbares .prg (LOAD und RUN)
+2364	Dieselbe Datei mit einer BASIC-Zeile davor, sodass RUN sie startet
+2365	acme -f cbm -o name.prg name.asm ergibt genau das .prg
+2366	Umwandeln und die Dateien schreiben · Strg+Enter · das kann eine Weile dauern
+2367	Fehlerhafte Pixel (Fehler > 10): %d
+2368	Umgewandelt in %.1f s, Gesamtfehler %.2f %%
+2369	  ·  Gesamtfehler %.2f %%
+2370	Die Editor-Datei speichern
+2371	Das startbare Programm speichern
+2372	Das Ergebnis als PNG speichern
+2373	PNG Flimmerkarte …
+2374	Die Flimmerkarte als PNG speichern (MUIFLI)
+2375	Befehlszeile …
+2376	Dieselben Einstellungen als Optionen der Befehlszeile
+2377	Editor-Datei (.nuf / .mui) …
+2378	PNG der Flimmerkarte …
+2379	Alle Einstellungen dieses Reiters auf Voreinstellung
+2380	Mufflon-Hilfe
+2381	Über Mufflon …
+2382	Über Mufflon
+2383	Interlace-Bilder (Gunpaint, Funpaint, Drazlace)
+2384	Editor-Datei speichern
+2385	Befehlszeile
+2386	Dieselbe Umwandlung auf der Befehlszeile (die Optionen sind die des originalen mufflon3; sie schreibt auch das .prg, das .asm und die Ergebnis-, Fehler- und Flimmerkarten):
+2387	Als Textdatei speichern …
+2388	Befehlszeile speichern
+2389	Text (*.txt)
+2390	Hochwertiger Bildumwandler für den Commodore 64 (NUFLI und MUIFLI)
+2391	Code des Mufflon-Umwandlers
+2392	NUFLI- und MUIFLI-Formate, Code der C64-Editoren
+2393	Idee, Umwandlungsstrategien, GUI-Entwurf, Beispielbilder, Readme
+2394	plattformübergreifende Python-GUI
+2395	Code der MacOS-X-GUI
+2396	eigenständige Windows-EXE, Fehlersuche der Befehlszeile
+2397	v3.0: Paletten PALette, Colodore und eigene, Fehlerbehebung
+2398	Mufflon v2.0 (c) 2008-2014 von Crest & Metalvotze, GUI (c) 2010 Martin Wendt, v3.0 2023 geändert von daddlerTL. Frei nutzbar (Lizenz im zlib-Stil, siehe Ordner Licenses).
+2399	Dies ist eine veränderte Version: C64 DPainter enthält eine Portierung des Umwandlers nach Go, die dieselben Dateien wie das Original liefert, ein neues Fenster nach der Original-GUI und neu: ein startbares .prg und seinen ACME-Quelltext für jedes Bild.
+2400	Danke an Bitbreaker, Crossbow, DeeKay, enthusi, Mr.SID, A Life in Hell und daddlerTL für Mufflon und dafür, dass es frei nutzbar ist!
+2401	FLI-Bug-Bereich füllen
+2402	Antialias (Kanten glätten)
+2403	Glättet die Kanten: Die Bildpunkte neben der Linie bekommen Farben zwischen Malfarbe und Hintergrund (nur Farben, die in die Zelle passen)
+2404	Antialias wirkt nicht mit einem Muster oder einem Pinsel mit eigenen Farben
+# Intro generator
+2405	C64 (Großbuchstaben)
+2406	Bitte zuerst ein Logo öffnen.
+2407	Leertaste beendet das Intro wie auf dem C64 · die Vorschau startet dann von selbst neu
+2408	%d Bytes  ·  $0801–$%04X
+2409	Nicht erzeugt
+2410	Intro-Generator
+2411	Intro-Generator schließen
+2412	Beenden
+2413	Intro (läuft)
+2414	Logo-Umwandlung
+2415	Wird erzeugt …
+2416	Logo öffnen (Datei → Logo öffnen)
+2417	Logo
+2418	Multicolor
+2419	 · Bereich %d × %d Zeichen
+2420	Zeichen: %d von 255
+2421	%d Zellen mussten ihre Farben ändern (rot in der Logo-Umwandlung)
+2422	%d ähnliche Zeichen zusammengelegt, damit alles passt
+2423	Logo öffnen …
+2424	Koala (.kla), Art Studio (.art) oder ein anderes C64-Bild, oder ein PNG/JPEG/GIF/BMP (320 × 200) – Strg+O
+2425	Wie das PNG umgewandelt wird: wie ein Koala-Bild (bunt) oder wie ein Art-Studio-Bild (scharf)
+2426	Logo-Bereich
+2427	Der Teil des Bildes, der zum Logo wird, in Zeichen (höchstens 40 × 12).
+2428	Oben
+2429	Logo automatisch finden
+2430	Hintergrundfarbe
+2431	Position auf dem Bildschirm
+2432	Logo-Zeile
+2433	Scroller-Zeile
+2434	Zeilen 0–24. Die Rasterbalken füllen die Zeilen zwischen Logo und Scroller.
+2435	Scrolltext
+2436	%d Zeichen · ein Durchlauf etwa %d s
+2437	Getippte Buchstaben werden zu Großbuchstaben. Ä Ö Ü ß werden zu AE OE UE SS.
+2438	Textdatei laden …
+2439	Scroller
+2440	Ein C64-Zeichensatz: 2048 Bytes (.64c, .bin, .chr; mit oder ohne Ladeadresse)
+2441	Pixel pro Bild (50 Bilder pro Sekunde)
+2442	Farben
+2443	Scroller-Farben
+2444	Rasterbalken
+2445	Balken auch im Rahmen
+2446	Rollen
+2447	Bilder pro Schritt der rollenden Balken · 0 = stehend
+2448	Stabiles Raster: Jede Zeile wechselt ihre Farbe im selben Taktzyklus, auch auf Badlines.
+2449	Rahmenfarbe
+2450	Musik
+2451	Keine Musik. Eine .sid-Datei (PSID), die einmal pro Bild gespielt wird (1x Speed).
+2452	Stück
+2453	Die Vorschau hat keinen Ton.
+2454	SID laden …
+2455	Keine Musik
+2456	Bildschirm $%04X · Logo-Zeichen $%04X · Scroller-Zeichen $%04X · Programm $%04X–$%04X
+2457	.prg speichern …
+2458	Das Intro als C64-Programm: LOAD und RUN · Strg+S
+2459	acme -f cbm -o intro.prg intro.asm ergibt genau das .prg
+2460	Vorschau anhalten / abspielen
+2461	Intro neu starten
+2462	Logo-Umwandlung zeigen
+2463	So funktioniert es (F1)
+2464	Scrolltext laden …
+2465	Scroller-Zeichensatz laden …
+2466	SID-Musik laden …
+2467	Intro speichern (.prg) …
+2468	ACME-Quelltext speichern (.asm) …
+2469	Vorschaubild speichern (.png) …
+2470	So funktioniert es
+2471	Logo öffnen
+2472	Logos (Koala, Art Studio, PNG …)
+2473	Logo geladen: 
+2474	Scrolltext laden
+2475	Scroller-Zeichensatz laden
+2476	C64-Zeichensätze (*.64c, *.bin, *.chr)
+2477	Ein Zeichensatz hat 2048 Bytes (oder 1024 für 128 Zeichen), mit oder ohne Ladeadresse.
+2478	SID-Musik laden
+2479	SID-Musik (*.sid)
+2480	Hinweis: Dieses Stück ist für einen CIA-Timer markiert; im Intro wird es einmal pro Bild gespielt.
+2481	Intro speichern
+2482	Vorschaubild speichern
+2483	Klicken und tippen · Enter = neue Zeile (im Scroller ein Leerzeichen)
+2484	C64 Intro Generator
+2485	1. Logo öffnen: ein Koala-Bild (Multicolor) oder Art-Studio-Bild (Hires), oder ein PNG mit 320 × 200. Das Logo wird zum Zeichensatz; Zellen, die andere Farben brauchen, sind in der Logo-Umwandlung rot markiert.
+2486	2. Scrolltext tippen, Zeichensatz, Rasterbalken und eine SID-Musik (1x Speed) wählen.
+2487	3. Die Vorschau lässt das erzeugte C64-Programm in einem Emulator laufen, so wie es auf dem C64 läuft (ohne Ton).
+2488	4. Das .prg (LOAD und RUN) oder den ACME-Quelltext speichern. Auf dem C64 beendet die Leertaste das Intro.
+2489	Stabiles Raster: Die Farbe jeder Rasterzeile wechselt im selben Taktzyklus, auch auf Badlines. Bitte das Intro vor dem Veröffentlichen in VICE oder auf einem echten C64 prüfen.
+2490	Created by IT-Dummköpfen · für private Nutzung frei · Teil von C64 DPainter.
+2491	Blaue Balken
+2492	Rote Balken
+2493	Grüne Balken
+2494	Metall-Balken
+2495	Lila Balken
+2496	Feuer-Balken
+2497	Blau nach Weiß
+2498	Kupfer
+2499	Graustufen
+2500	Dünne blaue Linien
+2501	Keine Balken
+2502	Weiß, Ränder ausgeblendet
+2503	Gelb, Ränder ausgeblendet
+2504	Hellblau, Ränder ausgeblendet
+2505	Grün, Ränder ausgeblendet
+2506	Bereich %d × %d Zeichen
+2507	Rasterbalken bis zum Scroller
+2508	Balkenzeilen
+2509	Zeilen 0–24. Die Rasterbalken beginnen unter dem Logo; die Zeilen bis zum Scroller bleiben frei.
+2510	Muster
+2511	Abstand
+2512	Schwarze Rasterzeilen zwischen zwei Balken
+2513	Farbverläufe und Muster nach Daniel Krajzewicz, „Stretching the c64 Palette“ (CC BY 4.0).
+2514	Verlauf
+2515	Grau 2
+2516	Gold 2
+2517	Grün 2
+2518	Blau 2
+2519	Grau 3
+2520	Mehrfarbig Rot
+2521	Mehrfarbig Blau
+2522	Mehrfarbig Grün
+2523	Mehrfarbig Lila
+2524	Einfach geteilt
+2525	Doppelt geteilt
+2526	Dithering ×2
+2527	Dithering ×3
+2528	Dithering ×4
+2529	Voll gestapelt
+2530	Halb gestapelt
+2531	Farbverläufe und Balkenmuster nach Daniel Krajzewicz: „Stretching the c64 Palette“, Dilettante Habits, 14.08.2017 – krajzewicz.de/blog/stretching-the-c64-palette.php (CC BY 4.0).
+2532	Zwischen den Farbzeilen
+2533	Keine Leerzeile (0)
+2534	1 Zeile Hintergrundfarbe
+2535	Mit Leerzeile werden die Balken doppelt so hoch.
+2536	Farben der Rasterbalken
+2537	Randverlauf
+2538	Spalten am linken und rechten Rand, die nach Schwarz auslaufen
+2539	Farbton erhalten
+2540	Alle Helligkeitsstufen
+2541	Farbbewegung
+2542	Steht
+2543	In Laufrichtung
+2544	Gegen die Laufrichtung
+2545	Schritt alle
+2546	Bilder pro Farbschritt (50 Bilder pro Sekunde)
+2547	Bewegte Farben brauchen eine Farbquelle mit mehreren Farben, z. B. die Farben der Rasterbalken.
+2548	Text anhalten (Dauer unten einstellen)
+2549	Normales Tempo
+2550	2× so schnell
+2551	3× so schnell
+2552	4× so schnell
+2553	5× so schnell
+2554	6× so schnell
+2555	Die Buttons fügen Tempo-Codes ein: 0 hält den Text an, 1 ist das normale Tempo, +1 … +5 sind schneller. Ein Code wirkt, sobald er rechts in den Bildschirm läuft.
+2556	Wie lange der Text bei einem {0}-Code anhält
+2557	Regenbogen, hell
+2558	Grauer Glanz
+2559	Die Farben laufen in Richtung des Textes. Bewegte Farben brauchen eine Farbquelle mit mehreren Farben, z. B. die Farben der Rasterbalken.
+2560	Scroller-Zeichensatz
+2561	Welche Zeichen soll der Scroller benutzen? Der Scrolltext kann die ersten 64 Zeichen zeigen (Buchstaben, Ziffern, Satzzeichen); die übrigen Zeichen des Satzes braucht er nicht.
+2562	Blau: die wichtigen Zeichen (Buchstaben, Ziffern und + - ( ) . , : ; # ! " $ % & / = ? ').
+2563	Das ist ein Multicolor-Zeichensatz; der Scroller zeigt ihn in Hires.
+2564	Der Zeichensatz nutzt Kacheln aus mehreren Zeichen; der Scroller zeigt einzelne Zeichen.
+2565	wichtige Zeichen
+2566	Ganzer Zeichensatz
+2567	Nur die wichtigen Zeichen
+2568	Ein mit C64 DPainter erstellter Zeichensatz (.c64font) oder ein C64-Zeichensatz (.64c, .bin, .chr)
+2569	Zeichensätze (*.c64font, *.64c, *.bin, *.chr)
+2570	Leertaste beendet das Intro in der Vorschau (am C64 auch der Feuerknopf in Port 2) · die Vorschau startet dann von selbst neu
+2571	4. Die .prg (LOAD und RUN) oder den ACME-Quelltext speichern. Am C64 beenden die Leertaste oder der Feuerknopf des Joysticks in Port 2 das Intro; danach macht der C64 einen Reset.
+2572	Aktuelles Bild übernehmen
+2573	Das Bild, an dem du malst, wird zum Logo
+2574	Intro-Generator …

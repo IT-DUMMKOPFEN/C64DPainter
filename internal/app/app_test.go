@@ -68,6 +68,7 @@ func setup(t *testing.T) (*App, *recHost) {
 }
 
 func toolRect(a *App, i int) (int, int) {
+	i = toolSlot(a.toolButtons(), i)
 	x := a.rTools.X + 5 + (i%2)*31 + 15
 	y := a.rTools.Y + 6 + presetsH() + (i/2)*27 + 13
 	return x, y
@@ -339,7 +340,7 @@ func TestMenuSpareHelpPanel(t *testing.T) {
 		t.Fatal("Esc schließt Hilfe nicht")
 	}
 	// Seitenleiste scrollen
-	a.Wheel(-3, 100, 400)
+	a.Wheel(-3, 100, 120) // the brush section (the pattern box scrolls on its own)
 	step(a)
 	if a.panelScroll == 0 {
 		t.Fatal("Seitenleiste scrollt nicht")

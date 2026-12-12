@@ -196,3 +196,9 @@ func RenderText(text string, f TextFont, lower bool, spacing, lineGap int) (mask
 	}
 	return mask, w, h
 }
+
+// NarrowGlyph returns the 3 × 7 glyph of the narrow font ("#" = set).
+func NarrowGlyph(r rune) ([7]string, bool) {
+	g, ok := narrowFont[unicode.ToUpper(r)]
+	return g, ok
+}

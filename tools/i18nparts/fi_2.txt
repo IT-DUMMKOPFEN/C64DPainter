@@ -1,0 +1,624 @@
+460	Pipetti (,) – myös Alt+napsautus
+461	Väriasteikko
+462	Väritä
+463	Värit
+464	Sarake %d, rivi %d  (4×8 pikseliä)
+465	Sarake %d, rivi %d  (8×8 pikseliä)
+466	Sarakkeet
+467	Sarjakuva
+468	Vertaa C64-ROMiin
+469	Vertaa C64-ROMiin (B, hires)
+470	Tietokone /
+471	Ristiriita: estä
+472	Ristiriita: lähin väri
+473	Ristiriita: korvaa
+474	Kontrasti
+475	Muunna
+476	Muunna mallipohja C64-kuvaksi …
+477	Muunna kuva tai valokuva …
+478	Muunna muotoon
+479	Muunna PETSCIIksi
+480	Muunnettu
+481	Muunnettu:
+482	Kopioitu (Ctrl+V liittää)
+483	Kopioi aktiivisen tason valinnan (tai koko kuvan) samaan kohtaan toisella sivulla – taustapikselit jätetään pois
+484	Kupari/Kulta
+485	Kopioi
+486	Kopioi toiselle sivulle
+487	Kopioi toiselle sivulle (tausta läpinäkyvä)
+488	Kopioi kuva toiselle sivulle
+489	Kopioi valinta toiselle sivulle (tausta läpinäkyvä)
+490	Kopioi sprite
+491	Kopioi aktiivinen taso
+492	Laske multicolor-pikseleinä (leveämpiä)
+493	Tekijä:
+494	Ristiviivoitus
+495	Ristit
+496	Ristit 16
+512	Nykyinen kuva
+513	Nykyinen:
+514	Käyrä
+515	Käyrä (Q)
+516	Käyrät, vinot & symbolit
+517	Oma
+518	Oma (kirjoita merkit alle)
+519	Oma sivellin: %d × %d pikseliä
+520	Oma sivellin: valinta → "Käytä siveltimenä"
+521	Omat värit
+522	Leikkaa
+523	Leikkaa fonttiarkki merkeiksi
+524	Kierron koodi
+525	Kiertopiirto
+526	Kiertopiirto: väri kulkee asteikkoa pitkin maalatessa
+527	Painalluksia väriä kohden
+528	Tumma
+529	Tummuus
+530	Viivat
+531	Oletusasetukset
+532	Astetta
+535	Poista
+536	Poista:
+537	Poista (Del)
+538	Poista ruutu
+539	Poista taso
+540	Poista alue
+541	Poista valinta
+542	Poista tyyli
+543	Poista aktiivinen taso
+545	Demologo
+546	Tiheys
+547	Työpöytä
+548	Yksityiskohdat
+549	Vino
+550	Vino /
+551	Vino \\
+552	Vino liukuma
+553	Vino kudos
+554	Vinoneliö
+555	Vinoneliö: 45° kierretty neliö
+556	Vinoneliöt
+557	Suunta
+558	Etäisyys
+559	Rasterointi
+560	Rasterointisivellin (kokeellinen)
+561	Rasterointisivellin käyttää nyt:
+562	Rasterointisivellin, kokeellinen (Vaihto+D) · oikea napsautus: automaattinen rasterointi
+563	Rasterointiportaat sivua kohden: 1 = 50 %, 2 = 25 % + 50 %, 3 = 12 % + 25 % + 50 %
+564	Rasterointityylit
+565	Rasteroi värillä
+566	Rasteroitu
+567	Rasteroitu liukuma
+568	Rasterointi
+569	Tiedostot
+574	Doodle pakattu
+577	Pisteruudukko 32
+578	Pisteet
+579	Pisteet (S)
+580	Kaksoisääriviiva
+581	Kaksinkertainen koko
+582	Kaksinkertainen koko (Vaihto+H)
+583	Lataukset
+584	Vedä suorakulmio kopioidaksesi sen siveltimeksi, napsauta sitten leimataksesi (5)
+585	Vedä suorakulmio · Alt poistaa
+586	Vedä suorakulmio; vedä valintaa kopioidaksesi sen, Del poistaa, I kääntää, X / Y peilaavat (7)
+587	Vedä kulmasta kulmaan: täytetty neliö (näytöllä)
+588	Vedä kulmasta kulmaan: neliö (näytöllä)
+589	Vedä keskeltä: ympyrä
+590	Vedä keskeltä: ellipsi
+591	Vedä keskeltä: täytetty ympyrä
+592	Vedä keskeltä: täytetty ellipsi
+593	Vedä keskeltä: täytetty kuusikulmio  ·  suunta = kierto, Vaihto = pystyssä
+594	Vedä keskeltä: täytetty tähti  ·  suunta = kierto, Vaihto = pystyssä
+595	Vedä keskeltä: täytetty kolmio  ·  suunta = kierto, Vaihto = pystyssä
+596	Vedä keskeltä: kuusikulmio  ·  suunta = kierto, Vaihto = pystyssä
+597	Vedä keskeltä: tähti  ·  suunta = kierto, Vaihto = pystyssä
+598	Vedä keskeltä: kolmio  ·  suunta = kierto, Vaihto = pystyssä
+599	Vedä valinnan sisällä sijoittaaksesi kopion muualle.
+600	Vedä kulmia vääristääksesi valintaa perspektiivissä
+601	Vedä spritejä. Sprite 0 on edessä.
+602	Vedä siirtääksesi
+603	Vedä levittääksesi värejä vedon suuntaan. Siveltimen muoto ja koko Sivellin-paneelista. Täysissä soluissa käytetään lähintä soluväriä.
+604	Veto: perusviiva, liikuta sitten hiirtä ja napsauta taivuttaaksesi
+605	Veto: pyyhi aktiivisella tasolla (siitä tulee läpinäkyvä)  ·  Ctrl = suora viiva
+606	Veto: täytetty suorakulmio  ·  Vaihto = neliö
+607	Veto: viiva  ·  Vaihto = tartu 45°:een
+608	Veto: siirrä näkymää
+609	Veto: maalaa jatkuvasti  ·  Ctrl = suora viiva (Vaihto = 45°)  ·  oikea painike = väri 2
+610	Veto: suorakulmio  ·  Vaihto = neliö
+611	Veto: valitse  ·  veto sisällä = siirrä kopio (Vaihto = siirrä ja leikkaa)
+612	Veto: levitä värejä vedon suuntaan  ·  voimakkuus sivupaneelissa
+613	Piirrä
+614	Piirrä alueen ympäri (napsautus merkitsee yhden pikselin) · Alt poistaa
+615	Piirrä merkki värillä (1)
+617	Pudota sivellin (Esc)
+618	Pudotusvarjo
+619	Pudota sivellin
+621	Monista
+622	Monista taso
+623	Hämärä
+624	Jokainen 12×21-lohko: oma väri + MC 1/2
+625	Maa
+626	Reuna → keskus
+627	Muokkaa
+628	Muokkaa useita spritejä yhtenä isona kuvana.
+629	Muokkaa keskellä olevaa ryhmää
+630	Muokkaa sprite-ryhmää
+631	Muokkaa …
+632	Ellipsi
+633	Ellipsi (E) / täytetty (Vaihto+E)
+634	Hiillos
+635	Kohokuvioitu
+637	Pyyhi maski
+638	Pyyhi: välilyöntimerkit (4)
+639	Pyyhekumi
+640	Pyyhekumi (W) – tekee aktiivisesta tasosta läpinäkyvän
+641	Virheen levitys, rajoitettu niin ettei hajavärejä synny
+643	Parilliset pikselit
+644	Jokainen 4×8-solu saa taustavärin ja kolme yleisintä väriään.
+645	Jokainen 4×8-solu saa taustavärin ja kolme parhaiten sopivaa väriä.
+646	Jokainen 8 × 8 -solu saa parhaiten sopivan merkin ja värin.
+647	Jokainen 8×8-solu saa kaksi yleisintä väriään.
+648	Jokainen 8×8-solu saa kaksi parhaiten sopivaa väriä.
+649	Jokainen solu saa kolme yleisintä väriään – usein rauhallisempi (kuten Retropixelsissä)
+650	Jokainen solu saa kolme parhaiten sopivaa väriä (oletus)
+651	Jokainen solu säilyttää tarkalleen värinsä. Turvallinen, mutta ei sekoitusta solurajojen yli, jos solusta puuttuu toinen väri.
+652	Jokainen kulma liikkuu erikseen
+653	Jokainen pikselipari saa lähimmän neljästä väristä: tausta, multicolor 1 ja 2 sekä merkkiväri (0–7).
+654	Jokaisesta pikselistä, joka ei ole taustaväriä, tulee asetettu pikseli. Multicolor-kuva luetaan kaksinkertaisen leveine pikseleineen.
+655	Kaikki maalaamasi peilataan katkoviiva-akselin suhteen. Vaihto+X kytkee symmetrian päälle ja pois.
+656	Vaihda molemmat värit (A ↔ B)
+657	Vaihda molemmat värit – ei mahdollista taustan kanssa
+658	Solujen nykyiset värit säilyvät aina; välivärejä lisätään vain vapaisiin paikkoihin. Ei koskaan väriristiriitaa. Suositeltu.
+659	Lopeta
+660	Laajenna
+661	Laajenna X
+662	Laajenna Y
+663	Laajenna aluetta (lisää pikselit, jotka liikkuvat muutenkin)
+664	Kokeellinen · vain PAL
+665	Vie
+666	Vie .asm …
+667	Vie .prg …
+668	Vie ACME-ohjelma + data (.asm, _data.asm, .prg)
+669	Vie ASM + PRG tallentaa
+670	Vie ASM + PRG …
+671	Vie C64-ohjelma sivureunalla
+672	Vie PETSCII
+673	Vie PNG 1280×800
+674	Vie PNG 160×200
+675	Vie PNG 320×200
+676	Vie PNG 640×400
+677	Vie PNG reunalla
+678	Vie animaatio
+679	Vie muodossa
+680	Vie Art Studio hires -muodossa
+681	Vie C64-ohjelmana
+682	Vie Doodle-muodossa
+683	Vie Koala-muodossa
+684	Vie merkistö
+685	Vie värikierto
+686	Vienti epäonnistui:\n
+687	Vie toisessa C64-muodossa
+688	Vie kartta (.asm, PRG) …
+689	Vie kuva
+690	Vie kuva merkkeinä (ohjelma .asm, data, PRG)
+691	Vie kuva spriteineen
+692	Vie raakadata ohjelmoijille
+693	Vie sivureunaohjelma ACME-lähdekoodina
+694	Vie spritet
+695	Vie merkit kuvana
+696	Viety: %s (%d tavua)
+697	Viety: %s (320 × 200, 40 merkkiä riviä kohden)
+698	VAPAA ·
+699	Häivytä alas
+700	Häivytä keskeltä
+701	Häivytä pois
+702	Häivytä oikealle
+703	Häivytä väriin 2
+704	Häivytä väriin
+705	Vähemmän merkkejä jättää tilaa tekstimerkeille – samankaltaiset merkit yhdistetään
+706	Tiedosto
+707	Tiedostomuodot
+708	Tiedostonimi
+709	Tiedostoa ei löydy:
+710	Täytä
+711	Täytä (F)
+712	Täytä paikat nykyisellä spritellä ja sen jälkeisillä
+713	Täytetty laatikko
+714	Täytetty ympyrä
+715	Täytetyt vinoneliöt
+716	Täytetty ellipsi
+717	Täytetty kuusikulmio
+718	Täytetty suorakulmio
+719	Täytetty neliö
+720	Täytetty tähti
+721	Täytetty kolmio
+722	Etsi automaattisesti
+723	Etsi värit
+724	Hienot pisteet
+725	Tuli
+726	Ensimmäinen solu
+727	Käytä ensin "Kuva → merkit" kartan tekemiseen
+728	Sovita
+729	Sovita C64:n soluihin
+730	Sovita ikkunaan
+731	Kiinteät tilat omalla pituudellaan: vilkku, välke, juoksuvalo …
+732	Välke (tuli)
+733	Peilaa vaakasuunnassa
+734	Peilaa vaakasuunnassa (X)
+735	Peilaa vasen ↔ oikea
+736	Peilaa vasen ↔ oikea (X)
+737	Peilaa ylä ↕ ala
+738	Peilaa ylä ↕ ala (Y)
+739	Peilaa pystysuunnassa
+740	Peilaa pystysuunnassa (Y)
+741	Peilaa ↔
+742	Peilaa ↕
+743	Peilattu vaakasuunnassa
+744	Peilattu pystysuunnassa
+746	Floyd–Steinberg-virheen levitys, YUV, paras vastaavuus, automaattinen kontrasti – pehmeät siirtymät
+747	Kansio:
+748	Fontti
+749	Fonttieditori
+750	Fonttieditorin ohje
+751	Fonttieditorin merkistö
+752	Fonttieditori …
+753	Fonttiarkki (*.png, *.gif, *.bmp)
+754	Fontit (*.ttf, *.otf, *.png, *.gif, *.bmp, *.64c, *.bin)
+755	Pakota
+756	Pakota (vapauttaa paikan, muuttaa muutaman pikselin)
+757	Metsä/Maa
+758	Muodot kohteelle
+759	Eteenpäin
+760	Ruutu %d
+761	Ruutu %d / %d
+762	Ruutuja askelta kohden (50 ruutua = 1 sekunti PAL:ssa)
+763	Vapaa
+764	Ilmainen yksityiskäyttöön.
+765	Vapaa taso (ei värisääntöjä)
+766	Vapaa taso: ohittaa multicolor-/hires-värisäännöt (muut tasot noudattavat niitä). C64-tiedostot muuntavat silloin kuvan.
+767	Vapaat tasot: muunna C64:lle
+768	Vapaa käsi
+769	Vapaa käsi (D)
+770	Vapauttaa paikan täysissä soluissa – muutama pikseli saa samankaltaisen soluvärin
+771	Spritestä
+772	Spritestä %d
+773	Täydet solut (4 väriä): %d / 1000
+775	Väli X / Y
+776	Raot ja aukot taustavärissä
+777	Aloittaminen
+778	Anna aktiiviselle tasolle nimi
+780	Kulta
+781	Liukuväritäyttö
+782	Liukuväritäyttö (Vaihto+F) – avaa liukuväri-ikkunan
+783	Liukuväri:
+784	Liukuvärit
+785	Grafiikkatilat (hires)
+786	Ruoho
+787	Vihreä
+788	Vihreä (täysi)
+789	Harmaa (kontrasti)
+790	Harmaa (tumma)
+791	Harmaa (hieno)
+792	Harmaa (täysi)
+793	Harmaa (vaalea)
+794	Ruudukko
+795	Ruudukko (G)
+796	Ruudukko 16
+797	Ruudukko päälle/pois (G) · oikea napsautus: asetukset
+798	Ruudukon asetukset
+799	Ruudukon asetukset …
+800	HEI C64 DPAINTER 1234
+801	Puolikas koko
+802	Puolikas koko (H)
+803	Sydämet
+804	Korkeus
+806	Ohje
+807	Ohje (F1)
+808	Ohjeen sisällys
+809	Ohje –
+810	Kalanruoto
+811	Kuusikulmio
+812	Kuusikulmio (O) / täytetty (Vaihto+O)
+813	Korkeampi = vain samankirkkaisia värejä sekoitetaan, muut rajat pysyvät terävinä
+814	Korosta solu hiiren alla
+816	Hires 24×21
+817	Hires vapaa: jokainen pikseli saa lähimmän kaikista 16 väristä.
+818	Hires vapaa: ei värirajoja
+819	Hires vapaa: ei rajoja (viennissä 2 solua kohden)
+820	Hires – kaksi väriä solua kohden
+821	Hires: 2 väriä solua kohden
+822	Historia: vaihe %d
+823	Pidä hiiren painiketta painettuna nähdäksesi alkuperäisen
+824	Pidä painettuna: suihkuta  ·  säde/tiheys Sivellin-paneelissa
+825	Koti
+826	Hunajakenno
+827	Vaaka
+828	Vaakaviivat
+829	Vaakasiirtymä
+830	Kuinka pitkälle värejä vedetään: suuri = pitkät raidat, pieni = pehmeä sekoitus
+831	Kuinka pitkälle siirtymä ulottuu kumpaankin alueeseen (pikselirivejä)
+832	Miten värit sekoittuvat siirtymissä
+833	Kuinka leveä kahden värin välinen sekoitusvyöhyke on: 0 = terävät reunat, 100 = sekoitettu kokonaan
+834	Sävy
+835	Minua inspiroivat myös monet käyttäjien kommentit. Kiitos paljon! ❤
+837	Jää
+838	Jää/Taivas
+839	Kuva %d × %d pikseliä
+840	Kuva muunnettu:
+841	Kuva PETSCIIlle
+842	Kuva merkeillä
+843	Kuva spriteillä
+844	Kuvat (*.png, *.bmp, *.jpg, *.gif)
+845	Tuo
+846	Tuo & muunna
+847	Tuo & muunna:
+848	Tuo merkit
+849	Tuo merkit …
+850	Tuo kuvasta tai valokuvasta …
+851	Tuo valokuva (320×200)
+852	Tuo valokuva (320×200) …
+853	Tuo spritet
+854	Tuotiin %d merkkiä tiedostosta %s
+855	Tuotiin %d spriteä tiedostosta %s
+856	Edessä (lattia)
+857	Hires vapaassa jokainen taso on muutenkin vapaa
+858	Hiresissä värien määrä solua kohden ei koskaan kasva: solun kaksi väriä voivat vain yhdistyä.
+859	Välivärit
+860	Sisäviiva
+861	Inspiraatio
+862	Innoittajina Deluxe Paint (Electronic Arts, 1985), PyDPainter ja Multipaint.
+863	Käyttöliittymän koko
+864	Käyttöliittymän koko %d %%
+865	C64:n 16 värin tulkintoja (lähde: c64gfx.com/palettes).
+866	Käänteinen puolisko (128–255 = käänteinen 0–127)
+867	Käänteinen puolisko (128–255)
+868	Käännä
+869	Käännä (F)
+870	Käännä (I)
+871	Käännä merkki
+872	Käännä merkki (F)
+873	Kursivoitu
+875	Yhdistää liian kaukana toisistaan olevat värit taiteilijoiden asteikkojen värillä (esim. musta → sininen → violetti). Hyvä liukuväreille, mutta lisää myös värijuovia esineiden ympärille.
+876	Säilytä värit
+877	Säilytä nykyinen
+878	Säilytä reunat
+879	Säilytä merkistön värit
+880	Säilytä fontin värit
+881	Näppäin
+882	Pikanäppäimet
+887	Koala Painter pakattu
+889	Kieli
+890	Isot tiilet
+891	Suurempi kuin kuva – rajattu
+892	Lasso
+893	Lasso: %d pikseliä valittu
+894	Lasso: piirrä alueen ympäri
+895	Laava
+896	Laventeli
+897	Taso
+898	Taso %d
+899	Taso 1 (mallipohja)
+900	Taso 1 · Mallipohja
+901	Taso 2 (alin)
+902	Taso 3
+903	Taso 4
+904	Yläpuolinen taso
+905	Alapuolinen taso
+906	Taso nimetty uudelleen
+907	Tasot
+908	Tasot 3+
+909	Kallista
+910	Vasen
+911	Vasen painike vaalentaa, oikea tummentaa askeleen kerrallaan. Valitun asteikon ulkopuoliset värit pysyvät ennallaan.
+912	Vasen painike: askel vaaleammaksi  ·  oikea painike: askel tummemmaksi  ·  jokainen pikseli muuttuu kerran vetoa kohden
+913	Vasen pikseli
+914	Vasemmalta → oikealle
+915	Vasen ↔ oikea
+916	Pituus
+917	Kirjaimet, numerot & merkit
+918	Vaalea
+919	Valo vasemmalla alhaalla
+920	Valo oikealla alhaalla
+921	Valo vasemmalla ylhäällä
+922	Valo oikealla ylhäällä
+923	Viiva
+924	Viiva (V)
+925	Lineaarinen
+926	Viivat
+927	Viivat & kehykset
+928	Tätä ohuempia viivoja ja alueita (ääriviivat, silmät, kiillot) ei koskaan rasteroida
+930	Lataa Koala-kuva
+931	Lataa Koala-kuva (.kla) …
+932	Lataa valokuva (320×200) …
+933	Lataa valokuva …
+934	Lataa sivellin
+935	Lataa sivellin …
+936	Lataa valokuva …
+937	Lataa mallipohja (PNG/BMP)
+938	Lataa mallipohja …
+939	Ladattu:
+940	Ladattu:
+941	Lukitse kaikki paitsi tausta
+942	Pitkä varjo
+943	Pitkä varjo (3D)
+944	Pienet kirjaimet
+945	Pienet kirjaimet -merkistö
+946	Pieni merkistö
+948	PEILATTU NÄKYMÄ
+949	Taikasauva
+950	Taikasauva: %d pikseliä väriä %s valittu
+951	Taikasauva: napsauta yksiväristä aluetta (Vaihto: kaikki sen värin pikselit)
+952	Suurennuslasi
+953	Suurennuslasi (toinen näkymä)
+954	Tee alue ja merkitse sitten oikean puolen työkaluilla alue, jonka pitää liikkua.
+955	Tee animaatio
+956	Kartta:
+957	Merkitse kokonaisia 4 × 8 -soluja · Alt poistaa
+958	Maski
+959	Maskisivellin
+960	Merkkejä enintään
+961	Yhdistä taso alas
+962	Yhdistä aktiivinen taso alla olevaan tasoon
+963	Yhdistä ↓
+964	Minttu
+965	Peilaa:
+966	Peilaa vasen/oikea (M)
+967	Peilaa vasen/oikea maalatessa
+968	Peilaa ↔ (X)
+969	Peilaa ↕ (Y)
+970	Peilattu näkymä
+971	Peilattu näkymä – itse kuvaa ei muuteta (Vaihto+M palauttaa)
+972	Sekoitusleveys
+973	Sekoita väriin 2
+974	Sekoittaa kaksi parasta palettiväriä kuvioksi
+975	Tila
+976	Tila: %s  ·  paperin väri: %s  ·  paletti: %s
+977	Mono pehmeä
+978	Enemmän merkkejä kuin sallittu (%d > %d): samankaltaiset merkit yhdistettiin.
+979	Lisää ohjeessa
+980	Yleisin väri
+981	Hiiren rulla: lisää spritejä
+982	Siirrä ruutua vasemmalle
+983	Siirrä ruutua oikealle
+984	Siirrä taso alas
+985	Siirrä taso ylös
+986	Siirrä vasemmalle
+987	Siirrä oikealle
+988	Siirrä aktiivinen taso alas
+989	Siirrä aktiivinen taso ylös
+990	Liikuta hiirtä kuvan päällä
+991	Siirrä →
+992	Siirtää pikselit vapaisiin väripaikkoihin – kuva näyttää samalta
+996	Multicolor 1 ja 2 (jaettu)
+997	Multicolor 1:stä, 2:sta ja merkkiväristä (0–7) tulee yleisimmät värit
+1001	Multicolor-merkistö
+1002	Multicolor-kuva
+1003	Multicolor-pikselit ovat kaksi kertaa niin leveitä kuin korkeita
+1004	Multicolor-säännöt
+1005	Multicolor: %d×%d pikseliä · hires: %d×%d
+1006	Omat siveltimet
+1007	Omat siveltimet …
+1008	Omat siveltimet: tallentamasi siveltimet
+1009	Oma kuvio:
+1010	Oma tyyli
+1012	Nimi
+1013	Tyylin nimi
+1014	Kapea
+1015	Navigaattori
+1016	Naapurit
+1018	Neonpinkki
+1019	Neonkeltainen
+1020	Uusi
+1021	Uusi (tyhjä näyttö)
+1022	Uusi merkistö
+1023	Uusi tyhjä ruutu
+1024	Uusi ruutu (kopio tästä)
+1025	Uusi taso
+1026	Uusi taso – se on nyt aktiivinen taso
+1027	Uusi kuvio …
+1028	Uusi kuva – valitse tila
+1029	Uusi kuva:
+1030	Uusi projekti piirto-ohjelman kuvasta
+1031	Uusi alue
+1032	Uusi alue esiasetuksesta
+1033	Uusi sprite-pankki
+1034	Uusi …
+1035	Seuraava merkki oikealle (+1) ja alle (+16) ruudukossa
+1036	Seuraava väri
+1037	Seuraava ruutu
+1038	Seuraava ruutu (Page Down)
+1039	Seuraava sprite
+1040	Yötaivas
+1041	Ei automaattista kontrastia
+1042	Ei vielä siveltimiä – tallenna siveltimiä kohdasta Siveltimet → Tallenna sivellin …
+1043	Ei ristiriitoja ✓
+1044	Ei omaa sivellintä – tee ensin sellainen valinnasta
+1045	Ei rasterointia, YUV, paras vastaavuus, automaattinen kontrasti – tasaiset alueet, hyvä grafiikalle ja logoille
+1046	Ei kirjaimia
+1047	Ei tilaa: tämä on sprite 63, viimeinen.
+1048	Ei valintaa eikä omaa sivellintä aktiivisena
+1049	Kohina
+1050	Ei mitään
+1051	Normaali näkymä
+1052	Ei tallennettu – kuvassa on vapaita tasoja
+1053	Huom: C64-solussa voi olla vain 3 väriä sekä taustaväri. 4 tai 5 värin liukuvärit toimivat parhaiten leveillä värijuovilla – kapeat liukuvärit tai rasteroidut siirtymät voivat aiheuttaa väriristiriitoja (silloin ristiriitatila ratkaisee). Taustaväriä ei lasketa.
+1054	Ei kopioitavaa –
+1055	Ei uudelleen tehtävää
+1056	Ei vaihdettavaa:
+1057	Ei kumottavaa
+1058	Nyt
+1059	Määrä
+1061	Valtameri
+1062	Pois
+1063	Pois: vain A:sta tulee B.  Päällä: A:sta tulee B ja B:stä A.
+1064	Siirtymä solusaraketta kohden (juoksuvalo vasemmalta oikealle)
+1065	Siirtymä soluriviä kohden: ketju alkaa joka rivillä askelta myöhemmin (aallot, putoava vesi)
+1066	Siirtymät
+1067	Vanhin
+1068	Päällä
+1069	Päällä: täytön, sisäviivan ja ääriviivojen väli maalataan taustavärillä. Pois: se jää läpinäkyväksi.
+1070	Yksi solu = 4 × 8 multicolor-pikseliä = 8 × 8 näyttöpikseliä.
+1071	Yksi täysi kierros
+1072	Sipulinkuori
+1073	Vain %d / %d mahtuu (enint. %d spriteä)
+1074	Sekoita vain väripareja, joita C64-taiteilijat sekoittavat (mitattu 16 kuvasta). Korkeampi = tiukempi, useampi raja pysyy terävänä. 0 = mikä tahansa pari.
+1075	Vain editoriin
+1076	Peittävyys
+1077	Avaa
+1078	Avaa PETSCII (Petmate-tiedosto)
+1079	Avaa merkistö
+1080	Avaa värikiertoprojekti
+1081	Avaa kuva
+1082	Avaa projekti (.d64cc) …
+1083	Avaa projekti …
+1084	Avaa spritet
+1085	Avaa sprite-editori …
+1086	Avaa … (.c64font, .bin, .64c)
+1087	Avaa … (.c64sprites)
+1088	Avaa … (.petmate)
+1089	Avaa … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
+1090	Avattu:
+1091	Vastakkainen
+1093	Asetukset
+1094	Merkkien järjestys
+1095	Alkuperäinen
+1096	Alkuperäinen kuva
+1097	Muut C64-muodot (OCP, AMI, DRZ, GG, HED, JJ …) …
+1098	Ääriviiva
+1099	Ääriviiva 1
+1100	Ääriviiva 2
+1101	Ääriviiva värillä 1 (
+1102	Ääriviiva poistettu siveltimestä
+1103	Ääriviivan muoto
+1104	Ääriviivaa sivellin (väri 1)
+1105	Ääriviiva välillä
+1106	Peitto
+1107	Peittosprite
+1108	Peittosprite (O)
+1110	PETSCII-editori
+1111	PETSCII-editorin ohje
+1112	PETSCII-editori …
+1114	PNG 1280×800 (4× suurempi) …
+1115	PNG 160×200 (alkuperäiset pikselit) …
+1117	PNG 384×272 reunalla …
+1118	PNG 640×400 (2× suurempi) …
+1119	PNG-sivellin (*.png)
+1120	PNG-kuva (*.png)
+1121	PNG-kuva 320×200 (*.png)
+1122	PNG kaikista 256 merkistä …
+1123	PNG-arkki kaikista spriteistä …
+1124	PNG reunalla (384 × 272) …
+1126	Pakkaa kuvadata (CCPack)
+1127	Sivu %d (J palaa takaisin)
+1128	Sivu 2
+1129	Page Up/Down vierittää · Backspace = takaisin · Esc sulkee
+1130	Maalaustilat
+1131	Maalaustilat (sapluuna, kiertopiirto …) …
+1132	Maalaustilat …
+1133	Maalaa kohteeseen
+1134	Maalaa solujen yli vaihtaaksesi niiden värit  ·  oikea painike = toisin päin  ·  mikä tahansa työkalu tai Esc lopettaa
+1135	Maalaa solujen yli siveltimellä: jokaisessa koskettamassasi solussa ensimmäinen väri korvataan toisella.
+1136	Maalaa liian moniväristen solujen yli: eniten käytetyt värit säilyvät, muista tulee niistä lähin
+1137	Maalaa solujen yli. Jokainen koskettamasi solu muuttuu kerran vetoa kohden. Oikea painike: toisin päin.
+1138	Maalaa väriraja-alueiden yli rasteroidaksesi ne  ·  tyyli ja pehmeys sivupaneelissa  ·  Ctrl = suora viiva
+1139	Maalaa maski · Alt poistaa

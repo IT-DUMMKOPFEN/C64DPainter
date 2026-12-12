@@ -1,0 +1,639 @@
+1140	Måla med kvartsblock: varje cell är 2 × 2 block, rätt tecken väljs; höger knapp suddar (8)
+1141	Måla med den här spriten i bilden (hires-sprites bara i hires-bilder)
+1142	Målar på
+1143	Paletter
+1144	Panorera
+1145	Panorera vyn (håll ned mellanslag)
+1146	Papper (tomma pixlar)
+1147	Pappersfärg (tomma pixlar)
+1148	Klistra in
+1149	Klistra in sprite
+1150	Inklistrad – dra för att placera, Enter verkställer
+1151	Pastellblå
+1152	Mönstereditor
+1153	Mönstermapp …
+1154	Mönstermapp:
+1155	Mönster sparat:
+1156	Mönstret förskjuter ljusstyrkan (50 % = Retropixels)
+1157	Mönster:
+1158	Mönster
+1159	Paus
+1160	Persika
+1161	Penna
+1162	Penna: vänster: vald färg (0–3), höger: bakgrund, Skift: rak linje
+1163	Per cellkolumn
+1164	Per cellrad
+1165	Perspektiv (handtag)
+1166	Perspektivgolv
+1167	Perspektivhandtag
+1168	Perspektivskugga
+1169	Perspektivvägg
+1171	Petmate-fil (*.petmate)
+1174	Plocka upp en pensel först
+1175	Bild
+1176	Bild kopierad till sida %d
+1177	Bilddata
+1178	Bild för teckenuppsättningen (320 × 200)
+1179	Bild gjord av tecken (.asm, data, .prg) …
+1180	Bild av tecknen: Art Studio / Koala …
+1181	Bild av tecknen: PNG (320 × 200) …
+1182	Bild till teckenuppsättning + karta
+1183	Bild → tecken
+1184	Bild → tecken + karta …
+1185	Bild → tecken …
+1186	Bilder
+1187	Bilder och data sparas i den här mappen. Dialogerna för att spara och öppna börjar här, och F2 sparar en numrerad PNG-bild i den.
+1189	Pixeltypsnitt (TrueType)
+1190	Pixelrutnät (från zoom 4×)
+1191	Pixelstorlek
+1192	Pixelperfekt
+1193	Pixelperfekt frihand
+1194	Pixelperfekta linjer (pensel på 1 pixel, inga dubbla hörn)
+1195	Pixlar: auto
+1196	Plats %d: klicka på en sprite i listan ovan.
+1197	Platser
+1198	Enkel
+1199	Spela upp
+1200	Spela upp / paus (mellanslag)
+1201	Spela upp animationen
+1202	Spela upp animationen (mellanslag)
+1203	Välj två olika färger.
+1204	Plus
+1205	Position och rutnät
+1206	Förinställning
+1207	Förinställningar – klicka på en förhandsvisning
+1208	Förinställningar:
+1209	Förhandsvisning
+1210	Föregående färg
+1211	Föregående bildruta
+1212	Föregående bildruta (Page Up)
+1213	Föregående sprite
+1214	Projekt laddat:
+1215	Projekt sparat: %s (%d byte, alla lager)
+1216	Proportionell (ta bort tomma kolumner)
+1217	Skydda andra lager vid krockar
+1218	Lila
+1219	Lila natt
+1220	Lägg tillbaka bilden i ritprogrammet
+1221	Lägg bilden i ritprogrammet
+1222	Q / E: föregående / nästa
+1223	Fjärdedelar
+1224	Snabbspara PNG (numrerad)
+1225	Snabbsparning misslyckades:\n
+1226	Skala
+1227	Slumpfrö
+1228	Rastertid (uppmätt): max %.1f linjer = %.1f %% CPU · vila %.1f linjer
+1229	Rå teckenuppsättning (*.bin)
+1230	Rå teckenuppsättning (.bin, 2048 byte) …
+1231	Rådata (.bin, 64 byte per sprite) …
+1232	Rådata + ACME-include
+1233	Rådata + ACME-källa (.bin, .asm) …
+1234	Rådata + ACME-källa …
+1235	Rå sprite-data (*.bin)
+1236	Strålar
+1237	Senaste filer
+1238	Rekommenderas
+1239	Återställning
+1240	Rektangel
+1241	Rektangel (R) / fylld (Skift+R)
+1242	Röd
+1243	Gör om
+1244	Gör om (Ctrl+Y)
+1245	Gör om (Skift+U, Ctrl+Y)
+1246	Reducera varje cell till de färger som C64 tillåter (de mest använda blir kvar)
+1247	Referens-ROM
+1248	Område
+1249	Område på / av
+1250	Områden
+1251	Områden  %d / %d
+1252	Ladda om
+1253	Ta bort
+1254	Ta bort konturen
+1255	Tar bort små öar och nästan tomma celler
+1256	Byt namn på lager
+1257	Byt namn på lager …
+1258	Byt namn på område
+1259	Byt namn …
+1260	Nytt namn:
+1261	Reparera
+1262	Reparera alla celler
+1263	Reparera konflikter (bilden förblir densamma)
+1264	Ersätt ovanligaste cellfärg
+1265	Ersätt ovanligaste färg
+1266	Ersätt den här färgen:
+1267	Ersätter en färg med en annan i varje cell i bilden.
+1268	Återställ
+1269	Återställ justeringar
+1270	Återställ transformation
+1271	Återställa de osparade bilderna?\n\n
+1272	Bilderna från förra sessionen har återställts – spara dem nu
+1273	Resultat
+1274	Retropixels-stil
+1275	Vänd
+1276	Vänd färgerna
+1277	Höger
+1278	Höger +64, nedanför +128 (klassiska 2×2-typsnitt)
+1279	Höger pixel
+1280	Ringar
+1281	Ringar 16
+1282	Rotera
+1283	Rotera 90°
+1284	Rotera 90° (Z)
+1285	Rotera 90° medurs
+1286	Rotera 90° medurs (T, kvadratiska hires-plattor)
+1287	Rotera 90° moturs
+1288	Rotera sprite
+1289	Rotera …
+1290	Rotera … (valfri vinkel, även som animation)
+1291	Rotera … (valfri vinkel, även som animation) – Skift+R
+1292	Rotera ↻
+1293	Rotera −90° (Skift+Z)
+1294	Rotera, skala, skeva och perspektiv
+1295	Rotera, skala, skeva, perspektiv …
+1296	Roterad 90°
+1297	Roterad −90°
+1298	Rund
+1299	Runda penslar på skärmen (korrigerar 2:1)
+1300	Rund på skärmen (2:1)
+1301	Rader
+1302	Rost
+1303	Sand/Sten
+1304	Mättnad
+1305	Spara
+1306	Spara (ersätt)
+1307	Spara PETSCII (Petmate-fil)
+1308	Spara som
+1309	Spara som ny
+1310	Spara som …
+1311	Spara pensel
+1312	Spara pensel …
+1313	Spara teckenuppsättning
+1314	Spara färgcyklingsprojekt
+1315	Spara konverterad
+1316	Spara projekt (.d64cc) …
+1317	Spara projekt …
+1318	Spara sprites
+1319	Spara stil
+1320	Spara stil …
+1321	Spara …
+1322	Spara … (.petmate)
+1323	Sparad:
+1324	Sparade %s.asm och %d .bin-filer
+1325	Sparade %s.asm, %s och %s.prg (%d tecken)
+1326	Sparade %s.asm, %s_data.asm och %s.prg
+1327	Sparad konverterad: %s (alla lager sammanfogade, fria lager anpassade till färgreglerna)
+1328	Sparad:
+1329	Sparad: %s (%d byte)
+1330	Sparad: %s (%d byte) – bara PAL, experimentell
+1331	Sparningen misslyckades:\n
+1332	Sparningen av penseln misslyckades:\n
+1333	Sparningen av mönstret misslyckades:\n
+1334	Fjäll
+1335	Avsökningslinjer
+1337	Skärm-RAM bitar 0–3
+1338	Skärm-RAM bitar 4–7
+1339	Hav
+1340	Markera
+1341	Markera (B)
+1342	Markera allt
+1343	Markera allt (Ctrl+A)
+1344	Markera alla tecken
+1345	Markera ett område först
+1346	Markera ett område först (markeringsverktyg, B)
+1347	Markera ett tecken
+1348	Markeringsverktyg
+1349	Markering
+1350	Markering verkställd
+1351	Markering som pensel
+1352	Markering som mönster …
+1353	Markering:
+1354	Slingrande avsökning (färre strimmor)
+1355	Inställningar
+1356	Skugga
+1357	Skugga (Skift+W): vänster = ljusare, höger = mörkare
+1358	Skugga
+1359	Form
+1360	Andel
+1361	Andel av den mörkare färgen: 1 = 25 %, 2 = 50 %, 3 = 75 %. Måla igen för att mörka mer.
+1362	Skarp
+1363	Skeva ↔
+1364	Skeva ↕
+1365	Skifta ned
+1366	Skifta åt vänster
+1367	Skifta åt höger
+1368	Skifta skärmen nedåt
+1369	Skifta skärmen åt vänster
+1370	Skifta skärmen åt höger
+1371	Skifta skärmen uppåt
+1372	Skifta upp
+1373	Skifta ←
+1374	Skifta ↑
+1375	Skifta →
+1376	Skifta ↓
+1380	Skift+Enter: ny rad  ·  Enter: använd som pensel
+1389	Visa
+1390	Visa / dölj
+1391	Visa ram ($D020)
+1392	Visa rutnät (G)
+1393	Visa mall
+1394	Visa konflikterna
+1395	Visa konflikterna (röda celler)
+1396	Visa maskerna
+1397	Visa spritarna på duken
+1398	Visar penselns celler på cellrutnätet; röd: för många färger för en cell
+1399	Sidoram stängd (spritarna behålls i projektet)
+1400	Sidoram öppen (experimentell): måla till vänster och höger om bilden – 10 sprites per sida
+1401	Sidoramssprites
+1402	Sidoramssprites (experimentell)
+1403	Sidoramssprites rensade
+1404	Sidoramssprites fungerar bara i multicolor-bilder.
+1405	Sidopanel
+1407	Liknande
+1408	Sinusränder
+1409	Enkelklick:
+1410	Storlek
+1411	Storlek (skärmpixlar)
+1412	Storlek och pixelpar
+1413	Storlekar i skärmpixlar (320×200). En multicolor-pixel är
+1414	Hud
+1415	Skiffer
+1416	Smeta
+1417	Smeta (Skift+S)
+1418	Mjuk
+1419	Fäst mot celler
+1420	Fäst mot rutnät
+1421	Fäst mot cellrutnätet vid placering
+1422	Fäst mot celler: %d pixlar tillagda, %d borttagna
+1423	Mjuk skugga
+1424	Heltäckande
+1425	Sorterad efter form (Petmate)
+1426	Källa:
+1427	Källa: %d × %d pixlar
+1428	Källor & tack
+1430	Avstånd
+1431	Glesa vågräta linjer
+1432	Glesa lodräta linjer
+1433	Hastighet
+1434	Dela
+1435	Fläck
+1436	Sprayradie
+1440	Sprite %d som pensel – klicka för att placera den
+1441	Sprite %d av %d   ·   %s   ·   Zoom %d×
+1442	Sprite %d roterad %d° %s
+1443	Sprite 24×21 (multicolor 12×21)
+1444	Sprite-färg
+1445	Sprite-editor
+1446	Hjälp för sprite-editorn
+1447	Sprite-editor …
+1448	Sprite-format
+1449	Sprite-rutnät (24×21)
+1450	Sprite-grupp
+1451	Sprite-grupp 2 × 2 från aktuell sprite
+1452	Sprite-multicolor %d: %s
+1455	Sprites %d … i ordning
+1456	Sprites & typsnitt
+1457	Sprites över bilden
+1458	Sprites över bilden …
+1459	Kvadrat
+1460	Kvadrat (N) / fylld (Skift+N)
+1461	Trappor
+1462	Standard-PETSCII
+1463	Standardpensel
+1464	Stjärna
+1465	Stjärna (L) / fylld (Skift+L)
+1466	Stjärnor
+1467	Start X
+1468	Start Y
+1469	Startpensel
+1470	Startförskjutning
+1471	Börja med:
+1472	Stål
+1473	Stålblå
+1474	Schablon
+1475	Schablon (låsta färger)
+1476	Schablon på: låsta färger målas inte över
+1477	Steg %d
+1478	Steg 1 (sprite %d)
+1479	Steg
+1480	Steg (3, 4 eller 5 färger)
+1481	Punktering
+1482	Stoppa
+1483	Räta ut
+1484	Strimmor (slumpmässig förskjutning per kolumn)
+1485	Styrka
+1486	Sträck
+1487	Sträck varje färgkanal från dess mörkaste till dess ljusaste värde (som Retropixels) – bäst för matta foton
+1488	Sträck bara ljusstyrkan – färgerna behåller sin nyans
+1489	Ränder
+1491	Nitar
+1492	Stil
+1493	Stilens skala
+1494	Solnedgång
+1495	Byt
+1496	Byt färg i celler (pensel)
+1497	Byt färg i celler (pensel) …
+1498	Byt färg i bilden
+1499	Byt färg i bilden …
+1500	Byt sida (reservsida)
+1501	Bytte %s%s%s: %d pixlar i %d celler
+1502	Slå först på de övre lagren (reglaget bredvid "Lager")
+1503	Slå på eller av lagren ovanför lager 2
+1504	Symmetri
+1505	Symmetri (måla speglat)
+1506	Symmetri av
+1507	Symmetri på/av (Skift+X): måla speglat
+1508	Symmetri på:
+1510	Ta ritprogrammets bild (områdena blir kvar)
+1511	Mål
+1512	Mall
+1513	Mall laddad:
+1514	Mall på/av (T) · högerklick: ladda
+1515	Mallen syns bara genom bakgrundspixlar (%00)
+1516	Testtext
+1517	Text
+1518	Textpensel – klicka för att placera den  ·  X / Y speglar, H / Skift+H storlek
+1519	Text …
+1520	Text: skriv text i multicolor-pixlar som pensel
+1521	Tack alla för att ni gör ert arbete tillgängligt och låter oss använda det.
+1522	C64-typsnittet, gemener / versaler
+1523	C64-typsnittet, versaler / grafik
+1524	Dither-penseln (Skift+D) tar över stil och inställningar
+1525	PETSCII-bilden har ändrats.\n\nSpara den först?
+1526	Animationen kan inte exporteras:\n
+1527	Själva bakgrundsfärgen ($D021) ändras aldrig, men en färg kan bli bakgrund.
+1528	Penseln är nu en flytande markering – transformera den och sedan "Använd som pensel"
+1529	Penseln landar exakt som kontrollerat här
+1530	Teckenuppsättningen har ändrats.\n\nSpara den först?
+1531	Tecknen uppifrån vänster, rad för rad.
+1532	Färgen på pixeln uppe till vänster är genomskinlig.
+1533	Kolumnerna rör sig upp eller ned: en båge (handtag på övre och nedre kanten)
+1534	Hörnen på vänster och höger kant rör sig upp och ned
+1535	Hörnen på övre och nedre kanten rör sig åt vänster och höger
+1536	Dither-penseln fungerar bara i multicolor-bilder
+1537	Filen finns inte längre:\n
+1538	Den minst använda cellfärgen färgas om
+1539	Läget avgör pixlarnas storlek och färgreglerna. Du kan välja igen med Arkiv → Ny.
+1540	Den mest liknande befintliga cellfärgen målas
+1541	Kantens andra hörn rör sig åt andra hållet
+1542	Den andra sidan har ett annat grafikläge – kopiering fungerar mellan bilder i samma läge.
+1543	Paletten ändrar bara visningen och PNG-exporten – KLA/PRG förblir desamma.
+1544	Bilden har ändrats.\n\nSpara ändringarna först?
+1545	Bilden gjord av tecken: program .asm, data .asm och PRG
+1546	Färgcyklingens bild finns nu i ritprogrammet (ångra där med Ctrl+Z)
+1547	Bilderna kunde inte återställas.
+1548	Pixeln sätts inte, cellen blinkar rött
+1549	Programmet kan inte skapas:\n
+1550	Området börjar vid den här fasen (t.ex. växelvis blinkning)
+1551	Resultatet följer alltid hires-reglerna (2 färger per cell).
+1552	Resultatet följer alltid multicolor-reglerna.
+1553	Raderna rör sig åt vänster eller höger (handtag på vänster och höger kant)
+1554	Markeringen täcker hela rutnätsceller (rutnät %d × %d, Visa → Rutnätsinställningar)
+1555	Markeringen är nu penseln – färg 2 (
+1556	Spritarna kommer från sprite-editorn (Verktyg → Sprite-editor). Färger, multicolor och expandering hämtas därifrån.
+1557	Spritarna har ändrats.\n\nSpara dem först?
+1558	De tre färgerna i varje ändrad cell väljs på nytt – den mjukaste blandningen, men små detaljer kan byta färg.
+1559	De övre lagren är avslagna – använd reglaget bredvid "Lager"
+1560	Hela bilden använder bakgrundsfärgen plus samma tre färger.
+1561	Hela bilden använder bakgrunden plus samma tre färger – bra för spelgrafik
+1562	Hela bilden använder samma två färger.
+1563	Tema
+1564	Spara sedan som
+1565	Tjock diagonal
+1566	Tjocklek
+1567	Detta är ingen C64-teckenuppsättning (2048 byte, eventuellt med laddadress).
+1568	Detta är inget TrueType- / OpenType-typsnitt:\n
+1569	Den här bilden har fria lager – de följer inte C64:ans färgregler.
+1570	Platta
+1571	Plattläge (omslag)
+1572	Plattläge (omslag)
+1573	Plattläget hjälper dig att måla sömlösa mönster och bakgrunder.
+1574	Plattläge: det som går ut över en kant kommer in från den andra
+1575	Plattstorlek
+1576	Plattor
+1577	Plattor 32
+1578	Pytteliten 3×5
+1579	Tips: mindre kontrast, mindre mättnad eller färre detaljer kräver färre tecken.
+1580	Tips: den sista skalan, "Egen", är din – välj den för att välja dess färger.
+1581	Till tecken
+1582	För att spara:
+1583	Till sprite
+1584	Växla ljus / mörk
+1585	Verktyg
+1586	Topp → botten
+1587	Topp → botten, varje rad
+1588	Topp ↔ botten
+1589	Giftig
+1590	Transformation återställd
+1591	Genomskinlig
+1592	Triangel
+1593	Triangel (I) / fylld (Skift+I)
+1594	Trianglar
+1596	TrueType / OpenType (.ttf, .otf), ett typsnittsark (.png, .gif, .bmp) eller en C64-teckenuppsättning (.64c, .bin)
+1598	Vrid 180°
+1599	Gör om en bild på 320 × 200 till en teckenuppsättning plus en karta på 40 × 25 (lika tecken bara en gång)
+1600	Vrider aktuell sprite. Pixlar som lämnar
+1601	Skymningsljus
+1602	Två skärmpixlar blir en bred multicolor-pixel
+1603	Typ
+1604	Ångra
+1605	Ångra (Ctrl+Z)
+1606	Ångra (U, Ctrl+Z)
+1607	Ångrahistorik
+1608	Ångrahistorik …
+1609	Lås upp allt
+1610	Namnlös
+1611	Oanvända bitparsfärger satta till svart (bilden oförändrad)
+1612	Versaler
+1613	Uppsättning med versaler
+1614	Övre lager avslagna – deras färger räknas fortfarande för cellreglerna
+1615	Övre lager påslagna
+1616	Stor uppsättning
+1617	Använd som
+1618	Använd som pensel
+1619	Använd som pensel i bilden
+1620	Använd som teckenuppsättning
+1621	Använd typsnitt
+1622	Använd närmaste cellfärg
+1623	Använd närmaste färg
+1624	Använd markering som pensel
+1625	Använd inställningar för penseln
+1626	Använd multicolor-bilden
+1627	Använd förinställningen
+1628	Använd mallen
+1629	Använd de övre lagren (3+)
+1630	Version
+1631	Lodrät
+1632	Lodräta linjer
+1633	Lodrät förskjutning
+1634	Visa
+1635	W A S D: flytta i tecknen
+1636	Stav
+1637	Varning: bilden behöver %d tecken – en teckenuppsättning har bara 256. Liknande tecken slogs ihop.
+1638	Vågor
+1639	Väv
+1640	Väv 16
+1641	Välkommen till
+1642	Välkommen – i vilket läge vill du måla?
+1643	När en cell är full (2 färger):
+1644	När en cell är full (4 färger):
+1645	När en cell är full får bara färger från det aktiva lagret ersättas – de andra lagren förblir som de är
+1646	Där två områden med liknande färger möts ritas en stegvis övergång (25 % · 50 %) med två färger i den valda stilen. Plana ytor, konturer, små detaljer och siluetter förblir skarpa. Stilarna har rekonstruerats från handpixlade C64-bilder; resultatet följer alltid multicolor-reglerna.
+1647	Hela bilden
+1648	Breda kolumner
+1649	Bred diagonal /
+1650	Bred diagonal \\
+1651	Breda pixlar
+1652	Breda ränder
+1653	Bred: varje typsnittspixel blir en bred multicolor-pixel. Jämn: typsnittet behåller sin form (halva bredden; bäst med storlekarna 2×, 4×, 6×). Auto: bred för små typsnitt, multicolor-versionen för stora.
+1654	Bredd
+1656	Windows 11 (Windows 10 kan krascha) · macOS (Apple silicon och Intel) · Linux
+1657	Windows-bitmapp (*.bmp)
+1658	Trä
+1659	Arbetsmapp
+1660	Arbetsmapp …
+1661	Arbetsmapp:
+1662	Skriver sprites %d–%d (%d° … %d°)
+1663	X %2d  Y %2d   sprite-pixel %d, %d   %s
+1664	X %3d  Y %3d   Cell %2d,%2d   %%%02b  %s
+1665	X %3d  Y %3d   Cell %2d,%2d   %s
+1666	Gul/Brun
+1667	Ja: återställ  ·  Nej: kassera dem
+1668	Dina typsnitt
+1669	Din bild och dess lager förblir som de är.
+1670	Sicksack
+1671	Stor sicksack
+1672	Zooma in
+1673	Zooma in (>) · mushjul
+1674	Zooma ut
+1675	Zooma ut (<) · högerklick: anpassa
+1679	aktiv ·
+1680	alla 16 färger överallt
+1682	nedifrån och upp
+1685	kan inte läsa %s: %v
+1686	cellreglerna gäller även för resultatet.
+1687	färg-RAM
+1690	kolumn %d, rad %d
+1708	skadad projektfil (lager %d)
+1709	skadad projektfil (sidoram)
+1710	skadad projektfil: %v
+1711	mörk → ljus → mörk
+1712	dra en fylld låda
+1713	dra en linje
+1714	dra en rektangel
+1715	dra: markera
+1716	tom bild
+1717	tom – klicka på färgerna nedan
+1718	fyll ett område
+1727	typsnittsark, %d × %d
+1728	för ritning; cellerna reduceras till
+1729	bildruta %d har ett annat grafikläge
+1730	fritt val per cell
+1731	nedifrån vänster
+1732	nedifrån höger
+1733	från markeringen
+1734	uppifrån vänster
+1735	uppifrån höger
+1738	behåller sina vanligaste färger; andra pixlar får den närmaste av dem.
+1739	vänster knapp: färg, höger knapp: genomskinlig, Skift: rak linje
+1740	vänster till höger
+1741	vänster: sätt (på en satt pixel: rensa), höger: rensa, Skift: rak linje
+1742	ljus → mörk → ljus
+1743	som bakgrunden
+1744	gemener
+1753	ingen animerad färg i området
+1754	inga färger / steg
+1755	inget C64 DPainter-projekt
+1756	inget C64 DPainter-projekt: %v
+1757	inget överskrivet
+1773	området är tomt
+1774	borttagen (ROM-jämförelse)
+1775	höger till vänster
+1777	körs på C64 – mellanslag återställer
+1778	skärm hög
+1779	skärm låg
+1789	avslagen
+1790	textfärg
+1791	området 24 × 21, skärs bort.
+1792	C64-typsnittet (gemener)
+1793	C64-typsnittet (versaler)
+1794	penseln är för stor (högst 320 × 200 pixlar)
+1795	typsnittseditorns teckenuppsättning
+1796	typsnittseditorn har ingen teckenuppsättning
+1797	multicolor-bilden
+1798	samma för hela bilden
+1799	det här projektet sparades av en nyare version av %s
+1800	uppifrån och ned
+1801	okänt typsnitt
+1802	okänd typsnittstyp
+1803	versaler
+1804	med gemener
+1805	med den här färgen:
+1806	x %3d y %3d  cell %d,%d  %s (%s)
+1812	• Färgkarta: 1000 byte för $D800
+1813	• Färger: $D021
+1814	• Färger: $D021, $D022, $D023
+1815	• Typsnitt: %d tecken, %d byte (%s)
+1816	• Karta: 40 × 25 skärmkoder, 1000 byte
+1817	← Tillbaka
+1818	← Flytta
+1819	↑ Upp
+1820	↓ Ned
+1821	↔ Topp / botten
+1822	↕ Vänster / höger
+1823	↺  Moturs
+1824	↻  Medurs
+2000	Svart
+2001	Vit
+2002	Cyan
+2003	Gul
+2004	Orange
+2005	Brun
+2006	Ljusröd
+2007	Mörkgrå
+2008	Grå
+2009	Ljusgrön
+2010	Ljusblå
+2011	Ljusgrå
+2012	Hires fri
+2013	Den vanligaste tekniken i alla analyserade bilder: 25 % = schackprickar på varannan rad, 50 % = varannan rad.
+2014	Växlande linjer med spridda prickar – fina, lugna övertoningar som i porträtt och blanka föremål.
+2015	Det klassiska schackbrädet: 25 % = spridda prickar, 50 % = schackbräde. Mjukt och jämnt, bra för hud och moln.
+2016	Linjer som vidgas till ränder, alltid parallellt med gränsen (lodrätt vid lodräta gränser) – grafiskt, affischlikt.
+2017	Skuggar genom att mörka: varje färg dithras med en mörkare färg som redan finns i 4×8-cellen (eller ryms i en ledig plats). Auto-dithering mörkar ytor mot mörkare grannar; penseln mörkar det du målar över.
+2018	Behåll
+2019	Välj igen
+2020	Klusterprick
+2021	Linjemönster
+2026	Yliluoma (2 färger)
+2027	Cellmönster
+2028	Blink
+2029	Puls
+2030	Flimmer då och då
+2031	På / av (svart)
+2032	Löpljus
+2033	Dubbelblixt
+2034	Växelvis
+2035	Hjärtslag
+2036	Stroboskop
+2037	Tona in och ut
+2038	Trafikljus
+2039	Neonrör
+2040	Gnistrande
+2041	Vatten
+2042	Vattenfall
+2043	Vatten (mjukt)
+2044	Ocean (djup)
+2045	Regn
+2046	Glöd
+2047	Lägereld
+2048	Rost / höst
+2049	Guldglans
+2050	Norrsken
+2051	Grönt sken
+2052	Regnbåge
+2053	Plasma
+2054	Disco
+2055	Giftig / syra
+2056	Gråskala
+2057	Rök
+2058	Färgglad

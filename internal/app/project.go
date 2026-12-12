@@ -48,6 +48,8 @@ type projectFile struct {
 	Layers     []projectLayer   `json:"layers"`
 	Template   *projectTemplate `json:"template,omitempty"`
 	Side       *projectSide     `json:"sideBorder,omitempty"`
+	Anim       *projectAnim     `json:"animation,omitempty"`
+	Overlay    *projectOverlay  `json:"spriteOverlay,omitempty"`
 }
 
 // projectSide: the sprites in the opened side border (multicolor only).
@@ -111,6 +113,14 @@ func (a *App) encodeProjectOf(p *c64.Picture) ([]byte, error) {
 		}
 		f.Template = &projectTemplate{Name: a.tpl.name, PNG: buf.Bytes(), Visible: a.tpl.visible,
 			Opacity: a.tpl.opacity, Below: a.tpl.under, Fit: int(a.tpl.fit)}
+	}
+	if p == a.pic && !a.noAnim {
+		an, err := a.encodeAnim()
+		if err != nil {
+			return nil, err
+		}
+		f.Anim = an
+		f.Overlay = a.encodeOverlay()
 	}
 	js, err := json.Marshal(f)
 	if err != nil {
@@ -228,6 +238,9 @@ func (a *App) loadProject(data []byte, path string) bool {
 	}
 	a.pushUndo(a.pic.Clone())
 	a.pic.CopyFrom(p)
+	an, ov := readExtras(data)
+	a.loadAnim(an)
+	a.loadOverlay(ov)
 	a.ditherRes = nil
 	// layers 3 + 4 are switched on when the project uses them
 	a.extraLayers = usesExtraLayers(p)

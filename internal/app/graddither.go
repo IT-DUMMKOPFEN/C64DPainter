@@ -32,7 +32,7 @@ var gradMethods = []gradMethod{
 	{name: "Bayer 8×8", ordered: func(x, y int) float64 { return c64.Threshold(c64.DitherBayer8, x, y) }},
 	{name: "Blue noise", ordered: func(x, y int) float64 { return c64.Threshold(c64.DitherBlueNoise, x, y) }},
 	{name: "Lines", ordered: func(x, y int) float64 { return c64.Threshold(c64.DitherLines, x, y) }},
-	{name: "Cluster dots", ordered: func(x, y int) float64 { return c64.Threshold(c64.DitherCluster, x, y) }},
+	{name: "Cluster dots", ordered: func(x, y int) float64 { return c64.ThresholdFor(c64.DitherCluster, x, y, asp == 2) }},
 	{name: "Artist", ordered: func(x, y int) float64 { return c64.StyleThreshold(c64.StyleArtist, x, y) }},
 	{name: "Scanlines", ordered: func(x, y int) float64 { return c64.StyleThreshold(c64.StyleScanlines, x, y) }},
 	{name: "Checker", ordered: func(x, y int) float64 { return c64.StyleThreshold(c64.StyleChecker, x, y) }},

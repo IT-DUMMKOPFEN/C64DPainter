@@ -1,0 +1,17 @@
+Raster bar gradients and patterns
+=================================
+
+The colour gradients (Grey, Red, Blue, Gold, Grey 2, Gold 2, Green 2,
+Blue 2, Grey 3, Multicolour red/blue/green/purple) and the bar patterns
+(simple split, scaled split, dithering x2/x3/x4, full stacked, half
+stacked) of the C64 Intro Generator follow the article
+
+  Daniel Krajzewicz: "Stretching the c64 Palette"
+  Dilettante Habits, 14.08.2017
+  https://www.krajzewicz.de/blog/stretching-the-c64-palette.php
+
+The article is licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+The colour sequences were read from the figures of the article and the
+patterns were re-implemented in Go (internal/intro/gradients.go).

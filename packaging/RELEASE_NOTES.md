@@ -1,14 +1,17 @@
 C64 DPainter – a paint program for C64 bitmap pictures (multicolor, hires and hires free). Created by IT-Dummköpfen · Free for private use. All changes are in `CHANGELOG.txt`.
 
+**New in 1.3:** the **intro generator** (Tools → Intro generator …): logo, stable raster bars (with gradients after Daniel Krajzewicz, "Stretching the c64 Palette", CC BY 4.0), scroll text with speed codes and SID music, saved as a C64 program or ACME source.
+
 ## Which file?
 
 | File | System |
 |---|---|
-| `C64DPainter.exe` | Windows 11 (64 bit) |
+| `C64DPainter-Windows.zip` | Windows 11 (64 bit): unpack and start C64DPainter.exe |
 | `C64DPainter-macOS-Silicon.zip` | macOS 11 or newer, Macs with Apple silicon (M chips) |
 | `C64DPainter-macOS-Intel.zip` | macOS 11 or newer, Macs with an Intel processor |
 | `c64dpainter-linux-x86_64.tar.gz` | Linux on PCs (64 bit) |
 | `c64dpainter-linux-arm64.tar.gz` | Linux on ARM (e.g. Raspberry Pi 4/5, 64-bit system) |
+| `C64IntroGenerator-macOS-Silicon.zip` | The intro generator as a program of its own (macOS, Apple silicon); it is also in C64 DPainter under **Tools → Intro generator …** |
 
 ## First start
 

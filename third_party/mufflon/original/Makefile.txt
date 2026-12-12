@@ -1,0 +1,25 @@
+CC=gcc
+
+COPT= -O3 -ffast-math $(CFLAGS) -Wall -W -fopenmp
+CLIBS= -lm
+#COPT=-lm -pg -g3
+prefix = /usr/local
+exec_prefix = $(prefix)
+bindir=$(exec_prefix)/bin
+
+.PHONY: clean
+
+all : mufflon3
+
+mufflon3: mufflon3.c mufflon3.h
+	$(CC) -o $@ $(COPT) $< $(CLIBS)
+
+clean:
+	rm -f mufflon3
+	rm -f *~
+
+install: mufflon3
+	$(INSTALL) cp mufflon3 $(bindir)
+    
+tar:
+	- tar -zcvf mufflon3.tar.gz mufflon3.h mufflon3.c Makefile

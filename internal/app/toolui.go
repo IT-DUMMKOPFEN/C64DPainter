@@ -14,66 +14,6 @@ import (
 
 // --- Shared parts of the full-window tools (PETSCII, sprite and font editor) ---
 
-const toolTopH, toolLeftW, toolRightW, toolStatusH = 38, 190, 300, 24
-
-// toolButton is a button of the top bar; an empty id adds a gap.
-type toolButton struct {
-	id, label, tip string
-	f              func()
-}
-
-// toolTopBar draws the top bar with the title, the buttons and the close button.
-func (a *App) toolTopBar(title string, btns []toolButton, closeID, closeLabel string, close func()) {
-	u := &a.ui
-	m := a.img
-	th := a.th
-	h := toolTopH
-	m.Fill(gfx.Rect{X: 0, Y: 0, W: a.W, H: h}, th.MenuBar)
-	m.HLine(0, a.W-1, h-1, th.Border)
-	m.Text(font.UIB, 10, (h-font.UIB.Height)/2, title, th.MenuText)
-	x := font.UIB.Width(title) + 30
-	for _, b := range btns {
-		if b.id == "" {
-			x += 8
-			continue
-		}
-		w := font.UI.Width(b.label) + 18
-		br := gfx.Rect{X: x, Y: 6, W: w, H: h - 12}
-		if u.Button(b.id, br, b.label) {
-			a.later(b.f)
-		}
-		u.Tip(b.id, br, b.tip)
-		x += w + 4
-	}
-	cw := font.UI.Width(closeLabel) + 24
-	cr := gfx.Rect{X: a.W - cw - 10, Y: 6, W: cw, H: h - 12}
-	if u.ButtonEx(closeID, cr, closeLabel, true, true) {
-		a.later(close)
-	}
-}
-
-// toolStatus draws the status line.
-func (a *App) toolStatus(left, right string) {
-	m := a.img
-	th := a.th
-	sr := gfx.Rect{X: 0, Y: a.H - toolStatusH, W: a.W, H: toolStatusH}
-	m.Fill(sr, th.Panel)
-	m.HLine(0, a.W-1, sr.Y, th.Border)
-	m.TextL(font.UI, gfx.Rect{X: 10, Y: sr.Y, W: a.W - 20, H: sr.H}, left, th.Text)
-	m.TextR(font.UI, gfx.Rect{X: 10, Y: sr.Y, W: a.W - 20, H: sr.H}, right, th.TextDim)
-}
-
-// toolPanel fills a side panel.
-func (a *App) toolPanel(r gfx.Rect, left bool) {
-	m := a.img
-	m.Fill(r, a.th.Panel)
-	if left {
-		m.VLine(r.Right()-1, r.Y, r.Bottom()-1, a.th.Border)
-	} else {
-		m.VLine(r.X, r.Y, r.Bottom()-1, a.th.Border)
-	}
-}
-
 // toolPalette draws the 16 colors in two rows of eight and returns the height.
 // pick is called with the clicked color.
 func (a *App) toolPalette(id string, x, y, w, cur int, pick func(int)) int {
@@ -184,27 +124,18 @@ func (a *App) fullEditorFrame() bool {
 		a.sprFrame()
 	case a.fnt != nil && a.fnt.open:
 		a.fntFrame()
+	case a.cyc != nil && a.cyc.open:
+		a.cycFrame()
+	case a.fj != nil && a.fj.open:
+		a.fjFrame()
+	case a.ig != nil && a.ig.open:
+		a.introFrame()
+	case a.mf != nil && a.mf.open:
+		a.mufFrame()
 	default:
 		return false
 	}
 	return true
-}
-
-// toolFrameStart handles keys and the input block of a full-window tool.
-func (a *App) toolFrameStart(keys func()) {
-	if a.modal != nil {
-		a.handleKeys()
-	} else {
-		keys()
-	}
-}
-
-// toolFrameEnd draws an open dialog on top.
-func (a *App) toolFrameEnd() {
-	if a.modal != nil {
-		a.ui.blocked = false
-		a.drawModal()
-	}
 }
 
 // encodePNG writes a gfx image as PNG.

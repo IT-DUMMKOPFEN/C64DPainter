@@ -170,6 +170,8 @@ func (a *App) newPicture(mode c64.Mode) {
 	}
 	a.syncMode()
 	a.undos[a.page], a.redos[a.page] = nil, nil
+	a.anims[a.page] = nil
+	a.ovls[a.page] = nil
 	a.dirty[a.page] = false
 	a.filePath[a.page] = ""
 	a.stampCache = nil

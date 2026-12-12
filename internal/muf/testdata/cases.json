@@ -1,0 +1,78 @@
+{
+ "n1": [
+  "a.bmp",
+  "--itype bmp --otype nufli --solid --src-palette palette --dest-palette palette --flibug"
+ ],
+ "n2": [
+  "b.bmp",
+  "--itype bmp --otype nufli --solid --src-palette pepto --dest-palette pepto -p --dither --prep_mode rgb --flibug"
+ ],
+ "n3": [
+  "b.bmp",
+  "--itype bmp --otype nufli --solid --src-palette colodore --dest-palette colodore -p --dither --lumaramp --weight_u 0.76 --weight_v 0.50 --prep_mode yuv --flibug --contrast 0.06 --brightness -0.03 --gamma 1.12 --saturation 0.85"
+ ],
+ "n4": [
+  "a.bmp",
+  "--itype bmp --otype nufli --solid --src-palette deekay --dest-palette deekay -p --dither --prep_mode hsl --flibug --multipass"
+ ],
+ "n5": [
+  "c.bmp",
+  "--itype bmp --otype nufli --solid --src-palette pepto --dest-palette pepto --block-sprite-col 0"
+ ],
+ "n6": [
+  "c.bmp",
+  "--itype bmp --otype nufli --solid --src-palette pepto --dest-palette custom --flibug --multipass --deblock"
+ ],
+ "n7": [
+  "d.drl",
+  "--itype drl --imode rastered --otype nufli --src-palette pepto --dest-palette pepto --flibug"
+ ],
+ "n8": [
+  "e.fun",
+  "--itype ifli --imode blended --otype nufli --src-palette colodore --dest-palette colodore --flibug"
+ ],
+ "n9": [
+  "b.bmp",
+  "--itype bmp --otype nufli --solid --src-palette palette --dest-palette palette -p --lumaramp --prep_mode hsl --gamma 0.7 --saturation 1.4"
+ ],
+ "p1": [
+  "b.bmp",
+  "--itype bmp --otype bmp --shutup --solid -p --dither --prep_mode yuv --src-palette pepto --dest-palette pepto"
+ ],
+ "p2": [
+  "a.bmp",
+  "--itype bmp --otype bmp --shutup -p --dither --lumaramp --prep_mode rgb --src-palette palette --dest-palette palette --gamma 1.5 --contrast -0.2"
+ ],
+ "p3": [
+  "b.bmp",
+  "--itype bmp --otype bmp --shutup -p --prep_mode hsl --dither --src-palette colodore --dest-palette colodore"
+ ],
+ "m1": [
+  "c.bmp",
+  "--itype bmp --otype muifli --src-palette pepto --dest-palette pepto --bugcol 0"
+ ],
+ "m2": [
+  "b.bmp",
+  "--itype bmp --otype muifli --src-palette palette --dest-palette palette -p --dither --prep_mode yuv -d --bugcol 11"
+ ],
+ "m3": [
+  "a.bmp",
+  "--itype bmp --otype muifli --src-palette colodore --dest-palette colodore -p --prep_mode rgb --2ink --2paper -d"
+ ],
+ "m4": [
+  "c.bmp",
+  "--itype bmp --otype muifli --src-palette pepto --dest-palette pepto -b -d --bugcol 0"
+ ],
+ "m5": [
+  "f.gun",
+  "--itype ifli --imode rastered --otype muifli --src-palette pepto --dest-palette pepto -d --2sprite"
+ ],
+ "m6": [
+  "d.drl",
+  "--itype drl --imode blended --otype muifli --src-palette deekay --dest-palette deekay -d --anything-goes"
+ ],
+ "n6b": [
+  "c.bmp",
+  "--itype bmp --otype nufli --solid --src-palette pepto --dest-palette custom --flibug --deblock"
+ ]
+}

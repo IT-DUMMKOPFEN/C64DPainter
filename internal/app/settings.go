@@ -46,6 +46,12 @@ type Settings struct {
 	PatternDir    string                `json:"patternDir,omitempty"`
 	SelSnap       bool                  `json:"selectionSnap,omitempty"`
 	Window        WindowState           `json:"window"`
+	Paint         PaintSettings         `json:"paint"`
+	SelShape      int                   `json:"selShape"` // 0 rectangle, 1 lasso, 2 magic wand
+	Lang          string                `json:"lang"`     // "" English, "de", "es", …
+	FlipperJ      FJSettings            `json:"flipperj"`
+	Mufflon       MufSettings           `json:"mufflon"`
+	Intro         IntroSettings         `json:"intro"`
 }
 
 // WindowState is the window position and size of the last session (in the

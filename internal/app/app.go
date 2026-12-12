@@ -9,10 +9,13 @@ import (
 	"c64dpainter/internal/c64"
 	"c64dpainter/internal/font"
 	"c64dpainter/internal/gfx"
+	"c64dpainter/internal/typo"
 )
 
-const AppName = "C64 DPainter"
-const AppVersion = "1.1"
+// AppName can be changed by a front end before New (the stand-alone intro generator).
+var AppName = "C64 DPainter"
+
+const AppVersion = "1.3"
 
 // AppAuthor and AppLicense appear on the About page.
 const AppAuthor = "IT-Dummköpfen"
@@ -73,6 +76,7 @@ const (
 	ToolHexagonF
 	ToolStar
 	ToolStarF
+	ToolRepair
 	toolCount
 )
 
@@ -80,7 +84,7 @@ var toolNames = [toolCount]string{
 	"Dots", "Freehand", "Line", "Curve", "Fill", "Airbrush",
 	"Rectangle", "Filled rectangle", "Circle", "Filled circle",
 	"Ellipse", "Filled ellipse", "Select", "Color picker", "Pan", "Cell color swap", "Dither brush (experimental)", "Smear", "Eraser", "Gradient fill", "Shade",
-	"Square", "Filled square", "Triangle", "Filled triangle", "Hexagon", "Filled hexagon", "Star", "Filled star",
+	"Square", "Filled square", "Triangle", "Filled triangle", "Hexagon", "Filled hexagon", "Star", "Filled star", "Cell repair",
 }
 
 var toolHints = [toolCount]string{
@@ -113,6 +117,7 @@ var toolHints = [toolCount]string{
 	"Drag from the center: filled hexagon  ·  direction = rotation, Shift = upright",
 	"Drag from the center: star  ·  direction = rotation, Shift = upright",
 	"Drag from the center: filled star  ·  direction = rotation, Shift = upright",
+	"Paint over cells with too many colors: the most used colors stay, the others become the nearest of them",
 }
 
 // App ist der Programmzustand.
@@ -215,13 +220,37 @@ type App struct {
 	lastBackup   int64           // time of the last backup check
 	backupHash   [2]uint64       // pages as they were saved last
 	collapsed    map[string]bool // folded side panel sections (all open at start)
-	pet          *petEditor      // the PETSCII editor (kept while the program runs)
-	spr          *sprEditor      // the sprite editor
-	fnt          *fntEditor      // the font editor
+	// full-window tools: their menus, title, help topic and close button,
+	// the scroll position of their panels
+	curMenus            []*Menu
+	menuTitle           string
+	menuHelp            string
+	menuClose           string
+	menuCloseFn         func()
+	edScroll, edContent map[string]int
+	edPanelR            gfx.Rect
+	textFonts           map[string]*typo.Font // fonts of the text tool
+	textMC              map[any]*typo.Font
+	textSnapBrush       *CustomBrush  // the text brush that snaps to the cell grid
+	pet                 *petEditor    // the PETSCII editor (kept while the program runs)
+	spr                 *sprEditor    // the sprite editor
+	fnt                 *fntEditor    // the font editor
+	paint               paintState    // paint modes (1.2)
+	aa                  aaState       // antialias (1.2)
+	mag                 magWindow     // the magnifier
+	anims               [2]*animState // animation frames per page
+	noAnim              bool          // encoding a single frame
+	ovls                [2]*ovlState  // sprites over the picture per page
+	cyc                 *cycEditor    // color cycling
+	fj                  *fjEditor     // FlipperJ
+	mf                  *mufEditor    // Mufflon
+	ig                  *introEditor  // intro generator
+	introOnly           bool          // the program is the stand-alone intro generator
 }
 
 type dragState struct {
 	active bool
+	aaLine *aaSaved // antialias state before a Ctrl straight line
 	btn    int
 	sx, sy int
 	lx, ly int
@@ -244,8 +273,9 @@ type curveState struct {
 
 // New erzeugt die Anwendung.
 func New(host Host) *App {
-	a := &App{host: host, menuOpen: -1, flash: map[int]int64{}, rnd: 0x1234567}
+	a := &App{host: host, menuOpen: -1, flash: map[int]int64{}, rnd: 0x1234567, paint: paintState{cycleCol: -1}}
 	a.set = loadSettings()
+	tr.setLanguage(a.set.Lang)
 	a.set.Gradient.loadCustomRamps()
 	a.applyTheme()
 	a.palIdx = c64.FindPalette(a.set.Palette)
@@ -289,6 +319,9 @@ func New(host Host) *App {
 	if hasRecovery() {
 		// the last session did not end normally: offer its pictures first
 		a.later(func() {
+			if a.introOnly {
+				return // the intro generator has no pictures to recover
+			}
 			if a.offerRecovery() {
 				afterMode()
 			} else {
@@ -400,6 +433,18 @@ func (a *App) Tick(now int64) bool {
 func (a *App) DropFiles(paths []string) {
 	if len(paths) > 0 {
 		p := paths[0]
+		if a.fj != nil && a.fj.open {
+			a.later(func() { a.fjDropped(p) })
+			return
+		}
+		if a.mf != nil && a.mf.open {
+			a.later(func() { a.mufDropped(p) })
+			return
+		}
+		if a.ig != nil && a.ig.open {
+			a.later(func() { a.introDropped(p) })
+			return
+		}
 		a.later(func() { a.openPath(p) })
 	}
 }
@@ -407,6 +452,9 @@ func (a *App) DropFiles(paths []string) {
 // CanClose fragt bei ungesicherten Änderungen nach.
 func (a *App) CanClose() bool {
 	if !a.confirmDiscard() {
+		return false
+	}
+	if a.fj != nil && !a.fjConfirmDiscard() {
 		return false
 	}
 	if a.pet != nil && a.pet.dirty {
@@ -593,6 +641,7 @@ func (a *App) commitOrCancelForHistory() {
 		a.pic.CopyFrom(a.drag.base)
 	}
 	a.drag.active = false
+	a.aaEnd()
 }
 
 // --- Malen -------------------------------------------------------------------
@@ -613,6 +662,7 @@ func (a *App) otherColor(btn int) uint8 {
 
 // plot setzt einen Bildpunkt nach den Multicolor-Regeln und merkt Konflikte.
 func (a *App) plot(p *c64.Picture, x, y int, c uint8) {
+	x, y = a.wrapXY(x, y)
 	if a.symActive() {
 		a.noSym = true
 		for _, q := range a.symMirrors(x, y) {
@@ -624,6 +674,9 @@ func (a *App) plot(p *c64.Picture, x, y int, c uint8) {
 		if side, sx, ok := a.stripAt(x, y); ok {
 			a.plotSide(p, side, sx, y, c)
 		}
+		return
+	}
+	if a.stencilBlocks(p, x, y) {
 		return
 	}
 	mode := c64.ConflictMode(a.set.Conflict)
@@ -639,7 +692,11 @@ func (a *App) plot(p *c64.Picture, x, y int, c uint8) {
 // plotPat setzt einen Bildpunkt unter Berücksichtigung des Musters.
 func (a *App) plotPat(p *c64.Picture, x, y, btn int) {
 	if patBit(a.pattern, x, y) {
-		a.plot(p, x, y, a.colorFor(btn))
+		c := a.colorFor(btn)
+		if a.paint.cycleCol >= 0 && btn == 0 {
+			c = uint8(a.paint.cycleCol)
+		}
+		a.plot(p, x, y, c)
 	}
 }
 
@@ -676,12 +733,20 @@ func (a *App) dab(p *c64.Picture, x, y, btn int) {
 				a.shadeDab(p, c.X, c.Y, btn)
 			default:
 				for _, o := range a.stamp().Offs {
-					p.Erase(c.X+o.X, c.Y+o.Y)
+					ex, ey := a.wrapXY(c.X+o.X, c.Y+o.Y)
+					if !a.stencilBlocks(p, ex, ey) {
+						p.Erase(ex, ey)
+					}
 				}
 			}
 		}
 		return
 	}
+	a.paint.cycleCol = -1
+	if a.set.Paint.Cycle && cycleTool(a.tool) && btn == 0 {
+		a.paint.cycleCol = a.nextCycle()
+	}
+	defer func() { a.paint.cycleCol = -1 }()
 	st := a.stamp()
 	for i, o := range st.Offs {
 		px, py := x+o.X, y+o.Y
@@ -764,6 +829,7 @@ func (a *App) frameOnce() *gfx.Image {
 		a.Resize(1280, 800)
 	}
 	a.syncMode()
+	a.animTick()
 	a.ui.now = a.now
 	a.ui.hoverID = ""
 	a.ui.wheelUsed = false
@@ -799,9 +865,15 @@ func (a *App) frameOnce() *gfx.Image {
 	// Eingabesperre für die Grundfläche, solange Menü oder Dialog offen sind
 	// the CRT window takes the mouse when it is over it
 	overCRT := a.crtHit() && !a.drag.active
-	a.ui.blocked = a.modal != nil || a.menuOpen >= 0 || overCRT
-	if !a.ui.blocked {
+	overMag := !overCRT && a.modal == nil && a.menuOpen < 0 && a.magHit() && (!a.drag.active || a.mag.painting)
+	a.ui.blocked = a.modal != nil || a.menuOpen >= 0 || overCRT || overMag
+	if overMag {
+		a.ui.blocked = false
+		a.magInput()
+		a.ui.blocked = true
+	} else if !a.ui.blocked {
 		a.canvasInput()
+		a.magFollow()
 	} else if a.drag.active {
 		a.canvasInput()
 	} else if overCRT {
@@ -809,11 +881,13 @@ func (a *App) frameOnce() *gfx.Image {
 		a.mouseSide = false
 	}
 	a.drawCanvas()
+	a.drawMagMark()
 	a.drawPanel()
 	a.drawToolbox()
 	a.drawStatus()
 	a.ui.blocked = a.modal != nil || a.menuOpen >= 0
 	a.drawCRT()
+	a.drawMagnifier()
 	a.ui.blocked = a.modal != nil
 	a.drawMenuBar()
 	if a.menuOpen >= 0 {
@@ -868,7 +942,7 @@ func (a *App) drawStatus() {
 		text = toolNames[a.tool] + ": " + toolHints[a.tool]
 	}
 	// rechts: Zoom, Palette, Konfliktmodus
-	right := fmt.Sprintf("%s   ·   Zoom %d×   ·   %s   ·   %s", a.layerName(a.pic.Active), a.zoom, a.pal.Name, conflictNames[a.set.Conflict])
+	right := fmt.Sprintf("%s   ·   Zoom %d×   ·   %s   ·   %s", T(a.layerName(a.pic.Active)), a.zoom, a.pal.Name, T(conflictNames[a.set.Conflict]))
 	rw := f.Width(right)
 	a.img.TextL(f, gfx.Rect{X: r.Right() - rw - 10, Y: r.Y, W: rw, H: r.H}, right, th.TextDim)
 	// Mitte: Position
@@ -962,6 +1036,12 @@ func (a *App) handleKeys() {
 			a.quickSave()
 		case k.Key == KeyF1:
 			a.openHelp("")
+		case k.Key == KeyF6:
+			a.toggleMagnifier()
+		case k.Key == KeyPgUp && a.animCount() > 1:
+			a.animGoto(a.an().cur - 1)
+		case k.Key == KeyPgDn && a.animCount() > 1:
+			a.animGoto(a.an().cur + 1)
 		case k.Key == KeyEsc:
 			a.escape()
 		case k.Key == KeyEnter:

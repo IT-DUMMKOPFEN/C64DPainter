@@ -74,6 +74,7 @@ func Assemble(src string) ([]byte, error) {
 	labels := map[string]int{}
 	var mem map[int]byte
 	start, end := -1, -1
+	zpLine := map[int]bool{} // pass 1: the value was known and small (zero page, as ACME does)
 	for pass := 0; pass < 2; pass++ {
 		mem = map[int]byte{}
 		pc := -1
@@ -211,10 +212,15 @@ func Assemble(src string) ([]byte, error) {
 				if v, err = eval(expr); err != nil {
 					return nil, err
 				}
+				if !final {
+					_, known, _ := asmEval(expr, labels, pc)
+					zpLine[n] = known && v >= 0 && v < 256
+				}
 			}
-			// zero page when the value is known and small and the opcode has it
+			// zero page when the value is known (in the first pass) and small
+			// and the opcode has it
 			zp := map[asmMode]asmMode{amAbs: amZp, amAbsX: amZpX, amAbsY: amZpY}
-			if z, has := zp[mode]; has && v >= 0 && v < 256 && isNumeric(expr) {
+			if z, has := zp[mode]; has && v >= 0 && v < 256 && (isNumeric(expr) || zpLine[n]) {
 				if _, ok := modes[z]; ok {
 					mode = z
 				}
@@ -307,6 +313,9 @@ func asmEval(e string, labels map[string]int, pc int) (int, bool, error) {
 	if e[0] == '<' || e[0] == '>' {
 		lohi = e[0]
 		e = strings.TrimSpace(e[1:])
+	}
+	if len(e) > 1 && e[0] == '(' && e[len(e)-1] == ')' {
+		e = strings.TrimSpace(e[1 : len(e)-1])
 	}
 	total, ok := 0, true
 	sign := 1

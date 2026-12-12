@@ -26,10 +26,12 @@ const (
 	petErase
 	petBrush
 	petText
+	petSelect
+	petQuarter
 	petToolCount
 )
 
-var petToolNames = [petToolCount]string{"Draw", "Colorize", "Character only", "Eraser", "Brush", "Text"}
+var petToolNames = [petToolCount]string{"Draw", "Colorize", "Character only", "Eraser", "Brush", "Text", "Select", "Block pen 2×2"}
 var petToolTips = [petToolCount]string{
 	"Draw the character in the color (1)",
 	"Change only the color of characters (2)",
@@ -37,6 +39,8 @@ var petToolTips = [petToolCount]string{
 	"Erase: space characters (4)",
 	"Drag a rectangle to copy it as brush, then click to stamp it (5)",
 	"Click a cell and type (6)",
+	"Drag a rectangle; drag the selection to copy it, Del deletes, I inverts, X / Y mirror (7)",
+	"Paint with quarter blocks: every cell is 2 × 2 blocks, the right character is chosen; right button erases (8)",
 }
 
 type petBrushData struct {
@@ -69,6 +73,15 @@ type petEditor struct {
 	canvas    gfx.Rect
 	zoom      int
 	hoverCell int
+	// selection (1.2)
+	sel                        bool
+	selX0, selY0, selX1, selY1 int
+	moving                     bool
+	moveDX, moveDY             int // offset of the dragged copy in cells
+	moveFX, moveFY             int // cell where the drag started
+	// block pen
+	hoverQX, hoverQY int
+	lastQX, lastQY   int
 }
 
 func (a *App) openPetscii() {
@@ -316,6 +329,12 @@ func (a *App) petCanvasInput() {
 			e.cursor = cell
 		}
 		return
+	case petSelect:
+		a.petSelectInput(cell, ok, pressed, btn)
+		return
+	case petQuarter:
+		a.petQuarterInput(pressed, btn)
+		return
 	case petBrush:
 		if e.brush != nil {
 			if pressed && btn == 0 {
@@ -411,56 +430,6 @@ func (e *petEditor) hoverCellXY(x, y int) (int, int) {
 
 // --- drawing -----------------------------------------------------------------------
 
-func (a *App) petFrame() {
-	e := a.pet
-	if a.modal != nil {
-		a.handleKeys()
-	} else {
-		a.petKeys()
-	}
-	if !e.open {
-		return
-	}
-	a.ui.blocked = a.modal != nil || e.dropOpen
-	m := a.img
-	th := a.th
-	m.Fill(gfx.Rect{X: 0, Y: 0, W: a.W, H: a.H}, th.Bg)
-	const topH, leftW, rightW, statusH = 38, 190, 300, 24
-	// canvas
-	area := gfx.Rect{X: leftW + 10, Y: topH + 10, W: a.W - leftW - rightW - 20, H: a.H - topH - statusH - 20}
-	z := max(1, min(area.W/384, area.H/272))
-	e.zoom = z
-	fr := gfx.Rect{X: area.X + (area.W-384*z)/2, Y: area.Y + (area.H-272*z)/2, W: 384 * z, H: 272 * z}
-	e.canvas = gfx.Rect{X: fr.X + 32*z, Y: fr.Y + 35*z, W: 320 * z, H: 200 * z}
-	if !e.dropOpen {
-		a.petCanvasInput()
-	}
-	a.petDrawCanvas(fr)
-	a.petDrawTop(topH)
-	a.petDrawLeft(gfx.Rect{X: 0, Y: topH, W: leftW, H: a.H - topH - statusH})
-	a.petDrawRight(gfx.Rect{X: a.W - rightW, Y: topH, W: rightW, H: a.H - topH - statusH})
-	// status
-	sr := gfx.Rect{X: 0, Y: a.H - statusH, W: a.W, H: statusH}
-	m.Fill(sr, th.Panel)
-	m.HLine(0, a.W-1, sr.Y, th.Border)
-	status := petToolTips[e.tool]
-	if e.hoverCell >= 0 {
-		c := e.hoverCell
-		status = fmt.Sprintf("Column %2d, row %2d   ·   character $%02X (%d)   ·   color %s", c%c64.PetCols, c/c64.PetCols,
-			e.scr.Chars[c], e.scr.Chars[c], c64.ColorNames[e.scr.Colors[c]])
-	}
-	m.TextL(font.UI, gfx.Rect{X: 10, Y: sr.Y, W: a.W - 20, H: sr.H}, status, th.Text)
-	m.TextR(font.UI, gfx.Rect{X: 10, Y: sr.Y, W: a.W - 20, H: sr.H}, "Alt+click: pick · Shift: straight line · right button: erase · F1: help", th.TextDim)
-	if e.dropOpen {
-		a.ui.blocked = a.modal != nil
-		a.petDrawDropdown()
-	}
-	if a.modal != nil {
-		a.ui.blocked = false
-		a.drawModal()
-	}
-}
-
 // petGlyph draws one character at (x, y) with pixel size s.
 func (a *App) petGlyph(x, y, s int, code uint8, fg, bg uint32, lower bool) {
 	rom := c64.CharsetUpper
@@ -547,236 +516,13 @@ func (a *App) petDrawCanvas(fr gfx.Rect) {
 			dashedFrame(m, cellRect(hx, hy, 1, 1), 0xFFFFFF, 0, 0)
 		}
 	}
+	a.petDrawSelection()
 	if e.tool == petText && e.cursor >= 0 && (a.now/400)%2 == 0 {
 		r := cellRect(e.cursor%c64.PetCols, e.cursor/c64.PetCols, 1, 1)
 		m.FillA(r, pal[e.color], 160)
 	}
 	if e.tool == petText {
 		a.needAnim = true
-	}
-}
-
-func (a *App) petDrawTop(h int) {
-	e := a.pet
-	u := &a.ui
-	m := a.img
-	th := a.th
-	r := gfx.Rect{X: 0, Y: 0, W: a.W, H: h}
-	m.Fill(r, th.MenuBar)
-	m.HLine(0, a.W-1, h-1, th.Border)
-	m.Text(font.UIB, 10, (h-font.UIB.Height)/2, "PETSCII editor", th.MenuText)
-	x := 140
-	btn := func(id, label, tip string, f func()) {
-		w := font.UI.Width(label) + 18
-		br := gfx.Rect{X: x, Y: 6, W: w, H: h - 12}
-		if u.Button(id, br, label) {
-			a.later(f)
-		}
-		u.Tip(id, br, tip)
-		x += w + 4
-	}
-	btn("pt_new", "New", "Empty screen", a.petNew)
-	btn("pt_conv", "Convert …", "Convert the multicolor picture or an image into PETSCII", a.petOpenConvert)
-	btn("pt_open", "Open …", "Open a Petmate file (.petmate)", a.petOpen)
-	btn("pt_save", "Save …", "Save as Petmate file (.petmate) – Ctrl+S", a.petSave)
-	x += 8
-	btn("pt_prg", "Export PRG …", "Runnable C64 program", func() { a.petExport("prg") })
-	btn("pt_asm", "Export ASM …", "Source code for the ACME assembler", func() { a.petExport("asm") })
-	btn("pt_png", "Export PNG …", "Picture with border (384 × 272)", func() { a.petExport("png") })
-	x += 8
-	btn("pt_undo", "Undo", "Ctrl+Z", e.doUndo)
-	btn("pt_redo", "Redo", "Ctrl+Y", e.doRedo)
-	btn("pt_help", "Help", "F1", func() { a.openHelp("petscii") })
-	cr := gfx.Rect{X: a.W - 170, Y: 6, W: 160, H: h - 12}
-	if u.ButtonEx("pt_close", cr, "Close PETSCII editor", true, true) {
-		a.later(a.closePetscii)
-	}
-}
-
-func (a *App) petDrawLeft(r gfx.Rect) {
-	e := a.pet
-	u := &a.ui
-	m := a.img
-	th := a.th
-	m.Fill(r, th.Panel)
-	m.VLine(r.Right()-1, r.Y, r.Bottom()-1, th.Border)
-	x, w := r.X+10, r.W-20
-	y := r.Y + 8
-	m.Text(font.UIB, x, y, "Tools", th.Text)
-	y += 22
-	for i := 0; i < petToolCount; i++ {
-		br := gfx.Rect{X: x, Y: y, W: w, H: 24}
-		if u.ButtonEx("pt_t"+itoa(i), br, fmt.Sprintf("%d  %s", i+1, petToolNames[i]), e.tool == i, true) {
-			e.tool = i
-			e.selecting = false
-		}
-		u.Tip("pt_t"+itoa(i), br, petToolTips[i])
-		y += 28
-	}
-	if e.tool == petBrush && e.brush != nil {
-		if u.Button("pt_bclr", gfx.Rect{X: x, Y: y, W: w, H: 22}, "Drop brush (Esc)") {
-			e.brush = nil
-		}
-		y += 28
-	}
-	y += 6
-	m.Text(font.UIB, x, y, "Character", th.Text)
-	y += 20
-	pal := a.pal.Colors
-	big := gfx.Rect{X: x, Y: y, W: 64, H: 64}
-	a.petGlyph(big.X, big.Y, 8, e.ch, pal[e.color], pal[e.scr.BG], e.scr.Lower)
-	m.Frame(big.Inset(-1), th.Border)
-	m.Text(font.UI, x+74, y+4, fmt.Sprintf("$%02X  (%d)", e.ch, e.ch), th.Text)
-	if u.Button("pt_inv", gfx.Rect{X: x + 74, Y: y + 26, W: w - 74, H: 22}, "Invert (F)") {
-		e.ch ^= 0x80
-	}
-	y += 74
-	e.grid = u.Checkbox("pt_grid", gfx.Rect{X: x, Y: y, W: w, H: 20}, "Grid (G)", e.grid)
-	y += 28
-	m.Text(font.UIB, x, y, "Character set", th.Text)
-	y += 20
-	bw := (w - 4) / 2
-	for i, n := range []string{"Upper", "Lower"} {
-		if u.ButtonEx("pt_cs"+itoa(i), gfx.Rect{X: x + i*(bw+4), Y: y, W: bw, H: 22}, n, e.scr.Lower == (i == 1), true) && e.scr.Lower != (i == 1) {
-			e.push()
-			e.scr.Lower = i == 1
-		}
-	}
-	y += 30
-	colRow := func(label string, cur *uint8, id string) {
-		m.Text(font.UIB, x, y, label, th.Text)
-		y += 20
-		sw := w / 8
-		for i := 0; i < 16; i++ {
-			br := gfx.Rect{X: x + (i%8)*sw, Y: y + (i/8)*(sw-2), W: sw - 2, H: sw - 4}
-			m.Fill(br, pal[i])
-			m.Frame(br, th.BtnBorder)
-			if *cur == uint8(i) {
-				m.Frame(br.Inset(-1), th.Accent)
-				m.Frame(br.Inset(-2), th.Accent)
-			}
-			if c, _ := u.press(id+itoa(i), br, 0); c && *cur != uint8(i) {
-				e.push()
-				*cur = uint8(i)
-			}
-			u.Tip(id+itoa(i), br, c64.ColorNames[i])
-		}
-		y += 2*(sw-2) + 8
-	}
-	colRow("Background ($D021)", &e.scr.BG, "pt_bg")
-	colRow("Border ($D020)", &e.scr.Border, "pt_bo")
-	if e.path != "" {
-		for _, ln := range wrapText(font.UI, filepath.Base(e.path), w) {
-			m.Text(font.UI, x, y, ln, th.TextDim)
-			y += font.UI.Height + 2
-		}
-	}
-}
-
-func (a *App) petDrawRight(r gfx.Rect) {
-	e := a.pet
-	u := &a.ui
-	m := a.img
-	th := a.th
-	pal := a.pal.Colors
-	m.Fill(r, th.Panel)
-	m.VLine(r.X, r.Y, r.Bottom()-1, th.Border)
-	x, w := r.X+12, r.W-24
-	y := r.Y + 8
-	m.Text(font.UIB, x, y, "Characters", th.Text)
-	y += 22
-	// arrangement dropdown
-	dr := gfx.Rect{X: x, Y: y, W: w, H: 24}
-	label := petArrangements[clampI(e.arrange, 0, len(petArrangements)-1)].name + "  ▾"
-	if u.Button("pt_drop", dr, label) {
-		e.dropOpen = !e.dropOpen
-	}
-	u.Tip("pt_drop", dr, "Arrangement of the characters")
-	y += 32
-	// character grid: 16 columns
-	codes := e.codes()
-	cs := 2
-	cell := min(8*cs+2, w/16)
-	cols := 16
-	rows := (len(codes) + cols - 1) / cols
-	gh := min(rows*cell, r.Bottom()-y-150)
-	gr := gfx.Rect{X: x, Y: y, W: cols * cell, H: gh}
-	maxScroll := max(0, rows*cell-gh)
-	if u.hover(gr) && a.in.Wheel != 0 && !u.wheelUsed {
-		e.charScroll -= a.in.Wheel * cell * 2
-		u.wheelUsed = true
-	}
-	e.charScroll = clampI(e.charScroll, 0, maxScroll)
-	m.Fill(gr, pal[e.scr.BG])
-	old := m.SetClip(gr.Intersect(m.Clip))
-	for i, code := range codes {
-		cx := gr.X + (i%cols)*cell
-		cy := gr.Y + (i/cols)*cell - e.charScroll
-		if cy+cell < gr.Y || cy > gr.Bottom() {
-			continue
-		}
-		a.petGlyph(cx+1, cy+1, cs, uint8(code), pal[e.color], 0xFFFFFFFF, e.scr.Lower)
-		br := gfx.Rect{X: cx, Y: cy, W: cell, H: cell}
-		if uint8(code) == e.ch {
-			m.Frame(br, 0xFFFFFF)
-			m.Frame(br.Inset(-1), 0x000000)
-		}
-		if gr.Contains(a.in.MX, a.in.MY) {
-			if c, _ := u.press(fmt.Sprintf("pt_c%d", i), br, 0); c {
-				e.ch = uint8(code)
-				if e.tool == petErase || e.tool == petColorize || e.tool == petBrush {
-					e.tool = petDraw
-				}
-			}
-		}
-	}
-	m.SetClip(old)
-	m.Frame(gr.Inset(-1), th.Border)
-	y += gh + 8
-	m.Text(font.UI, x, y, "W A S D: move in the characters", th.TextDim)
-	y += 22
-	m.Text(font.UIB, x, y, "Color", th.Text)
-	m.TextR(font.UI, gfx.Rect{X: x, Y: y, W: w, H: 16}, "Q / E: previous / next", th.TextDim)
-	y += 20
-	sw := w / 8
-	for i := 0; i < 16; i++ {
-		br := gfx.Rect{X: x + (i%8)*sw, Y: y + (i/8)*(sw-4), W: sw - 2, H: sw - 6}
-		m.Fill(br, pal[i])
-		m.Frame(br, th.BtnBorder)
-		if e.color == uint8(i) {
-			m.Frame(br.Inset(-1), th.Accent)
-			m.Frame(br.Inset(-2), th.Accent)
-		}
-		if c, _ := u.press("pt_col"+itoa(i), br, 0); c {
-			e.color = uint8(i)
-		}
-		u.Tip("pt_col"+itoa(i), br, c64.ColorNames[i])
-	}
-}
-
-func (a *App) petDrawDropdown() {
-	e := a.pet
-	u := &a.ui
-	m := a.img
-	th := a.th
-	x := a.W - 300 + 12
-	y := 38 + 8 + 22 + 26
-	w := 300 - 24
-	r := gfx.Rect{X: x, Y: y, W: w, H: len(petArrangements)*26 + 4}
-	m.FillA(gfx.Rect{X: r.X + 4, Y: r.Y + 4, W: r.W, H: r.H}, th.Shadow, 90)
-	m.Fill(r, th.Popup)
-	m.Frame(r, th.PopupBorder)
-	for i, p := range petArrangements {
-		br := gfx.Rect{X: r.X + 2, Y: r.Y + 2 + i*26, W: r.W - 4, H: 24}
-		if u.ButtonEx("pt_ar"+itoa(i), br, p.name, e.arrange == i, true) {
-			e.arrange = i
-			e.charScroll = 0
-			e.dropOpen = false
-		}
-	}
-	if a.in.Pressed[0] && !r.Contains(a.in.MX, a.in.MY) {
-		e.dropOpen = false
-		a.in.Pressed[0] = false
 	}
 }
 

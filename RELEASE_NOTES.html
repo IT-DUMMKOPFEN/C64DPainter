@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C64 DPainter Release Notes</title>
+<style>
+:root {
+  --bg: #f4f2ee; --paper: #ffffff; --text: #23212b; --dim: #5d5a66; --line: #dcd8d0;
+  --c64: #352879; --c64l: #6c5eb5; --accent: #4b3fa0; --code: #ece9f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15131f; --paper: #1e1b2b; --text: #e8e6f0; --dim: #a7a3b8; --line: #34304a;
+    --c64: #2a2063; --c64l: #8f82d6; --accent: #a99ef0; --code: #2c2843;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15131f; --paper: #1e1b2b; --text: #e8e6f0; --dim: #a7a3b8; --line: #34304a;
+  --c64: #2a2063; --c64l: #8f82d6; --accent: #a99ef0; --code: #2c2843;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.top { background: var(--c64); color: #fff; border-bottom: 6px solid var(--c64l); }
+.top .in { max-width: 1100px; margin: 0 auto; padding: 36px 16px 30px; }
+.top h1 { margin: 0; font: 700 clamp(26px, 5vw, 40px)/1.15 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  letter-spacing: .02em; color: #b8b0ef; }
+.top p { margin: 10px 0 0; color: #d9d5f5; max-width: 60ch; }
+.top .meta { font-size: 14px; color: #b8b0ef; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; display: grid;
+  grid-template-columns: 230px minmax(0, 1fr); gap: 32px; }
+nav { position: sticky; top: 16px; align-self: start; font-size: 14px; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav > ul > li { margin-bottom: 14px; }
+nav ul ul { margin-top: 4px; padding-left: 10px; border-left: 2px solid var(--line); }
+nav a { color: var(--dim); text-decoration: none; display: block; padding: 2px 0; }
+nav a:hover { color: var(--accent); }
+nav b { color: var(--text); }
+.version { margin-bottom: 56px; }
+.vhead { border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+.vhead h2 { margin: 0; font: 700 28px/1.2 ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
+.vhead .tag { margin: 6px 0 14px; color: var(--dim); }
+.hl { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.card { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--c64l);
+  border-radius: 6px; padding: 12px 14px; }
+.card h3 { margin: 0 0 4px; font-size: 15px; }
+.card p { margin: 0; font-size: 14px; color: var(--dim); }
+.group { background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+  padding: 14px 20px 6px; margin-bottom: 14px; scroll-margin-top: 16px; }
+.group h3 { margin: 0 0 6px; font-size: 17px; }
+.group ul { margin: 0 0 8px; padding-left: 20px; }
+.group li { margin-bottom: 8px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 14px;
+  font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+footer { color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.theme { float: right; background: transparent; color: #d9d5f5; border: 1px solid #8f82d6;
+  border-radius: 4px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+@media (max-width: 760px) {
+  .wrap { grid-template-columns: 1fr; gap: 0; }
+  nav { position: static; margin-bottom: 24px; }
+  nav ul ul { display: none; }
+  nav > ul { display: flex; gap: 16px; }
+  .group { padding: 12px 14px 4px; }
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+<button class="theme" id="theme" type="button">Light / dark</button>
+<h1>C64 DPainter</h1>
+<p>Release notes · a paint program for Commodore 64 bitmap pictures (multicolor, hires and hires free) for Windows 11, macOS and Linux.</p>
+<p class="meta">Created by IT-Dummköpfen · Free for private use</p>
+</div></div>
+<div class="wrap">
+<nav><ul>
+<li><a href="#v1-21"><b>Version 1.21</b></a><ul>
+<li><a href="#v1-21-languages">Languages</a></li>
+<li><a href="#v1-21-paint-modes-options-paint-modes-side-panel">Paint modes (Options → Paint modes, side panel)</a></li>
+<li><a href="#v1-21-selection-brushes-and-tools">Selection, brushes and tools</a></li>
+<li><a href="#v1-21-animation">Animation</a></li>
+<li><a href="#v1-21-sprites-over-the-picture-tools-menu">Sprites over the picture (Tools menu)</a></li>
+<li><a href="#v1-21-color-cycling-tools-menu">Color cycling (Tools menu)</a></li>
+<li><a href="#v1-21-flipperj-fli-converter-tools-menu">FlipperJ: FLI converter (Tools menu)</a></li>
+<li><a href="#v1-21-mufflon-nufli-muifli-converter-tools-menu">Mufflon: NUFLI/MUIFLI converter (Tools menu)</a></li>
+<li><a href="#v1-21-text-tool">Text tool</a></li>
+<li><a href="#v1-21-petscii-sprite-and-font-editor">PETSCII, sprite and font editor</a></li>
+<li><a href="#v1-21-help-and-fonts">Help and fonts</a></li>
+<li><a href="#v1-21-about">About</a></li>
+</ul></li>
+<li><a href="#v1-1"><b>Version 1.1</b></a><ul>
+<li><a href="#v1-1-layers">Layers</a></li>
+<li><a href="#v1-1-selection-and-brushes">Selection and brushes</a></li>
+<li><a href="#v1-1-patterns">Patterns</a></li>
+<li><a href="#v1-1-gradient-fill">Gradient fill</a></li>
+<li><a href="#v1-1-font-editor">Font editor</a></li>
+<li><a href="#v1-1-more-file-formats">More file formats</a></li>
+<li><a href="#v1-1-fixes">Fixes</a></li>
+</ul></li>
+</ul></nav>
+<main>
+<section class="version" id="v1-21">
+<header class="vhead"><h2>Version 1.21</h2><p class="tag">Languages, animation, FLI and NUFLI converters, paint modes and a new text tool.</p></header>
+<div class="hl">
+<div class="card"><h3>10 languages</h3><p>The whole interface in English, German, Spanish, French, Dutch, Italian, Danish, Norwegian, Finnish and Swedish.</p></div>
+<div class="card"><h3>Animation</h3><p>Up to 64 frames per page with onion skin, exported as a C64 program or ACME source.</p></div>
+<div class="card"><h3>FLI &amp; NUFLI converters</h3><p>FlipperJ and Mufflon 3.0 built in – FLI, AFLI, IFLI, NUFLI, MUFLI and MUIFLI with the same data as the originals.</p></div>
+<div class="card"><h3>Paint modes</h3><p>Stencil, pixel-perfect freehand, tile mode, cycle draw and antialias.</p></div>
+<div class="card"><h3>Text tool</h3><p>Dozens of pixel and bitmap fonts, your own fonts, combinable effects and 20 ready-made styles.</p></div>
+<div class="card"><h3>Sprites &amp; color cycling</h3><p>Sprites over the bitmap and the C64 Color Cycling app inside the paint program.</p></div>
+</div>
+<div class="group" id="v1-21-languages"><h3>Languages</h3><ul>
+<li>The interface speaks 10 languages: English, Deutsch, Español, Français, Nederlands, Italiano, Dansk, Norsk, Suomi and Svenska. The language button (e.g. "EN") at the top right chooses it; the choice is saved.</li>
+<li>The help and the About window are in German and English.</li>
+</ul></div>
+<div class="group" id="v1-21-paint-modes-options-paint-modes-side-panel"><h3>Paint modes (Options → Paint modes, side panel)</h3><ul>
+<li>Stencil: lock colors so they are never painted over ("Lock all but BG" protects everything already painted).</li>
+<li>Pixel-perfect freehand: 1 pixel lines without double corners.</li>
+<li>Tile mode: painting wraps around the picture edges – for seamless patterns and backgrounds.</li>
+<li>Cycle draw: the color steps through a ramp while you paint.</li>
+<li>Antialias (smooth edges, Brush section and Options menu, off by default): dots, freehand, line, curve, circle, ellipse, triangle, hexagon and star get in-between colors at their edges, chosen from the 16 colors on the way from the background to the drawing color. Only colors that fit into the cell are used, so there are never new color conflicts (best in multicolor and free hires).</li>
+</ul></div>
+<div class="group" id="v1-21-selection-brushes-and-tools"><h3>Selection, brushes and tools</h3><ul>
+<li>Lasso and magic wand as selection shapes (Shift+click with the wand selects every pixel of that color).</li>
+<li>Cell repair brush and Tools → Repair all cells: cells with too many colors keep their most used colors.</li>
+<li>Brushes → Outline the brush (color 1) / Remove the outline.</li>
+<li>Undo history with thumbnails (Edit → Undo history).</li>
+<li>Magnifier (F6): a floating, enlarged second view you can paint in.</li>
+<li>Toolbox: buttons that belong together stand side by side (line / curve, rectangle / square, circle / ellipse, zoom in / out, undo / redo ...).</li>
+</ul></div>
+<div class="group" id="v1-21-animation"><h3>Animation</h3><ul>
+<li>Up to 64 frames per page with onion skin, playback, Page Up / Page Down and an Animation menu; frames are saved in the project.</li>
+<li>Export as a C64 program or ACME source: the first frame in full, then only the changed cells, switched in step with the raster beam.</li>
+</ul></div>
+<div class="group" id="v1-21-sprites-over-the-picture-tools-menu"><h3>Sprites over the picture (Tools menu)</h3><ul>
+<li>Up to 8 sprites from the sprite editor over the bitmap – hires detail on a multicolor picture, one more color per sprite. Shown on the canvas, saved in the project, exported as PRG or ACME source.</li>
+</ul></div>
+<div class="group" id="v1-21-color-cycling-tools-menu"><h3>Color cycling (Tools menu)</h3><ul>
+<li>The C64 Color Cycling app inside C64 DPainter: mark regions (lasso, rectangle, magic wand, cells, mask brush), give them a color chain or steps (blink, flicker, chaser ...), offsets and streaks, presets, analysis and automatic repair, preview, and export as PRG (PAL/NTSC, optionally packed) or ACME source. Projects (.d64cc) are compatible with the app.</li>
+</ul></div>
+<div class="group" id="v1-21-flipperj-fli-converter-tools-menu"><h3>FlipperJ: FLI converter (Tools menu)</h3><ul>
+<li>A port of FlipperJ by nanzee73 (github.com/nanzee73/FlipperJ) and of C64GfxLib: any picture (PNG, JPEG, GIF, BMP or C64 pictures such as Koala, FLI, Gunpaint, Drazlace) becomes an FLI, AFLI, IFLI, NUFLI, MUFLI or MUIFLI picture – with exactly the same C64 data as the original.</li>
+<li>All functions of FlipperJ: live preview with original / pre-convert and result / error map, zoom, pan, linked views and grid; crop &amp; scale (also directly in the preview); source and destination palettes with a custom palette editor (.vpl/.gpl/hex); matching in RGB, YUV or HSL; prepare (contrast, brightness, gamma, saturation); nine dithers with strength, bleeding, serpentine, passes and background; undo/redo of all settings; projects (.flipperj, the same format and folders as FlipperJ) with recent projects; FLI test picture for VICE; settings.</li>
+<li>Output as runnable .prg and – new – as ACME source (.asm) that assembles to exactly the same .prg; raw data and NUFLI / MUFLI / MUIFLI editor files; PNG of the result, error map and pre-converted picture.</li>
+<li>Command line: <code>c64dpainter --flipperj [options] picture out</code>.prg.</li>
+<li>FlipperJ and C64GfxLib are under the PolyForm Noncommercial License 1.0.0; the license texts and Required Notices are in the folder Licenses of every package. Thank you, nanzee73!</li>
+</ul></div>
+<div class="group" id="v1-21-mufflon-nufli-muifli-converter-tools-menu"><h3>Mufflon: NUFLI/MUIFLI converter (Tools menu)</h3><ul>
+<li>Mufflon 3.0, the high quality NUFLI and MUIFLI converter of the C64 scene by Bitbreaker/Metalvotze, Crossbow/Crest and DeeKay/Crest (GUI by enthusi/Onslaught, Mr.SID/HVSC and A Life in Hell, v3.0 by daddlerTL), ported from C to Go: the .nuf and .mui files, result, error and flicker maps are byte-identical to the original.</li>
+<li>A window after the original GUI: NUFLI and MUIFLI tabs with their own settings; palettes Pepto, DeeKay, PALette, Colodore, Custom; prepare (RGB/YUV/HSL, dither, luma ramp, weights), contrast, brightness, gamma, saturation; FLI bug, multiple passes, blocked sprite colour, deblock; different inks/papers/sprites, FLI bug colour, deflicker, brute force. PC pictures, any C64 picture and Gunpaint/Funpaint/Drazlace input (rastered or blended); crop &amp; scale; live pre-convert preview; result, error and flicker maps; zoom, pan, linked views; undo/redo; progress and cancel.</li>
+<li>Output: the NUFLI / MUIFLI Editor file (starts with SYS 12288) and – new – a runnable .prg and ACME source (.asm); PNG exports of all maps; the command line of the current settings.</li>
+<li>Command line: <code>c64dpainter --mufflon [mufflon3 options] in -o out</code>.</li>
+<li>Mufflon is free to use (zlib-style license, in the folder Licenses of every package); this is an altered version. Thank you to Bitbreaker, Crossbow, DeeKay, enthusi, Mr.SID, A Life in Hell and daddlerTL!</li>
+</ul></div>
+<div class="group" id="v1-21-text-tool"><h3>Text tool</h3><ul>
+<li>Many more fonts: the C64 ROM (also tall), Narrow, the character set of the font editor, two own fonts (Tiny 3×5, Classic 5×7 with lower case), 17 free pixel fonts (SIL Open Font License): Press Start 2P, Silkscreen, Tiny5, Micro 5, Bytesized, Bitcount Grid, Coral Pixels, VT323, Jersey 10-25, Handjet, Jacquarda Bastarda 9, Jacquard 12/24, and 32 free bitmap fonts: unscii, Spleen, Tamzen, Cozette, Gohufont, Creep2, Scientifica, Micro, Matrix Sans Screen, Proggy Clean, Monocraft and three CC0 font sheets.</li>
+<li>The font list follows the picture mode: multicolor offers the multicolor version of every font, hires the single-pixel fonts.</li>
+<li>Hires strict (2 colors per cell: text and background color, with or without gaps) and hires free (all effects and colors).</li>
+<li>Your own fonts: TrueType / OpenType files, C64 character sets (hires and multicolor) and font sheet images (characters in a grid, like the demo scene fonts) with cell size, start and character order.</li>
+<li>Layout: size 1x-6x, spacing, line gap, left / center / right, bold, italic, wide or even pixels in multicolor; zoomable preview.</li>
+<li>Effects, all combinable: fill, inline, bevel, outline 1 and 2 (with distance and thickness), and a drop, long (3D) or perspective shadow (floor or wall, length, lean, direction). Every effect has its own color, mix, fade, color ramp and dither method.</li>
+<li>20 ready-made styles (Chrome, Gold, Fire, Ice, Neon, Comic, 3D block, Perspective, Demo logo ...) and your own saved styles.</li>
+<li>C64 check: cells with too many colors are marked; "Fit to the C64 cells" reduces them; the brush can snap to the cell grid when placed.</li>
+</ul></div>
+<div class="group" id="v1-21-petscii-sprite-and-font-editor"><h3>PETSCII, sprite and font editor</h3><ul>
+<li>New look, the same as the paint program: menu bar with drop-down menus, light / dark switch and help button, foldable sections on the left and right, tool icons on the far right and the status bar.</li>
+<li>PETSCII editor: select tool (7) with invert, delete, mirror (the characters are swapped for their mirrored partners), turn 180 degrees, use as brush and moving copies; block pen 2×2 (8) paints with quarter blocks in 80×50 resolution.</li>
+<li>Sprite editor: Rotate ... turns a sprite by any angle (1-359 degrees, clockwise or counter-clockwise) without distortion – also as an animation into the following sprites (steps, "one full turn").</li>
+<li>Sprite editor: sprite groups from 1×2 to 4×4, edited as one large picture; strokes and fills run across the sprite borders.</li>
+<li>Font editor: select a rectangle of characters (drag or Shift+click); clear, invert, flip, copy, paste and Original work on all of them.</li>
+<li>Font editor: "Picture of the characters" is always available – all 256 characters as a 320×200 PNG or as Art Studio / Koala picture.</li>
+</ul></div>
+<div class="group" id="v1-21-help-and-fonts"><h3>Help and fonts</h3><ul>
+<li>The help describes all new functions; new topics Animation, Sprites over the picture and Color cycling.</li>
+<li>The interface font has the letters for all 10 languages (also Œ œ Ÿ).</li>
+</ul></div>
+<div class="group" id="v1-21-about"><h3>About</h3><ul>
+<li>The firework of version 1.0 is gone again.</li>
+</ul></div>
+</section>
+<section class="version" id="v1-1">
+<header class="vhead"><h2>Version 1.1</h2><p class="tag">Layers, bending, large patterns, gradient transitions and many more C64 file formats.</p></header>
+<div class="hl">
+<div class="card"><h3>Layers</h3><p>Up to 15 paint layers plus the template, free layers that ignore the color rules.</p></div>
+<div class="card"><h3>Bend</h3><p>Bend a selection or a brush into an arch with two handles.</p></div>
+<div class="card"><h3>Patterns</h3><p>42 large patterns, a pattern editor and selections as patterns.</p></div>
+<div class="card"><h3>Gradient fill</h3><p>17 transitions from Bayer to Floyd-Steinberg, with mix width.</p></div>
+<div class="card"><h3>Picture → chars</h3><p>Turn a picture into a character set, map and colors, with a ready viewer program.</p></div>
+<div class="card"><h3>More formats</h3><p>Advanced Art Studio, Amica Paint, Drazpaint, Vidcom, Hi-Eddi and many more.</p></div>
+</div>
+<div class="group" id="v1-1-layers"><h3>Layers</h3><ul>
+<li>Up to 15 paint layers plus the template (16 in total). New, Delete, Duplicate, Up / Down, Merge down and Rename in the Layers panel and the Layer menu.</li>
+<li>Free layers ("F"): a free layer ignores the multicolor / hires color rules and never changes the layers below it.</li>
+<li>Saving a picture with free layers as KLA, Art Studio, Doodle or PRG shows a warning with a preview (converted / picture / split): all layers are merged and every cell gets its most frequent colors.</li>
+<li>The project file (.c64dp) keeps all layers, their names, order and free flags. Projects without the new features can still be opened by version 1.0.</li>
+</ul></div>
+<div class="group" id="v1-1-selection-and-brushes"><h3>Selection and brushes</h3><ul>
+<li>Bend: bend a selection or a brush horizontally (an arch) or vertically (sideways) with two handles; the highest point of the curve can be moved. Brushes → Bend brush ...</li>
+<li>Snap to grid: new selections cover whole cells.</li>
+<li>Copy into the other page: copies the selection (or the whole picture) of the active layer to the same place and layer on the other page; background-colored pixels are left out, so the other page shows through (for example a logo with a hole over a pattern).</li>
+</ul></div>
+<div class="group" id="v1-1-patterns"><h3>Patterns</h3><ul>
+<li>42 new large patterns, always square on screen: 16×16, 32×32 and 64×64 screen pixels (multicolor 8×16, 16×32, 32×64 pixels).</li>
+<li>Pattern editor (New pattern ..., Edit ..., right-click a pattern).</li>
+<li>Selection as pattern (Selection menu).</li>
+<li>Your own patterns are saved as PNG files in a pattern folder that is asked for once (Options → Pattern folder ...).</li>
+<li>The pattern list scrolls.</li>
+</ul></div>
+<div class="group" id="v1-1-gradient-fill"><h3>Gradient fill</h3><ul>
+<li>17 transitions: None, Classic 25/50/75 %, Bayer 2×2/4×4/8×8, Blue noise, Lines, Cluster dots, the artist styles Artist, Scanlines, Checker and Stripes, and Floyd-Steinberg, Stucki, Sierra, Atkinson and Jarvis.</li>
+<li>Mix width: how wide the transition between two color bands is.</li>
+</ul></div>
+<div class="group" id="v1-1-font-editor"><h3>Font editor</h3><ul>
+<li>Picture → chars: turns a 320×200 picture (image file or the current picture) into a character set plus a 40×25 map and the colors, in hires or multicolor. Equal characters are stored once; when more than 256 (or a lower limit) are needed, a warning appears and the most similar characters are merged. Image adjustments (automatic contrast, brightness, contrast, saturation, hue, gamma), no dithering.</li>
+<li>Export: the viewer program (.asm), the data (_data.asm with !byte lines for the character set, map and colors) and a ready PRG. The built-in assembler gives the same bytes as ACME.</li>
+</ul></div>
+<div class="group" id="v1-1-more-file-formats"><h3>More file formats</h3><ul>
+<li>Save and load: Advanced Art Studio (.ocp), Amica Paint (.ami), Koala compressed (.gg), Drazpaint (.drz, packed), Image System (.ism), Vidcom 64 (.vid), Blazing Paddles (.pi) and, for hires, Hi-Eddi (.hed) and Doodle compressed (.jj).</li>
+<li>Load only: Saracen Paint (.sar), Run Paint (.rpm, .rph), Interpaint (.ipt, .iph), Face Painter (.fpt), Image System hires (.ish).</li>
+<li>File → Export → Other C64 formats ... lists the formats for the current mode; they are also in Save as.</li>
+<li>Import &amp; convert: "Convert to" (multicolor, hires, hires free) and "Then save as": the imported picture is saved at once in the chosen format (all formats above, Koala, Art Studio, Doodle, PRG, ACME or raw data); Ctrl+S then saves into this file.</li>
+<li>ACME program + data: name.asm (viewer), name_data.asm (colors, bitmap, screen RAM, color RAM as !byte lines) and name.prg – for every picture, whatever format it came from. Same bytes as ACME.</li>
+<li>Raw data + ACME source: bitmap, screen RAM and color RAM as .bin files plus an .asm file that includes them.</li>
+<li>Font editor, Picture → chars: a box in the window lists what the export saves (font, map, color map, colors).</li>
+</ul></div>
+<div class="group" id="v1-1-fixes"><h3>Fixes</h3><ul>
+<li>Dithering: the Bayer 8×8 matrix was built in 4×4 blocks and gave coarse checkerboards; it is now the real Bayer matrix (import, hires, gradients). Cell pattern no longer makes stripes (its first level is a checkerboard), and Clustered dot makes round dots on a diagonal grid in multicolor instead of horizontal dashes.</li>
+<li>Large brushes (for example a brush made from a big selection) are now shown completely and scaled down in the brush preview of the side panel and in the "My brushes" window.</li>
+<li>The undo memory is limited, so many huge layer changes can no longer use up all memory.</li>
+</ul></div>
+</section>
+<footer>All changes, also those of older versions, are in <code>CHANGELOG.txt</code>.</footer>
+</main>
+</div>
+<script>
+(function () {
+  var b = document.getElementById('theme'), r = document.documentElement;
+  try { var t = localStorage.getItem('rn-theme'); if (t) r.setAttribute('data-theme', t); } catch (e) {}
+  b.addEventListener('click', function () {
+    var dark = r.getAttribute('data-theme') ? r.getAttribute('data-theme') === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    var n = dark ? 'light' : 'dark';
+    r.setAttribute('data-theme', n);
+    try { localStorage.setItem('rn-theme', n); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

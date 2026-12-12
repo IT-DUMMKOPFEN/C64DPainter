@@ -1,0 +1,3 @@
+unscii by viznut (https://github.com/viznut/unscii)
+
+From the unscii README: "You can consider it Public Domain (or CC-0)" - except the files derived from Unifont (unscii-16-full), which are not included here.

@@ -42,6 +42,9 @@ type Selection struct {
 	bendFrom  bend
 	snapAX    int // first corner of a snapped selection
 	snapAY    int
+	// lasso and magic wand (1.2): mask over the selected rectangle (nil = all)
+	mask  []bool
+	lasso []pt
 }
 
 // xform ist die Transformation der schwebenden Auswahl (in Hires-Einheiten).
@@ -181,16 +184,19 @@ func (a *App) selLift(copy bool) {
 		return
 	}
 	x0, y0, x1, y1 := a.selRect()
-	s.src = a.grab(a.pic, x0, y0, x1, y1, s.transpBG)
+	s.src = a.maskBrush(a.grab(a.pic, x0, y0, x1, y1, s.transpBG))
 	s.before = a.pic.Clone()
 	s.under = a.pic.Clone()
 	if !copy {
 		for y := y0; y <= y1; y++ {
 			for x := x0; x <= x1; x++ {
-				s.under.Erase(x, y) // transparent (without layers: %00)
+				if a.inMask(x, y) {
+					s.under.Erase(x, y) // transparent (without layers: %00)
+				}
 			}
 		}
 	}
+	s.mask = nil
 	w, h := x1-x0+1, y1-y0+1
 	s.xf = identity(float64(x0)+float64(w)/2, float64(y0)+float64(h)/2)
 	s.persp.off = [4]float64{}
@@ -386,7 +392,7 @@ func (a *App) selectInput(px, py int, over bool) {
 			x0, y0, x1, y1, _ := a.selBox()
 			s.startBox = [4]float64{x0, y0, x1, y1}
 			s.dpx, s.dpy = a.screenToPicF(in.MX, in.MY)
-		case s.state != selNone && a.selContainsScreen(in.MX, in.MY):
+		case s.state != selNone && a.selContainsScreen(in.MX, in.MY) && (s.state != selSelected || a.inMask(px, py)):
 			if s.state == selSelected {
 				// the original stays; Shift moves it (cuts it out)
 				a.selLift(!in.Mods.Shift)
@@ -402,6 +408,18 @@ func (a *App) selectInput(px, py int, over bool) {
 				a.selCommit()
 			}
 			x, y := clampP(px, py)
+			s.mask, s.lasso = nil, nil
+			switch a.set.SelShape {
+			case 1: // lasso
+				s.state = selMarking
+				s.lasso = []pt{{x, y}}
+				s.x0, s.y0, s.x1, s.y1 = x, y, x, y
+				s.dragMode = 6
+				return
+			case 2: // magic wand
+				a.magicWand(x, y, in.Mods.Shift)
+				return
+			}
 			s.state = selMarking
 			s.snapAX, s.snapAY = x, y
 			s.x0, s.y0 = a.snapSel(x, y, true)
@@ -449,7 +467,19 @@ func (a *App) selectInput(px, py int, over bool) {
 		case 5:
 			mx, my := a.screenToPicF(in.MX, in.MY)
 			a.bendDrag(s.bendFrom, mx-s.dpx, my-s.dpy)
+		case 6:
+			x, y := clampP(px, py)
+			if l := s.lasso[len(s.lasso)-1]; l.X != x || l.Y != y {
+				s.lasso = append(s.lasso, pt{x, y})
+				s.x0, s.y0 = min(s.x0, x), min(s.y0, y)
+				s.x1, s.y1 = max(s.x1, x), max(s.y1, y)
+			}
 		}
+		return
+	}
+	if s.dragMode == 6 {
+		a.lassoDone()
+		s.dragMode = 0
 		return
 	}
 	// losgelassen
@@ -642,7 +672,7 @@ func (a *App) selCurrentBrush() *CustomBrush {
 		return trimBrush(s.out)
 	case selSelected:
 		x0, y0, x1, y1 := a.selRect()
-		return a.grab(a.pic, x0, y0, x1, y1, s.transpBG)
+		return a.maskBrush(a.grab(a.pic, x0, y0, x1, y1, s.transpBG))
 	}
 	return nil
 }
@@ -670,10 +700,13 @@ func (a *App) selDelete() {
 		x0, y0, x1, y1 := a.selRect()
 		for y := y0; y <= y1; y++ {
 			for x := x0; x <= x1; x++ {
-				a.pic.Erase(x, y)
+				if a.inMask(x, y) {
+					a.pic.Erase(x, y)
+				}
 			}
 		}
 		s.state = selNone
+		s.mask = nil
 	case selFloating:
 		a.pic.CopyFrom(s.under)
 		a.pushUndo(s.before)
@@ -721,6 +754,7 @@ func (a *App) selectAll() {
 	a.commitOrCancelForHistory()
 	a.setTool(ToolSelect)
 	a.sel.state = selSelected
+	a.sel.mask = nil
 	a.sel.x0, a.sel.y0, a.sel.x1, a.sel.y1 = 0, 0, picW-1, c64.H-1
 }
 
@@ -770,7 +804,14 @@ func (a *App) drawSelection() {
 	}
 	m := a.img
 	phase := int(a.now/80) % 8
-	dashedFrame(m, gfx.Rect{X: r.X - 1, Y: r.Y - 1, W: r.W + 2, H: r.H + 2}, 0xFFFFFF, 0x000000, phase)
+	if s.dragMode == 6 || s.mask != nil {
+		a.drawMaskOutline()
+		if s.dragMode == 6 {
+			return
+		}
+	} else {
+		dashedFrame(m, gfx.Rect{X: r.X - 1, Y: r.Y - 1, W: r.W + 2, H: r.H + 2}, 0xFFFFFF, 0x000000, phase)
+	}
 	if s.state == selMarking {
 		w := absI(s.x1-s.x0) + 1
 		h := absI(s.y1-s.y0) + 1

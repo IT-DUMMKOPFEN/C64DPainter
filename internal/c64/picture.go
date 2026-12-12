@@ -458,3 +458,36 @@ func (p *Picture) Equal(q *Picture) bool {
 	}
 	return true
 }
+
+// Fits reports whether pixel (x, y) can take color c without a color clash in its cell.
+func (p *Picture) Fits(x, y int, c uint8) bool {
+	if x < 0 || y < 0 || x >= p.Width() || y >= H {
+		return false
+	}
+	c &= 15
+	if c == p.BG || p.ColorAt(x, y) == c {
+		return true
+	}
+	if p.Hires() {
+		if p.Mode == ModeFree || !p.Layered || p.IsFree(p.Active) {
+			return true
+		}
+		_, n := p.hCellColors(p.Cell(x, y), x, y, c+1)
+		return n <= 2
+	}
+	cell := CellOf(x, y)
+	if p.Layered {
+		if p.Free[p.Active] {
+			return true
+		}
+		cnt, n := p.cellUnion(cell, x, y)
+		return cnt[c] > 0 || n < 3
+	}
+	for s := 1; s <= 3; s++ {
+		if p.SlotColor(cell, s) == c {
+			return true
+		}
+	}
+	u := p.Usage(cell, x, y)
+	return u[1] == 0 || u[2] == 0 || u[3] == 0
+}

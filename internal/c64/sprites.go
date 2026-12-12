@@ -46,6 +46,10 @@ type SpriteBank struct {
 	AnimFrom, AnimTo int
 	AnimFPS          int
 	AnimPingPong     bool
+	// sprite group (1.2): GroupW × GroupH sprites edited as one picture,
+	// Group holds the sprite numbers row by row
+	GroupW, GroupH int
+	Group          []int
 }
 
 // NewSpriteBank returns a bank with one empty multicolor sprite.
@@ -57,6 +61,7 @@ func NewSpriteBank() *SpriteBank {
 func (b *SpriteBank) Clone() *SpriteBank {
 	c := *b
 	c.Sprites = append([]Sprite(nil), b.Sprites...)
+	c.Group = append([]int(nil), b.Group...)
 	return &c
 }
 
@@ -339,6 +344,9 @@ type spriteFile struct {
 	AnimFPS      int                `json:"animFPS"`
 	AnimPingPong bool               `json:"animPingPong"`
 	Sprites      []spriteFileSprite `json:"sprites"`
+	GroupW       int                `json:"groupW,omitempty"`
+	GroupH       int                `json:"groupH,omitempty"`
+	Group        []int              `json:"group,omitempty"`
 }
 
 const spriteFormat = "c64dpainter-sprites"
@@ -346,7 +354,8 @@ const spriteFormat = "c64dpainter-sprites"
 // Marshal writes the project file (JSON).
 func (b *SpriteBank) Marshal() ([]byte, error) {
 	f := spriteFile{Format: spriteFormat, Version: 1, Background: int(b.BG), Multicolor1: int(b.MC1), Multicolor2: int(b.MC2),
-		AnimFrom: b.AnimFrom, AnimTo: b.AnimTo, AnimFPS: b.AnimFPS, AnimPingPong: b.AnimPingPong}
+		AnimFrom: b.AnimFrom, AnimTo: b.AnimTo, AnimFPS: b.AnimFPS, AnimPingPong: b.AnimPingPong,
+		GroupW: b.GroupW, GroupH: b.GroupH, Group: b.Group}
 	for _, s := range b.Sprites {
 		f.Sprites = append(f.Sprites, spriteFileSprite{hex.EncodeToString(s.Data[:]), s.Multi, int(s.Color), s.ExpandX, s.ExpandY})
 	}
@@ -360,7 +369,8 @@ func LoadSpriteBank(data []byte) (*SpriteBank, error) {
 		return nil, errors.New("not a C64 DPainter sprite file")
 	}
 	b := &SpriteBank{BG: uint8(f.Background) & 15, MC1: uint8(f.Multicolor1) & 15, MC2: uint8(f.Multicolor2) & 15,
-		AnimFrom: f.AnimFrom, AnimTo: f.AnimTo, AnimFPS: f.AnimFPS, AnimPingPong: f.AnimPingPong}
+		AnimFrom: f.AnimFrom, AnimTo: f.AnimTo, AnimFPS: f.AnimFPS, AnimPingPong: f.AnimPingPong,
+		GroupW: f.GroupW, GroupH: f.GroupH, Group: f.Group}
 	for i, fs := range f.Sprites {
 		if i >= MaxSprites {
 			break
@@ -377,7 +387,24 @@ func LoadSpriteBank(data []byte) (*SpriteBank, error) {
 		b.Sprites = []Sprite{{Multi: true, Color: 1}}
 	}
 	b.ClampAnim()
+	b.ClampGroup()
 	return b, nil
+}
+
+// ClampGroup keeps the sprite group valid.
+func (b *SpriteBank) ClampGroup() {
+	if b.GroupW < 1 || b.GroupH < 1 || b.GroupW*b.GroupH > 16 {
+		b.GroupW, b.GroupH, b.Group = 0, 0, nil
+		return
+	}
+	n := b.GroupW * b.GroupH
+	for len(b.Group) < n {
+		b.Group = append(b.Group, len(b.Group))
+	}
+	b.Group = b.Group[:n]
+	for i := range b.Group {
+		b.Group[i] = min(max(b.Group[i], 0), len(b.Sprites)-1)
+	}
 }
 
 // ClampAnim keeps the animation settings valid.

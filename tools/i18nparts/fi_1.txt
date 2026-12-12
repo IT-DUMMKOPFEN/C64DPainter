@@ -1,0 +1,420 @@
+1	   ·   napsauta tai vedä kehyksen sijoittamiseksi, nuolinäppäimet siirtävät sitä
+2	   ·   napsauta ensimmäistä solua; solut luetaan rivi kerrallaan
+3	   ·   verrataan ROMiin
+4	  (paperi)
+5	  ·  laaj.
+6	  ·  oikea napsautus: muokkaa
+7	  ·  tarttuu soluruudukkoon
+8	 (Vaihto+X poistaa sen käytöstä)
+9	 (T näyttää/piilottaa sen)
+10	 (vetäminen asettaa suunnan vapaasti)
+11	 (vapaa taso – ei värisääntöjä)
+12	 (piilotettu taso)
+13	 (piilotettu – näytä se nähdäksesi, mitä maalaat)
+14	 (oma)
+15	 (vain luku – tallenna projektina tai muussa muodossa)
+16	 (käytetään, kun väri on korvattava täydessä solussa)
+17	 [sivu 2]
+18	-tiedostoja voi vain lukea. Valitse toinen muoto.
+19	 noudattaa taas värisääntöjä – värit, jotka eivät mahtuneet, saivat solunsa lähimmän värin
+20	-muoto ei voi sisältää tätä kuvaa. Valitse toinen muoto.
+21	 piilotettu – sen värit lasketaan silti solusääntöihin
+22	 on
+23	 on jo tyhjä
+24	 on tyhjä tai taustaa
+25	 on nyt vapaa: se ohittaa värisäännöt (C64-tiedostot muuntavat kuvan tallennettaessa)
+26	 ei ole käytössä kuvassa
+27	 on taustaväri – sitä ei koskaan muuteta
+28	 on taustaväri – pikseleistä tulee taustapikseleitä (%00)
+29	 yhdistetty alla olevaan tasoon
+30	 siirretty alas
+31	 siirretty ylös
+32	 PETSCIIksi
+33	 ei sulkeutunut normaalisti viime kerralla.\n\n
+34	 kaikkine pikseleineen?
+35	 · animaatioalue %d–%d
+36	 · alhaalla
+37	 · mahtuu reunaan (%d Hz)
+38	 · ulottuu näkyvään kuvaan (lievä välkyntä mahdollinen)
+39	 · ylhäällä
+40	 – %d pikseliä ei sopinut värisääntöihin siinä
+41	 – valitse mikä tahansa työkalu lopettaaksesi
+42	 – napsauta aluetta tai vedä suunnan ja leveyden asettamiseksi
+43	 – napsautus poistaa, oikea napsautus siirtää vasemmalle
+44	 – napsauta leimataksesi
+45	 – tarkalleen C64:n näytön koko, tuotu 1:1
+46	 – tässä:
+47	 – multicolor-pikselit, tuotu 1:1
+48	 – multicolor-versio
+49	 – pakattu
+50	 – näkyvät tasot yhdistetty. Tallenna .c64dp-muodossa säilyttääksesi tasot.
+51	 – skaalataan kokoon 320 × 200
+52	 – reunan värillä
+53	! Paina F1 saadaksesi ohjeen.
+54	" on jo olemassa. Napsauta Tallenna uudelleen korvataksesi sen.
+55	%.1f kt (%d tavua)
+56	%01 Näyttö ylä
+57	%10 Näyttö ala
+58	%11 Väri-RAM
+60	%d %s – vasen: väri 1, oikea: väri 2, Ctrl+napsautus: tausta
+61	%d sivellintä
+62	%d solua: taustaväri alueella ($D021 on sama koko näytölle)
+63	%d solua: myös alueen ulkopuoliset pikselit liikkuisivat
+64	%d merkkiä valittu
+65	%d merkkiä: $%02X – $%02X
+66	%d ristiriitaa korjattu
+67	%d ristiriitaa ratkaistu, %d pikseliä sai samankaltaisen soluvärin
+68	%d eri merkkiä · %d sarjassa (256:sta) · kartta 40 × 25
+69	%d ryhmää · %d tavua/ruutu
+70	%d uutta
+71	%d / %d voidaan korjata ilman näkyvää muutosta
+72	%d / %d solussa on liian monta väriä
+73	%d korvattu
+74	%d pikseliä
+75	%d pikseliä lisätty kohteeseen "%s" – kuva pysyy samana
+76	%d satunnaista askelta · jakso %.2f s
+77	%d aluetta  ·  ruutu %d  ·  %s
+78	%d hajapikseliä poistettu kohteesta "%s"
+79	%d paikkaa on kahdella alueella – ne seuraavat ylempää
+80	%d paikkaa %d solussa
+81	%d spriteä vaakaan, %d pystyyn
+82	%d askelta taakse, %d eteen
+83	%d askelta · jakso %d ruutua = %.2f s
+84	%d askelta, yksi joka %d ms · jakso %.2f s
+89	%s reuna X %2d  Y %3d   Sprite %d   %s
+90	%s ei ole merkistö (2048 tavua)
+91	Väriä %s käyttää %d pikseliä %d solussa.
+92	%s / %s kopioitu sivulle %d (%d pikseliä, tausta jätetty pois)
+93	%s sprite %d: %s
+94	%s · %d × %d näyttöpikseliä
+95	%s → %s – napsautus: seuraava väri, oikea napsautus: askel tummemmaksi
+97	(kysytään tallennettaessa)
+98	(ei sopivia tiedostoja)
+99	(ei viimeaikaisia tiedostoja)
+100	(ei mitään)
+101	) lisätty siveltimeen
+102	) on läpinäkyvä  ·  Vaihto+B = vakiosivellin
+103	+ Uusi
+104	, %d ei mahdollista
+105	, %d ei mahdollista (solussa ei vapaata väripaikkaa)
+106	, kaikki näkyvät tasot yhdistetään ja jokainen solu
+107	. Kuva näyttää samalta.
+108	. Kumoa näppäimillä Ctrl+Z.
+110	.asm, _data.asm (!byte) ja .prg
+111	.bin-tiedostot omiin ohjelmiisi
+113	0  Läpinäkyvä (tausta)
+114	16 käsin pikselöityä C64-scenen kuvaa, analysoitu kuvio kuviolta
+115	160 × 200 pikseliä, kaksi kertaa leveämpiä
+116	1× ja 2× (laajenna X/Y)
+117	2 väriä, kun viedään C64:lle
+118	2 näyttöpikseliä leveä. 8×8 = tasan yksi värisolu.
+119	2×1-pikseli
+120	3 väriä
+121	3 väriä: vaalea → tumma
+122	3 × 7, yksi multicolor-solu
+123	320 × 200 pikseliä
+124	3D-palikka
+125	4 väriä
+126	4 väriä: vaalea → tumma
+127	4 × 8 -solut: tausta + 3 väriä
+128	4 × 8 kaksinkertaisen leveää pikseliä neljällä värillä (bitit säilyvät, kuten C64:ssä) – C vaihtaa
+129	40 × 25 solua muodostavat 160 × 200 pikselin kuvan.
+130	5 väriä
+131	5 väriä: tumma → vaalea → tumma
+132	5 väriä: vaalea → tumma
+133	5 väriä: vaalea → tumma → vaalea
+134	8 × 8 -solut: 2 väriä kussakin
+135	8 × 8 pikseliä merkkivärillä
+136	8 × 8, pienet / isot kirjaimet
+137	8×8-solu
+138	: napsauta lukitaksesi / avataksesi
+140	> **Macilla:** pikanäppäimet käyttävät Komento-näppäintä (näytetään Cmd) ja Optio-näppäintä. Väriä 2 varten käytä hiiren oikeaa painiketta tai kahden sormen napsautusta ohjauslevyllä. Kun pidät Komento- tai Control-näppäintä painettuna maalatessa, piirtyy suora viiva. Ohjauslevyllä kaksi sormea siirtää näkymää, nipistys zoomaa, ja myös Cmd + kaksi sormea zoomaa.
+144	Hires-kuvaa ei voi tallentaa Koala-muotoon (multicolor). Valitse .c64dp, .art, .dd, .png tai .prg.
+145	Multicolor-kuvaa ei voi tallentaa hires-tiedostoksi. Valitse .c64dp, .kla, .png tai .prg.
+146	Piirto-ohjelma C64:n bittikarttatiloille (multicolor ja hires) –
+148	ACME-assembler-lähdekoodi (*.asm)
+149	ACME-ohjelma + data (.asm)
+150	ACME-ohjelma + data (.asm, .prg) …
+151	ACME-ohjelma + data …
+152	ACME-lähdekoodi (*.asm)
+153	ACME-lähdekoodi (.asm) …
+154	ACME-lähdekoodi + raakadata (*.asm)
+155	ACME-lähdekoodi sivureunalla (.asm) – kokeellinen …
+156	Tietoja:
+157	Tietoja C64 DPainterista
+158	Kuvan yläpuolella
+159	Aktiivinen taso
+160	Todellinen koko (100 %)
+161	Lisää
+162	Lisää väri:
+163	Lisää fontti
+164	Lisää tyhjä taso aktiivisen yläpuolelle
+165	Lisää fontti …
+166	Lisää alueeseen pikselit, jotka liikkuisivat muutenkin – ihanteellinen vedelle
+167	Säädä kuvaa
+168	Säädöt
+170	Jälkeen
+171	"Tuo"-toiminnon jälkeen kuva tallennetaan heti tähän muotoon (tiedostonimi kysytään)
+172	Korjauksen jälkeen soluvärit muuttuivat: siirrä tämä kuva piirto-ohjelmaan
+173	Airbrush
+174	Airbrush (A)
+175	Kaikki
+176	Kaikki %d solua sopivat C64:lle (≤ %d väriä + tausta)
+177	Kaikki %d solua sopivat C64:lle (≤ 2 väriä)
+178	Kaikki 256 merkkiä peräkkäin, 40 riviä kohden, 320 × 200 -kuvana
+179	Kaikki 256 merkkiä peräkkäin, 40 riviä kohden, C64-bittikarttana (hires: Art Studio, multicolor: Koala)
+180	Kaikki värit kirkkauden mukaan
+181	Kaikki tiedostot
+182	Kaikki tasot tyhjennetty (taustaväri säilytetty)
+183	Kaikki tuetut tiedostot
+184	Myös animaationa seuraavissa spriteissä
+185	Myös käännetyt merkit
+191	Tyhjä merkistö
+192	Analyysi
+193	Kulma
+194	Animoidut värit (napsautus poistaa):
+195	Animaatio
+196	Animaatio viety: %s (%d ruutua, %d tavua)
+197	Animaatio: spritet %d–%d, %d° askelta kohden – välilyönti toistaa
+198	Toinen luku antaa eri raidat
+199	Mikä tahansa kulma, myötä- tai vastapäivään, myös animaationa (Vaihto+R)
+200	Lisää loppuun
+201	Pätee poimittaessa ja toiminnossa "Käytä siveltimenä"
+202	Käytä
+203	Kaaret
+204	Alue
+205	Järjestely
+206	Merkkien järjestely (myös Merkit-valikossa)
+213	Taiteilija
+214	Taiteilijaparit
+215	Kuten Retropixelsin verkkoversio: Bayer 2×2, YUV, yleisimmät värit, automaattinen kontrasti
+216	Enintään %d piirtotasoa (sekä mallipohja)
+217	Enintään 64 ruutua
+219	Auto
+220	Automaattinen varmuuskopio (3 minuutin välein)
+221	Automaattinen varmuuskopio epäonnistui:
+222	Automaattinen varmuuskopio pois
+223	Automaattinen varmuuskopio päällä: 3 minuutin välein kansioon
+224	Automaattinen rasterointi (%s): %d pikseliä muutettu
+225	Automaattinen rasterointi (kokeellinen)
+226	Rasteroi koko kuva automaattisesti …
+227	Automaattinen rasterointi toimii vain multicolor-kuvissa
+228	Automaattinen rasterointi … (kokeellinen)
+229	Automaattinen kontrasti
+230	Automaattinen kontrasti: venytä jokainen värikanava
+231	Keskiarvo
+232	Akseli X
+233	Akseli Y
+234	Akseli keskelle
+235	Edestakaisin
+236	Takaisin ROM-merkkiin
+237	Takaisin C64-ROMin merkkiin
+238	Takaisin alkuperäiseen kuvaan
+239	Takaisin alkuperäiseen kuvaan (alueet säilyvät)
+240	Takaisin kuvaan
+241	Takaisin kuvaan sellaisena kuin se ladattiin (alueet säilyvät)
+242	Tausta
+243	Tausta $D021
+244	Tausta ($D021)
+245	Tausta ($D021, bittipari %00)
+246	Tausta (läpinäkyvä)
+247	Taustaväri ($D021)
+248	Taustaväri ($D021):
+249	Taustaväri läpinäkyvä
+250	Tausta: %s  ·  kaikkia 4 väriä käyttävät solut: %d / 1000  ·  paletti: %s
+252	Varmuuskopio tallennettu kansioon
+254	Taaksepäin
+255	Kori
+256	Korinpunos
+259	Bayer 4×4, YUV, paras vastaavuus, automaattinen kontrasti – rauhalliset kuviot, aidot värit
+261	Ennen
+262	Takana (seinä)
+263	Kuvan alapuolella
+264	Taivuta (kahvat)
+265	Taivuta sivellintä …
+266	Taivutuskahvat
+267	Taivuta koko valinta: vedä kahvaa poikittain taivuttaaksesi, reunaa pitkin siirtääksesi korkeinta kohtaa
+268	Taivutus: vedä kahvaa – sitten "Käytä siveltimenä" tai Käytä
+269	Viiste
+270	Isot kivet
+271	Iso ruudukko
+272	Isot ympyrät
+273	Isot pisteet
+274	Isot suomut
+275	Isot aallot
+277	Bittikarttafontit
+278	Sekoita
+279	Palikka (tiukka)
+280	Palikkakynä 2×2
+281	Palikat
+282	Palikat & sävyt
+283	Sininen
+284	Sininen (täysi)
+285	Sininen kohina
+286	Lihavoitu
+287	Reuna
+288	Reuna ($D020)
+289	Reunan väri ($D020):
+290	Molemmat
+291	Tiilet
+292	Kirkkaus
+293	Sivellin
+294	Sivellin %s %d (+/− muuttaa kokoa)
+295	Sivellin valintana (sen muuntamiseksi)
+296	Sivellin säilyttää omat värinsä
+297	Sivellin ladattu:
+298	Sivellin merkitsee kokonaisia soluja
+299	Sivellin tallennettu:
+300	Siveltimen koko
+301	Sivellin:
+302	Sivellin: %d × %d näyttöpikseliä
+303	Siveltimet
+306	C64 DPainter -fontti (*.c64font)
+307	C64 DPainter -projekti
+308	C64 DPainter -projekti tasoineen (*.c64dp)
+309	C64 DPainter -spritet (*.c64sprites)
+311	C64 ROM korkea
+312	C64:n perusteet
+314	C64-merkistö
+315	C64-merkistö (*.64c, *.bin, *.chr)
+316	C64-merkistö, multicolor
+317	C64-tarkistus
+318	C64-fontti pienet kirjaimet
+319	C64-fontti isot kirjaimet
+320	C64-fontit: isot kirjaimet / grafiikka tai pienet kirjaimet -merkistö
+321	C64-kuva
+322	C64-ohjelma (*.prg)
+323	C64-ohjelma (.prg)
+324	C64-ohjelma (.prg) …
+325	C64-ohjelma sivureunalla (.prg) – kokeellinen …
+328	C: vaihda (bitit säilyvät, kuten C64:ssä)
+329	CRT-esikatselu
+330	CRT-esikatselu avattu (Vaihto+V sulkee sen)
+331	CRT-esikatseluikkuna
+332	CRT-esikatseluikkuna (Vaihto+V)
+333	Peruuta
+334	Tiedostoa ei voi avata:\n
+335	Tiedostoa ei voi lukea:\n
+336	Kuvaa ei voi lukea: %v
+337	Sivellintä ei voi lukea:\n
+338	Tiedostoa ei voi lukea:\n
+339	Fonttiarkkia ei voi lukea:\n
+340	Kuvaa ei voi lukea:\n
+341	Tätä kuvaa ei voi käyttää siveltimenä:\n
+342	Soluvärin vaihto
+343	Soluvärin vaihtosivellin
+344	Soluvärin vaihtosivellin: vaihda väri solu kerrallaan
+345	Soluvärit
+346	Soluvärit:
+347	Soluruudukko
+348	Solusiirtymä
+349	Solukorjaus
+350	Solukorjaussivellin
+351	Solukorjaus: %d solua korjattu
+352	Solukorjaus: maalaa liian moniväristen solujen yli
+353	Soluvaihtosivellin:
+354	Solu hiiren alla
+355	Solut
+356	Soluissa voi olla yli 2 väriä; ne vähennetään, kun viet C64:lle.
+357	Vähintään puoliksi merkityt solut täyttyvät, muut tyhjenevät
+358	Solut → merkit
+359	Keskikohta
+360	Ketju
+361	Muuta värejä …
+362	Muuta vain merkkejä, säilytä niiden värit (3)
+363	Muuta vain merkkien väriä (2)
+364	Muutetut pikselit: %d  ·  solut uusin värein: %d  ·  tausta pysyy: %s
+365	Muutokset
+366	Muutokset näkyvät heti kuvassa. Väri
+367	Merkki
+368	Merkki
+369	Merkki $%02X   ·   %s   ·   %s
+370	Merkkiväri
+371	Merkkiväri (0–7)
+372	Merkkiruudukko ja järjestys …
+373	Merkin korkeus
+374	Vain merkki
+375	Merkistö
+376	Merkistö tiedostosta %s: %d merkkiä – Tiedosto "Vie kuva" tallentaa myös kartan
+377	Merkistöt (*.c64font, *.bin, *.64c)
+378	Merkin leveys
+379	Merkit
+380	Merkeistä 128–255 tulee käänteiset merkit 0–127
+381	Merkit, jotka eroavat enintään näin monella pikselillä, yhdistetään
+382	Ruudukko
+383	Ruudukko 2×2
+384	Ruudukko 4×4
+385	Ruudukko 8
+386	Shakkilauta 1/2
+387	Sahalaita
+388	Valitse automaattisesti
+389	Valitse kansio
+390	Valitse liukuväri …
+391	Valitse paletti (%d palettia)
+392	Valitse paletti …
+393	Valitse kuvioillesi kansio (kaikki kuvasi käyttävät sitä)
+394	Valitse työkansio
+395	Valitse …
+396	Kromi
+397	Ympyrä
+398	Ympyrä (C) / täytetty (Vaihto+C)
+399	Klassinen 25/50/75 %
+400	Klassinen 5×7
+401	Klassinen värikierto: värit kulkevat ketjun läpi
+402	Siivoa
+403	Siivoa käyttämättömät soluvärit
+404	Tyhjennä
+405	Tyhjennä:
+406	Tyhjennä aktiivinen taso
+407	Tyhjennä luettelo
+408	Tyhjennä kuva
+409	Tyhjennä sivureuna
+410	Tyhjennä maski
+411	Tyhjennys, käännös, peilaus, kopiointi ja liittäminen koskevat kaikkia valittuja merkkejä.
+412	Napsauta solua ja kirjoita (6)
+413	Napsauta paikkaa valitaksesi sen spriten.
+414	Napsauta tilaa palataksesi (tai siirtyäksesi) siihen. Harmaa: kumotut vaiheet, jotka voit tehdä uudelleen.
+415	Napsauta ja kirjoita – Enter tai Esc lopettaa
+416	Napsauta aluetta täyttääksesi sen siitä kohdasta. Napsauta ja vedä asettaaksesi suunnan ja leveyden.
+417	Napsauta aluetta: liukuväri alkaa napsautuskohdasta. Napsauta ja vedä: veto asettaa suunnan ja leveyden.
+418	Napsauta tai vedä: valitse näkyvä alue
+419	Napsauta tai vedä: yksittäisiä sivellinpainalluksia  ·  Ctrl = suora viiva
+420	Napsauta tämän osion pienentämiseksi
+421	Napsauta tämän osion näyttämiseksi
+422	Napsauta ja napsauta sitten yllä olevasta luettelosta spriteä tälle paikalle
+423	Napsautus: täytä samanvärinen alue (kuviolla)
+424	Napsautus: täytä alue liukuvärillä siitä kohdasta  ·  veto: suunta ja leveys  ·  Vaihto+F: valitse liukuväri
+425	Napsautus: maalaa tälle tasolle
+426	Napsautus: valitse väri (vasen = väri 1, oikea = väri 2)
+427	Napsautus: aseta väriksi 1 (oikea napsautus: väri 2). Kaikki sen pikselit muuttuvat mukana.
+428	Napsautus: animoitujen värien (tai yhden värin) alue · Alt poistaa
+429	Napsautukset tarttuvat sprite-ruudukkoon (24×21)
+430	Leikepöytä on tyhjä
+431	Sulje
+432	Sulje PETSCII-editori
+433	Sulje värikierto
+434	Sulje fonttieditori
+435	Sulje sprite-editori
+436	Pilvet
+437	Ryhmäpisteet
+439	Karkeat pisteet
+440	Sar %2d  Rivi %2d   $%02X  %s
+441	Väri
+442	Väri %d / %d (vaalea → tumma) – napsauta ja valitse sitten väri oikealta
+443	Väri %d: %d %s
+444	Väri (A = automaattinen, käänteinen)
+445	Väri 1:
+446	Väri 1: %s · Väri 2: %s
+447	Väri 2
+448	Väri 2:
+449	Väri-RAM $D800
+450	Väriketju
+451	Väriristiriita (solu täynnä)
+452	Värikierto
+453	Värikierron ohje
+454	Värikiertoprojekti (*.d64cc)
+455	Värikierto toimii multicolor-kuvien kanssa. Vaihda kuva multicoloriksi (Tiedosto → Uusi, tai tuo multicolorina) – tai lataa Koala-kuva värikiertoikkunaan.
+456	Värikierto …
+457	Värien sovitus
+458	Värien sovitus:
+459	Pipetti
