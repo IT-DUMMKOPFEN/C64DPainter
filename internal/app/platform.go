@@ -12,6 +12,11 @@ var MacOS bool
 // Linux is set by the Linux front end (only changes the settings path shown).
 var Linux bool
 
+// UseSystemDialogs: on Linux the file dialogs of the desktop (zenity or kdialog)
+// are used only when chosen in Options; the built-in dialogs always open in the
+// program window.
+func (a *App) UseSystemDialogs() bool { return a.set.SystemDialogs }
+
 var (
 	reCtrl = regexp.MustCompile(`\b(Ctrl|Strg)\b`)
 	reAlt  = regexp.MustCompile(`\bAlt\b`)

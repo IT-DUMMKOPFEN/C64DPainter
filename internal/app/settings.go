@@ -25,6 +25,7 @@ type Settings struct {
 	Conflict      int    `json:"conflict"`
 	ProtectLayers bool   `json:"protectLayers"`
 	AspectBrush   bool   `json:"aspectBrush"`
+	SystemDialogs bool   `json:"systemDialogs,omitempty"` // Linux: file dialogs of the desktop (zenity/kdialog) instead of the built-in ones
 	ShowPanel     bool   `json:"showPanel"`
 	UIScale       int    `json:"uiScale"` // 1, 2 or 3 (0 = not chosen yet)
 	LastDir       string `json:"lastDir"`

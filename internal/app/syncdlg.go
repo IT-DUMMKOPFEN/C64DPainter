@@ -1,6 +1,7 @@
 package app
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -10,7 +11,7 @@ import (
 	"c64dpainter/internal/gfx"
 )
 
-// Built-in dialogs for platforms without native ones (Linux without zenity).
+// Built-in dialogs: the file dialogs on Linux (unless the desktop's are chosen in Options).
 // They run synchronously: the host passes a pump function that processes
 // window events and draws a frame; the dialog loops until it is closed.
 
@@ -459,27 +460,46 @@ func (d *fileDialog) drawNameAndFilter(a *App, r gfx.Rect, lx, lw, y int) int {
 	if len(d.filters) > 0 {
 		m.TextL(font.UI, gfx.Rect{X: lx, Y: y, W: 80, H: 24}, "Show", th.Text)
 		fx := lx + 80
-		for i, f := range d.filters {
-			label := f.Name
-			w := min(font.UI.Width(label)+20, lw-80)
-			if fx+w > r.Right() {
-				break
-			}
-			if u.ButtonEx("fd_f"+itoa(i), gfx.Rect{X: fx, Y: y, W: w, H: 24}, label, d.filter == i, true) {
-				d.filter = i
-				d.load(d.dir)
-				// in a save dialog the file type follows the chosen filter
-				if d.save && d.name != "" {
-					if p := strings.TrimPrefix(strings.Split(f.Pattern, ";")[0], "*"); strings.HasPrefix(p, ".") && p != ".*" {
-						d.name = strings.TrimSuffix(d.name, filepath.Ext(d.name)) + p
-						d.defExt = p[1:]
-					}
+		total := 0
+		for _, f := range d.filters {
+			total += font.UI.Width(f.Name) + 24
+		}
+		if total <= lw-80 { // all file types fit: one button each
+			for i, f := range d.filters {
+				w := font.UI.Width(f.Name) + 20
+				if u.ButtonEx("fd_f"+itoa(i), gfx.Rect{X: fx, Y: y, W: w, H: 24}, f.Name, d.filter == i, true) {
+					d.setFilter(i)
 				}
+				fx += w + 4
 			}
-			fx += w + 4
+		} else { // many file types: step through them
+			n := len(d.filters)
+			if u.Button("fd_fprev", gfx.Rect{X: fx, Y: y, W: 26, H: 24}, "◂") {
+				d.setFilter((d.filter + n - 1) % n)
+			}
+			mid := gfx.Rect{X: fx + 30, Y: y, W: lw - 80 - 60, H: 24}
+			m.Fill(mid, th.PanelAlt)
+			m.Frame(mid, th.BtnBorder)
+			label := fmt.Sprintf("%s  (%d/%d)", T(d.filters[d.filter].Name), d.filter+1, n)
+			m.TextC(font.UI, mid, gfx.Elide(font.UI, label, mid.W-12), th.Text)
+			if u.Button("fd_fnext", gfx.Rect{X: mid.Right() + 4, Y: y, W: 26, H: 24}, "▸") {
+				d.setFilter((d.filter + 1) % n)
+			}
 		}
 	}
 	return y
+}
+
+// setFilter shows the files of file type i; in a save dialog the name gets its extension.
+func (d *fileDialog) setFilter(i int) {
+	d.filter = i
+	d.load(d.dir)
+	if d.save && d.name != "" {
+		if p := strings.TrimPrefix(strings.Split(d.filters[i].Pattern, ";")[0], "*"); strings.HasPrefix(p, ".") && p != ".*" {
+			d.name = strings.TrimSuffix(d.name, filepath.Ext(d.name)) + p
+			d.defExt = p[1:]
+		}
+	}
 }
 
 func (d *fileDialog) drawButtons(a *App, r gfx.Rect) {

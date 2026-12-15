@@ -4,7 +4,7 @@
 
 A paint program for Windows, macOS (Apple silicon and Intel) and Linux for pictures in the **bitmap modes of the Commodore 64**: multicolor, hires and "hires free". Its look and controls follow Deluxe Paint and PyDPainter.
 
-Version 1.3 · Created by IT-Dummköpfen · Free for private use.
+Version 1.3.1 · Created by IT-Dummköpfen · Free for private use.
 
 ## Download
 
@@ -102,7 +102,7 @@ macOS (app for Apple silicon or Intel, can be built on any OS):
 
 ```
 CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o build/C64DPainter_arm64 ./cmd/c64dpainter
-python3 tools/macbundle.py build/C64DPainter_arm64 res/c64dpainter.png build 1.3
+python3 tools/macbundle.py build/C64DPainter_arm64 res/c64dpainter.png build 1.3.1
 # Intel: GOARCH=amd64
 ```
 
@@ -113,7 +113,7 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o c64
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o c64dpainter-arm64 ./cmd/c64dpainter
 ```
 
-On Linux the file dialogs of `zenity` or `kdialog` are used when installed, otherwise a built-in file browser (force it with `C64DPAINTER_DIALOGS=builtin`).
+On Linux the program uses its own file dialogs, which open in the program window. Options → File dialogs → Desktop uses `zenity` or `kdialog` instead (or start with `C64DPAINTER_DIALOGS=system`); if they cannot run, the built-in dialog opens.
 
 On a Mac you can additionally sign the bundle ad hoc with `codesign --force --deep -s - "build/C64 DPainter.app"`.
 

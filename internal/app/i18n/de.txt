@@ -2272,3 +2272,6 @@
 2572	Aktuelles Bild übernehmen
 2573	Das Bild, an dem du malst, wird zum Logo
 2574	Intro-Generator …
+2575	Dateidialoge
+2576	Eingebaut (im Programmfenster)
+2577	Vom Desktop (zenity / kdialog)

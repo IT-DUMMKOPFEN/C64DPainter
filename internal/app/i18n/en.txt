@@ -2288,3 +2288,6 @@
 2572	Use the current picture
 2573	The picture you are painting becomes the logo
 2574	Intro generator …
+2575	File dialogs
+2576	Built-in (in the program window)
+2577	Desktop (zenity / kdialog)

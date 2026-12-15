@@ -91,9 +91,19 @@ func u32s(v ...uint32) []byte {
 
 type linuxHost struct{}
 
+// dialogTool: the dialog program of the desktop, or "" for the built-in dialogs.
+// The built-in dialogs are the default: a dialog program opens its own window,
+// which some desktops put behind the program window or do not show at all.
+// Options -> File dialogs -> Desktop (or C64DPAINTER_DIALOGS=system) uses zenity/kdialog.
 func dialogTool() string {
-	if os.Getenv("C64DPAINTER_DIALOGS") == "builtin" {
+	switch os.Getenv("C64DPAINTER_DIALOGS") {
+	case "builtin":
 		return ""
+	case "system":
+	default:
+		if a == nil || !a.UseSystemDialogs() {
+			return ""
+		}
 	}
 	for _, t := range []string{"zenity", "kdialog"} {
 		if p, err := exec.LookPath(t); err == nil {
@@ -104,12 +114,14 @@ func dialogTool() string {
 }
 
 // runExternal runs a native dialog program while keeping the window painted.
-func runExternal(name string, args ...string) (string, bool) {
+// failed is true when the program could not run (not when the user cancelled):
+// then the built-in dialog is used instead.
+func runExternal(name string, args ...string) (p string, ok, failed bool) {
 	cmd := exec.Command(name, args...)
 	var out bytes.Buffer
 	cmd.Stdout = &out
 	if err := cmd.Start(); err != nil {
-		return "", false
+		return "", false, true
 	}
 	done := make(chan error, 1)
 	go func() { done <- cmd.Wait() }()
@@ -119,7 +131,13 @@ func runExternal(name string, args ...string) (string, bool) {
 		select {
 		case err := <-done:
 			p := strings.TrimSpace(out.String())
-			return p, err == nil && p != ""
+			if err != nil {
+				// zenity and kdialog end with 1 when the user cancels; other codes are errors
+				if ee, isExit := err.(*exec.ExitError); !isExit || ee.ExitCode() != 1 {
+					return "", false, true
+				}
+			}
+			return p, err == nil && p != "", false
 		case ev := <-events:
 			handleEvent(ev) // repaints only while inModal
 		}
@@ -156,7 +174,9 @@ func fileDialog(save bool, title string, fs []app.Filter, dir, name, defExt stri
 		for _, f := range fs {
 			args = append(args, "--file-filter="+f.Name+" | "+strings.ReplaceAll(f.Pattern, ";", " "))
 		}
-		return runExternal(tool, args...)
+		if p, ok, failed := runExternal(tool, args...); !failed {
+			return p, ok
+		}
 	case "kdialog":
 		var filt []string
 		for _, f := range fs {
@@ -166,7 +186,13 @@ func fileDialog(save bool, title string, fs []app.Filter, dir, name, defExt stri
 		if save {
 			mode = "--getsavefilename"
 		}
-		return runExternal(tool, mode, filepath.Join(start, name), strings.Join(filt, "\n"), "--title", title)
+		args := []string{mode, filepath.Join(start, name), strings.Join(filt, "\n"), "--title", title}
+		if win != 0 {
+			args = append(args, "--attach", fmt.Sprint(uint32(win)))
+		}
+		if p, ok, failed := runExternal(tool, args...); !failed {
+			return p, ok
+		}
 	}
 	inModal++
 	defer func() { inModal--; releaseAll() }()
@@ -658,7 +684,7 @@ func setIcon() {
 
 func fail(msg string) {
 	fmt.Fprintln(os.Stderr, "C64 DPainter: "+msg)
-	if tool := dialogTool(); filepath.Base(tool) == "zenity" {
+	if tool, err := exec.LookPath("zenity"); err == nil { // the program window could not open
 		exec.Command(tool, "--error", "--text="+msg).Run()
 	}
 	os.Exit(1)
@@ -808,9 +834,13 @@ func (linuxHost) ChooseFolder(title, dir string) (string, bool) {
 	}
 	switch filepath.Base(tool) {
 	case "zenity":
-		return runExternal(tool, "--file-selection", "--directory", "--title="+title, "--filename="+start+"/")
+		if p, ok, failed := runExternal(tool, "--file-selection", "--directory", "--title="+title, "--filename="+start+"/"); !failed {
+			return p, ok
+		}
 	case "kdialog":
-		return runExternal(tool, "--getexistingdirectory", start, "--title", title)
+		if p, ok, failed := runExternal(tool, "--getexistingdirectory", start, "--title", title); !failed {
+			return p, ok
+		}
 	}
 	inModal++
 	defer func() { inModal--; releaseAll() }()

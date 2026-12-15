@@ -294,6 +294,15 @@ func (a *App) buildMenus() {
 			item("About C64 DPainter", "", a.openAbout),
 		}},
 	}
+	if Linux {
+		for _, mn := range a.menus {
+			if mn.Title == "Options" {
+				mn.Items = append(mn.Items, sep(), head("File dialogs"),
+					check("Built-in (in the program window)", "", func() bool { return !a.set.SystemDialogs }, func() { a.set.SystemDialogs = false; a.saveSettings() }),
+					check("Desktop (zenity / kdialog)", "", func() bool { return a.set.SystemDialogs }, func() { a.set.SystemDialogs = true; a.saveSettings() }))
+			}
+		}
+	}
 }
 
 func (a *App) drawMenuBar() {

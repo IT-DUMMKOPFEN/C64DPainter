@@ -851,7 +851,7 @@ Werden Sprites mit dem Bild kombiniert, zählen die Bitpaare ` + "`%00`" + ` und
 	{id: "about", title: "Über C64 DPainter", body: `
 # Über C64 DPainter
 
-**Version 1.3** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
+**Version 1.3.1** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
 
 Läuft unter **Windows 11** (Windows 10 kann abstürzen), **macOS** (Apple Silicon und Intel) und **Linux**.
 
