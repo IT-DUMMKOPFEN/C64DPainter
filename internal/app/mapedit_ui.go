@@ -702,10 +702,13 @@ func (a *App) mapExport(kind string) {
 	var files []out
 	switch kind {
 	case "prg":
-		prg, err := e.p.ViewerPRG()
+		prg, vr, err := e.p.ViewerPRG()
 		if err != nil {
 			a.host.Info(AppName, T(err.Error()))
 			return
+		}
+		if msg := a.mapViewerWarning(vr); msg != "" {
+			a.host.Info(AppName, msg)
 		}
 		files = []out{{base + "-viewer.prg", "prg", "Save the viewer", prg}}
 	case "asm":
@@ -772,12 +775,28 @@ type mapViewerDialog struct {
 }
 
 func (a *App) mapTryViewer() {
-	prg, err := a.mp.p.ViewerPRG()
+	prg, vr, err := a.mp.p.ViewerPRG()
 	if err != nil {
 		a.host.Info(AppName, T(err.Error()))
 		return
 	}
-	a.modal = &mapViewerDialog{m: c64emu.New(prg, 0x0810), last: time.Now()}
+	if msg := a.mapViewerWarning(vr); msg != "" {
+		a.setStatus(msg)
+	}
+	a.modal = &mapViewerDialog{m: c64emu.New(prg, charmap.ViewerStart(prg)), last: time.Now()}
+}
+
+// mapViewerWarning: screens that need more than 255 different characters show some wrong ones.
+func (a *App) mapViewerWarning(vr *charmap.ViewerReport) string {
+	if vr == nil || len(vr.TooMany) == 0 {
+		return ""
+	}
+	sw, _ := a.mp.p.ViewerScreens()
+	var list []string
+	for _, n := range vr.TooMany {
+		list = append(list, fmt.Sprintf("%d/%d", n%sw, n/sw))
+	}
+	return fmt.Sprintf(T("%d screens need more than 255 different characters (up to %d) and show a few wrong characters: screen %s"), len(vr.TooMany), vr.MaxPerScr, strings.Join(list, ", "))
 }
 
 func (d *mapViewerDialog) Title() string { return T("Viewer (as on the C64)") }

@@ -194,6 +194,9 @@ func (m *Machine) peek(a uint16) byte {
 	if a == 0xFCE2 && m.RAM[1]&2 != 0 {
 		m.Stopped = true
 	}
+	if a >= 0xA000 && a < 0xC000 && m.RAM[1]&3 == 3 {
+		return 0x60 // BASIC ROM (not emulated): RTS bytes instead of the RAM below
+	}
 	return m.RAM[a]
 }
 

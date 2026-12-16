@@ -1,6 +1,7 @@
 package charmap
 
 import (
+	"fmt"
 	"math/rand"
 	"testing"
 
@@ -19,9 +20,12 @@ func TestViewer(t *testing.T) {
 	for c := 0; c < 16; c++ {
 		p.Colors[c] = byte(c)
 	}
-	prg, err := p.ViewerPRG()
+	prg, rep, err := p.ViewerPRG()
 	if err != nil {
 		t.Fatal(err)
+	}
+	if rep.Blocks || ViewerStart(prg) != 0x0810 {
+		t.Fatal("a small map uses the simple viewer")
 	}
 	m := c64emu.New(prg, 0x0810)
 	screen := func() (byte, byte) { return m.RAM[0x0400], m.Color[0] & 15 }
@@ -72,8 +76,82 @@ func TestViewer(t *testing.T) {
 
 func TestViewerTooBig(t *testing.T) {
 	p := New(400, 300, 1, 1)
-	if _, err := p.ViewerPRG(); err == nil {
-		t.Fatal("a map of 120 screens must not fit")
+	rnd := rand.New(rand.NewSource(3))
+	for i := range p.Map {
+		p.Map[i] = uint16(rnd.Intn(256))
+	}
+	if _, _, err := p.ViewerPRG(); err == nil {
+		t.Fatal("a map of 120 random screens must not fit")
+	}
+}
+
+// screenMatches: the picture of the emulator equals screen (sx, sy) of the map.
+func screenMatches(m *c64emu.Machine, p *Project, sx, sy int) (bool, string) {
+	for y := 0; y < 200; y++ {
+		for x := 0; x < 320; x++ {
+			got := m.Pixels[(35+y)*c64emu.ScreenW+32+x] & 15
+			want := p.Pixel(sx*320+x, sy*200+y)
+			if got != want {
+				return false, fmt.Sprintf("pixel %d,%d: %d, want %d", x, y, got, want)
+			}
+		}
+	}
+	return true, ""
+}
+
+// TestBlockViewer: a map with 1024 characters in blocks of 2×2 (as CharPad Pro makes them): every
+// screen shows exactly the map, also after moving with the joystick.
+func TestBlockViewer(t *testing.T) {
+	p := New(100, 60, 2, 2) // 3 × 3 screens, the last ones padded
+	p.SetCount(1024)
+	rnd := rand.New(rand.NewSource(5))
+	for c := 1; c < 1024; c++ {
+		for y := range 8 {
+			p.Chars[c][y] = byte(rnd.Intn(256))
+		}
+		p.Colors[c] = byte(1 + c%15)
+	}
+	p.Empty = 0
+	for k := 0; k < 200; k++ { // 200 blocks of 4 own characters each
+		p.Tiles = append(p.Tiles, []uint16{uint16(1 + k*4), uint16(2 + k*4), uint16(3 + k*4), uint16(4 + k*4)})
+	}
+	for y := 0; y < p.H; y += 2 {
+		for x := 0; x < p.W; x += 2 {
+			scr := x/40 + 3*(y/25) // each screen uses its own 25 blocks (≤ 100 characters)
+			p.Stamp((scr*25+rnd.Intn(25))%200, x, y)
+		}
+	}
+	prg, rep, err := p.ViewerPRG()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !rep.Blocks || ViewerStart(prg) != 0x1000 || len(rep.TooMany) > 0 {
+		t.Fatalf("report %+v", rep)
+	}
+	m := c64emu.New(prg, ViewerStart(prg))
+	m.Run(20)
+	if ok, why := screenMatches(m, p, 0, 0); !ok {
+		t.Fatalf("start screen: %s", why)
+	}
+	const down, right = 2, 8
+	for i, s := range []struct {
+		dir    byte
+		sx, sy int
+	}{{right, 1, 0}, {right, 2, 0}, {down, 2, 1}, {down, 2, 2}, {right, 2, 2}} {
+		m.Joy = s.dir
+		m.Run(3)
+		m.Joy = 0
+		m.Run(25)
+		if ok, why := screenMatches(m, p, s.sx, s.sy); !ok {
+			t.Fatalf("step %d (screen %d,%d): %s", i, s.sx, s.sy, why)
+		}
+	}
+	m.Space = true
+	m.Run(3)
+	m.Space = false
+	m.Run(3)
+	if !m.Stopped {
+		t.Fatal("space did not end the viewer")
 	}
 }
 

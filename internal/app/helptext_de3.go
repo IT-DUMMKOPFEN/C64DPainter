@@ -705,7 +705,7 @@ Mufflon ist frei nutzbar unter einer Lizenz im zlib-Stil; der Lizenztext liegt d
 
 **Bild → Karte** macht Zeichensatz und Karte aus einem Bild: einem Art-Studio- oder anderen C64-Bild, einem PNG (jede Größe, ein Pixel pro Bildpunkt) oder dem aktuellen Bild. Die häufigste Farbe wird Hintergrund; gleiche Zeichen werden nur einmal angelegt; bei mehr als 256 Zeichen werden seltene durch ähnliche ersetzt.
 
-**Export:** ein **Betrachter für den C64** (.prg: der Joystick in Port 2 geht einen Bildschirm nach oben, unten, links oder rechts; die Leertaste beendet ihn mit einem Reset; die Karte darf bis zu 42 Bildschirme haben), ein ACME-Quelltext mit allem, die Karte als PNG und Binärdateien (Zeichensatz, Farben, Karte, Blöcke und Blockkarte). Der Play-Knopf zeigt den Betrachter wie am C64; die Cursortasten sind der Joystick.
+**Export:** ein **Betrachter für den C64** (.prg: der Joystick in Port 2 geht einen Bildschirm nach oben, unten, links oder rechts; die Leertaste beendet ihn mit einem Reset; Karten mit bis zu 256 Zeichen und 42 Bildschirmen bekommen einen einfachen Betrachter, größere Karten oder mehr Zeichen einen Block-Betrachter, der für jeden Bildschirm einen eigenen Zeichensatz baut – ein Bildschirm kann 255 verschiedene Zeichen zeigen), ein ACME-Quelltext mit allem, die Karte als PNG und Binärdateien (Zeichensatz, Farben, Karte, Blöcke und Blockkarte). Der Play-Knopf zeigt den Betrachter wie am C64; die Cursortasten sind der Joystick.
 
 Das CharPad-Format folgt VChar64 von Ricardo Quesada (Apache License 2.0).
 

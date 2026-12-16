@@ -18,7 +18,14 @@ Map editor
   with all characters. CharPad 5 (CharPad 2.x) holds at most 256
   characters and says so. Binary and ACME exports use 16 bit numbers
   when more than 256 characters are used.
-- The C64 viewer shows maps with up to 256 characters.
+- C64 viewer for big maps: maps with more than 256 characters or more
+  than 42 screens get a block viewer. It keeps the map as blocks and
+  builds its own character set for every screen (on a hidden screen,
+  then switches), so maps like a CharPad Pro project with 1024
+  characters and 60 screens fit into the C64. One screen can show 255
+  different characters; screens that need more are named on export.
+- Both viewers switch off the BASIC ROM: data from $A000 on was read
+  wrong before.
 
 
 Version 1.4

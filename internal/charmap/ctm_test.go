@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+
+	"c64dpainter/internal/c64emu"
 )
 
 // Sample files of CharPad (from the tests of VChar64) are not part of this project:
@@ -165,8 +167,8 @@ func TestWideCharset(t *testing.T) {
 	if !p.Wide() || len(p.MapBin()) != 2*len(p.Map) {
 		t.Fatal("binary map must be 16 bit")
 	}
-	if _, err := p.ViewerPRG(); err == nil {
-		t.Fatal("the viewer must refuse more than 256 characters")
+	if _, rep, err := p.ViewerPRG(); err != nil || !rep.Blocks {
+		t.Fatalf("more than 256 characters need the block viewer: %v", err)
 	}
 	// a set of 1024 characters that only uses the first 256 still goes to CharPad 5
 	for i := range p.Map {
@@ -199,5 +201,43 @@ func TestUserFile(t *testing.T) {
 	}
 	if sd := os.Getenv("SHOT_DIR"); sd != "" {
 		savePNG(t, p, filepath.Join(sd, "user.png"))
+	}
+	prg, vr, err := p.ViewerPRG()
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("viewer: %+v", vr)
+	if sd := os.Getenv("SHOT_DIR"); sd != "" {
+		os.WriteFile(filepath.Join(sd, "user-viewer.prg"), prg, 0o644)
+	}
+	m := c64emu.New(prg, ViewerStart(prg))
+	m.Run(20)
+	sw, sh := p.ViewerScreens()
+	bad := map[int]bool{}
+	for _, s := range vr.TooMany {
+		bad[s] = true
+	}
+	for sy := 0; sy < sh; sy++ {
+		for sx := 0; sx < sw; sx++ {
+			if sx > 0 || sy > 0 {
+				if sx == 0 {
+					for range sw - 1 { // back to the left edge, one row down
+						m.Joy = 4
+						m.Run(3)
+						m.Joy = 0
+						m.Run(20)
+					}
+					m.Joy = 2
+				} else {
+					m.Joy = 8
+				}
+				m.Run(3)
+				m.Joy = 0
+				m.Run(20)
+			}
+			if ok, why := screenMatches(m, p, sx, sy); !ok && !bad[sy*sw+sx] {
+				t.Fatalf("screen %d,%d: %s", sx, sy, why)
+			}
+		}
 	}
 }

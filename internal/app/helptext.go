@@ -1513,7 +1513,7 @@ Mufflon is free to use under a zlib-style license; the license text comes with t
 
 **Picture → map** makes the character set and the map from a picture: an Art Studio or other C64 picture, a PNG (any size, one pixel per pixel) or the current picture. The most common colour becomes the background; equal characters are used once; with more than 256 characters, rare ones are replaced by similar ones.
 
-**Export:** a **viewer for the C64** (.prg: the joystick in port 2 moves one screen up, down, left or right; space ends it with a reset; the map can have up to 42 screens), an ACME source with everything, the map as PNG and binary files (character set, colours, map, blocks and map of blocks). The play button shows the viewer as on the C64; the cursor keys are the joystick.
+**Export:** a **viewer for the C64** (.prg: the joystick in port 2 moves one screen up, down, left or right; space ends it with a reset; maps with up to 256 characters and 42 screens use a simple viewer, bigger maps or more characters a block viewer that builds its own character set for every screen – one screen can show 255 different characters), an ACME source with everything, the map as PNG and binary files (character set, colours, map, blocks and map of blocks). The play button shows the viewer as on the C64; the cursor keys are the joystick.
 
 The CharPad format follows VChar64 by Ricardo Quesada (Apache License 2.0).
 

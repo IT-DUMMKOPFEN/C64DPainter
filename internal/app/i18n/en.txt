@@ -2387,3 +2387,4 @@
 2671	the map has no size
 2672	Page %d/%d · $%03X–$%03X
 2673	Characters in the set, in pages of 256: a C64 screen shows 256 at a time; bigger sets are for CharPad Pro projects
+2674	%d screens need more than 255 different characters (up to %d) and show a few wrong characters: screen %s

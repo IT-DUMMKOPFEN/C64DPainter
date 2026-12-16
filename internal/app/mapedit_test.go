@@ -84,7 +84,7 @@ func TestMapEditor(t *testing.T) {
 	if err != nil || q.At(10, 9) != 0x41 || q.Colors[0x41] != 7 {
 		t.Fatalf("CharPad 9 round trip: %v", err)
 	}
-	if _, err := e.p.ViewerPRG(); err != nil {
+	if _, _, err := e.p.ViewerPRG(); err != nil {
 		t.Fatal(err)
 	}
 	// the viewer dialog: cursor right = joystick right, one screen on

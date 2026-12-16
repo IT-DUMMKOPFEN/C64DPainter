@@ -2371,3 +2371,4 @@
 2671	die Karte hat keine Größe
 2672	Seite %d/%d · $%03X–$%03X
 2673	Zeichen im Satz, in Seiten zu 256: ein C64-Bildschirm zeigt 256 auf einmal; größere Sätze sind für CharPad-Pro-Projekte
+2674	%d Bildschirme brauchen mehr als 255 verschiedene Zeichen (bis zu %d) und zeigen ein paar falsche Zeichen: Bildschirm %s

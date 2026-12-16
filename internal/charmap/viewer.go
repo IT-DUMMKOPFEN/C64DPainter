@@ -28,7 +28,7 @@ func (p *Project) ViewerSource() (string, error) {
 	sw, sh := p.ViewerScreens()
 	wp := sw * 40
 	if p.Wide() {
-		return "", fmt.Errorf("the map uses %d characters; the viewer can show maps with up to 256 characters", p.HighChar()+1)
+		return "", fmt.Errorf("the map uses %d characters; the simple viewer can show maps with up to 256 characters", p.HighChar()+1)
 	}
 	if wp*sh*25 > ViewerMaxBytes {
 		return "", fmt.Errorf("the map needs %d bytes as whole screens; the viewer has room for %d (%d screens)", wp*sh*25, ViewerMaxBytes, ViewerMaxBytes/1000)
@@ -52,6 +52,8 @@ basend  !word 0
 
         *= $0810
 start   sei
+        lda #$36                ; BASIC ROM off: the data may reach $A000-$BFFF
+        sta $01
         lda #%d
         sta $d020
         lda #%d
@@ -222,18 +224,48 @@ joy     !byte 0`, p.Border&15, p.BG&15)
 	return sb.String(), nil
 }
 
-// ViewerPRG assembles the viewer.
-func (p *Project) ViewerPRG() ([]byte, error) {
-	src, err := p.ViewerSource()
+// ViewerPRG assembles the viewer: the simple one for maps with up to 256 characters that fit
+// as whole screens, otherwise the block viewer (one character set per screen).
+func (p *Project) ViewerPRG() ([]byte, *ViewerReport, error) {
+	sw, sh := p.ViewerScreens()
+	if !p.Wide() && sw*40*sh*25 <= ViewerMaxBytes {
+		src, err := p.ViewerSource()
+		if err != nil {
+			return nil, nil, err
+		}
+		r, err := asm6502.Assemble(src)
+		if err != nil {
+			return nil, nil, err
+		}
+		if end := r.Labels["joy"]; end >= viewerCharset-0x100 {
+			return nil, nil, fmt.Errorf("viewer code too long ($%04x)", end)
+		}
+		prg := r.PRG()
+		return prg, &ViewerReport{Screens: sw * sh, Bytes: len(prg), MaxPerScr: p.HighChar() + 1}, nil
+	}
+	src, rep, err := p.viewer2Source()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	r, err := asm6502.Assemble(src)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	if end := r.Labels["joy"]; end >= viewerCharset-0x100 {
-		return nil, fmt.Errorf("viewer code too long ($%04x)", end)
+	if end := r.Labels["codeend"]; end > 0x1800 {
+		return nil, nil, fmt.Errorf("viewer code too long ($%04x)", end)
 	}
-	return r.PRG(), nil
+	prg := r.PRG()
+	rep.Bytes = len(prg)
+	return prg, rep, nil
+}
+
+// ViewerStart: the start address of the viewer program (for running it in an emulator).
+func ViewerStart(prg []byte) uint16 {
+	if len(prg) > 0x1000-0x801+2 && len(prg) > 2 {
+		// the block viewer starts at $1000 (SYS 4096), the simple one at $0810
+		if string(prg[2+5:2+9]) == "4096" {
+			return v2Code
+		}
+	}
+	return 0x0810
 }
