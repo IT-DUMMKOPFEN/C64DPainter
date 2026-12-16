@@ -5,6 +5,36 @@ A paint program for Commodore 64 bitmap pictures (multicolor and hires)
 for Windows 11, macOS (Apple silicon and Intel) and Linux.
 
 
+Version 1.4
+-----------
+
+Map editor (Tools -> Map editor ...)
+- Maps of characters for games and demos: a hires character set (256
+  characters, one colour per character), blocks of 1 x 1 to 16 x 16
+  characters and a large map (up to 4096 x 4096 characters). Blocks
+  are stamped on the block raster or anywhere; single characters go
+  anywhere.
+- Tools: character, block, eraser, rectangle, fill, pick, select
+  (copy, cut, paste, delete, selection -> new blocks), move the view;
+  zoom 1-8x, character grid, block grid and the C64 screens (40 x 25)
+  as yellow lines; undo / redo.
+- CharPad: opens .ctm files of version 4, 5 and 9 and saves version 9
+  (CharPad Pro / Free 2.8) or 5 (CharPad 2.x). On saving the map is cut
+  into blocks: your blocks are used where they fit, the rest become
+  new blocks. Multicolour projects are shown and saved as hires.
+- Character sets from C64 DPainter fonts (.c64font), CharPad projects
+  or raw files (.64c, .bin, .chr).
+- Picture -> map: an Art Studio or other C64 picture, a PNG of any
+  size or the current picture becomes a character set and a map.
+- Export: a viewer for the C64 (.prg) - the joystick in port 2 moves
+  one screen up, down, left or right, space ends it with a reset; an
+  ACME source with everything; the map as PNG; binary files (character
+  set, colours, map, blocks, map of blocks). The play button shows the
+  viewer as on the C64 (cursor keys = joystick).
+- The CharPad format follows VChar64 by Ricardo Quesada (Apache
+  License 2.0).
+
+
 Version 1.3.1
 -------------
 

@@ -4,7 +4,7 @@
 
 A paint program for Windows, macOS (Apple silicon and Intel) and Linux for pictures in the **bitmap modes of the Commodore 64**: multicolor, hires and "hires free". Its look and controls follow Deluxe Paint and PyDPainter.
 
-Version 1.3.1 · Created by IT-Dummköpfen · Free for private use.
+Version 1.4 · Created by IT-Dummköpfen · Free for private use.
 
 ## Download
 
@@ -45,6 +45,7 @@ The program is not signed with a paid developer certificate, so Windows and macO
 - **Working folder** and **quick save** (F2): numbered PNGs without a dialog.
 - **My brushes**: your saved brushes in one window, ready to stamp.
 - **Text tool**: the C64 ROM, own pixel fonts, 17 free pixel fonts (OFL), 32 free bitmap fonts, a font list that follows the picture mode, hires strict and hires free, and your own TrueType / OpenType files, C64 character sets and demo scene font sheets; size, spacing, alignment, bold, italic; combinable effects – fill, inline, bevel, two outlines, drop / long (3D) / perspective shadow – each with its own colors, fades, color ramps and dithering; 20 ready-made styles plus your own; a C64 check that marks and fixes cells with too many colors; the text becomes the brush.
+- **Map editor** (Tools menu): hires character set, blocks and a large map; opens and saves CharPad projects (.ctm, versions 4/5/9 read, 5/9 written), makes a map from a picture and exports a C64 viewer (joystick in port 2, one screen at a time), ACME source, PNG and binary data.
 - **PETSCII editor** (Tools menu): convert pictures to PETSCII, edit them (also with a select tool and a 2×2 block pen) and export PRG, ACME assembler source, PNG or Petmate files.
 - **Sprite editor** (Tools menu): 64 hires or multicolor sprites, overlay, animation preview, **sprite groups** up to 4×4 edited as one picture, **rotate by any angle** (also as an animation), import from the picture or a 320×200 image (single or as a raster), project files, ACME assembler export with all colors and settings. A sprite grid (24×21) in the View menu helps to draw sprites in the multicolor editor.
 - **Font editor** (Tools menu): hires or multicolor C64 character sets with 1×1 to 2×2 tiles, selections of several characters, compare with the ROM, a picture of all characters (PNG, Art Studio, Koala), test text, import from the picture, a 320×200 image or the C64 font, project files, raw .bin/.64c and ACME assembler export, and **Picture → chars**: a 320×200 picture becomes a character set plus a 40×25 map (duplicates stored once, similar characters merged to fit 256 or less), exported as ACME program, data and PRG.
@@ -102,7 +103,7 @@ macOS (app for Apple silicon or Intel, can be built on any OS):
 
 ```
 CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o build/C64DPainter_arm64 ./cmd/c64dpainter
-python3 tools/macbundle.py build/C64DPainter_arm64 res/c64dpainter.png build 1.3.1
+python3 tools/macbundle.py build/C64DPainter_arm64 res/c64dpainter.png build 1.4
 # Intel: GOARCH=amd64
 ```
 
@@ -163,6 +164,7 @@ Licenses and credits of ideas and data:
 | [Petmate](https://github.com/nurpax/petmate) by nurpax | MIT | ideas, the "sorted by shape" character order, the `.petmate` file format |
 | [petsciirender](https://github.com/gnacu/petsciirender) by gnacu | no license given | ideas only, no code |
 | [PETSCII editor](https://github.com/ventti/petscii) by Marq | WTFPL | ideas |
+| [VChar64](https://github.com/ricardoquesada/vchar64) by Ricardo Quesada | Apache 2.0 | layout of the CharPad files (.ctm) for the map editor |
 | [Image-to-PETSCII](https://github.com/amb/Image-to-PETSCII) by amb | GPL-3 | the idea of matching cells against characters, no code |
 | [Retropixels](https://github.com/micheldebree/retropixels) by Michel de Bree | MIT | ideas for color matching, cell colors, automatic contrast and brightness-shifting ordered dithering |
 | Pixel fonts from [Google Fonts](https://fonts.google.com): Press Start 2P, Silkscreen, Tiny5, Micro 5, Bytesized, Bitcount Grid, Coral Pixels, VT323, Jersey 10–25, Handjet, Jacquarda Bastarda 9, Jacquard 12/24 | SIL OFL 1.1 | bundled fonts of the text tool |

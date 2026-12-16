@@ -2275,3 +2275,97 @@
 2575	Dateidialoge
 2576	Eingebaut (im Programmfenster)
 2577	Vom Desktop (zenity / kdialog)
+2578	%d Blöcke wurden aus der Karte gebildet
+2579	%d Zellen hatten mehr als eine Farbe auf dem Hintergrund
+2580	%d Zellen nutzen ein ähnliches Zeichen (mehr als 256 wären nötig gewesen)
+2581	%d neue Blöcke
+2582	%d × %d C64-Bildschirme · %d Zeichen benutzt
+2583	%d × %d Zeichen  ·  %d Blöcke  ·  Zoom %d×
+2584	%s → %d × %d Zeichen, %d verschiedene Zeichen
+2585	%s: %d Zeichen geladen
+2586	%s: CharPad %d, %d × %d Zeichen, %d Blöcke
+2587	Ein mit C64 DPainter erstellter Zeichensatz (.c64font), ein CharPad-Projekt oder ein C64-Zeichensatz (.64c, .bin, .chr)
+2588	ACME-Quelltext mit allem (.asm) …
+2589	Block
+2590	Block %d
+2591	Blockraster
+2592	Blockgröße (Zeichen)
+2593	Blöcke und Blockkarte (.bin) …
+2594	Blöcke am Blockraster einrasten
+2595	C64-Bildschirme (40 × 25)
+2596	C64-Satz
+2597	CharPad-Projekt (*.ctm)
+2598	Zeichenfarben (.bin) …
+2599	Zeichenraster
+2600	Zeichenraster (G)
+2601	Zeichensatz (.bin) …
+2602	Zeichensätze (*.c64font, *.ctm, *.64c, *.bin, *.chr)
+2603	Zelle anklicken: ihr Zeichen übernehmen (6)
+2604	Klick setzt das Zeichen in den Block, Rechtsklick leert eine Zelle, Alt+Klick übernimmt es.
+2605	Klick fügt die Kopie ein; rechte Taste oder Esc beendet
+2606	Map-Editor schließen
+2607	Farbe dieses Zeichens (überall auf der Karte):
+2608	Cursortasten = Joystick in Port 2 · Leertaste beendet den Betrachter · Esc schließt
+2609	Ein mit dem Zeichen gefülltes Rechteck ziehen (4)
+2610	Rechteck ziehen; dann kopieren, löschen oder zum Block machen (7)
+2611	Karte verschieben (auch mit der mittleren Taste oder Leertaste) (8)
+2612	Mit dem Zeichen malen; rechte Taste löscht (1)
+2613	Leerzeichen
+2614	Mit dem Leerzeichen löschen (3)
+2615	Zusammenhängende Fläche gleicher Zeichen füllen (5)
+2616	Aus Auswahl
+2617	Zeichensatz laden
+2618	Zeichensatz laden …
+2619	Karte
+2620	Karte als Bild (.png) …
+2621	Map-Editor
+2622	Map-Editor …
+2623	Hilfe zum Map-Editor
+2624	Hilfe zum Map-Editor (F1)
+2625	Karte aus Zeichen (.bin) …
+2626	Kartengröße (Zeichen)
+2627	Ansicht verschieben
+2628	Neuer Block
+2629	Neue Karte
+2630	Neue Karte …
+2631	Noch keine Blöcke. Lege einen mit „Neuer Block“ an oder aus einer Auswahl auf der Karte (Strg+B).
+2632	CharPad-Projekt öffnen
+2633	CharPad-Projekt öffnen (.ctm) …
+2634	Pipette
+2635	Bild → Karte
+2636	Bild → Karte: Bild öffnen …
+2637	Bild → Karte: aktuelles Bild
+2638	Bilder (PNG, Art Studio, Koala …)
+2639	Q / W: vorheriges / nächstes Zeichen · Alt+Klick auf der Karte übernimmt ein Zeichen
+2640	Als CharPad %d speichern
+2641	Als CharPad 5 speichern (älteres CharPad 2.x) …
+2642	Als CharPad 9 speichern (CharPad Pro / Free 2.8) …
+2643	Blöcke speichern
+2644	Zeichenfarben speichern
+2645	Zeichensatz speichern
+2646	Karte speichern
+2647	Karte als Bild speichern
+2648	Blockkarte speichern
+2649	Betrachter speichern
+2650	Als CharPad %d gespeichert: %s
+2651	Auswahl → neue Blöcke
+2652	Den Block stempeln (2)
+2653	Das Zeichen leerer Zellen: Radierer, neue Zeilen und Auffüllen
+2654	Zeichensatz, Farben und Blöcke bleiben; die Karte wird leer. 40 × 25 Zeichen sind ein C64-Bildschirm.
+2655	Der Map-Editor nimmt .ctm-Projekte und Zeichensätze
+2656	Der Großbuchstaben-Satz des C64
+2657	Der Betrachter wurde beendet (Leertaste) – am C64 folgt ein Reset
+2658	Zum Anfang der Karte
+2659	Betrachter ausprobieren (Joystick: Cursortasten)
+2660	Betrachter (wie am C64)
+2661	Betrachter für den C64 (.prg) …
+2662	X %d  Y %d  ·  Bildschirm %d/%d  ·  $%02X
+2663	kein Bild, das das Programm lesen kann
+2664	das aktuelle Bild
+2665	keine CharPad-Datei (CTM)
+2666	die Datei ist kürzer, als ihr Kopf angibt
+2667	Bitmap-Projekte werden nicht unterstützt, nur Zeichenmodi
+2668	Multicolor-Projekt: wird als Hires gezeigt und gespeichert
+2669	Extended-Color-Projekt: wird als Hires gezeigt und gespeichert
+2670	Blöcke ohne Größe
+2671	die Karte hat keine Größe

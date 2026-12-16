@@ -222,6 +222,7 @@ func (a *App) buildMenus() {
 			item("FlipperJ: FLI converter …", "", func() { a.later(a.openFlipperJ) }),
 			item("Mufflon: NUFLI/MUIFLI converter …", "", func() { a.later(a.openMufflon) }),
 			item("Intro generator …", "", func() { a.later(a.openIntroTool) }),
+			item("Map editor …", "", func() { a.later(a.openMapEditor) }),
 			sep(),
 			item("Sprites over the picture …", "", func() { a.later(a.openOverlay) }),
 			sep(),

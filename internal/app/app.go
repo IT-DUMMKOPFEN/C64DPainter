@@ -15,7 +15,7 @@ import (
 // AppName can be changed by a front end before New (the stand-alone intro generator).
 var AppName = "C64 DPainter"
 
-const AppVersion = "1.3.1"
+const AppVersion = "1.4"
 
 // AppAuthor and AppLicense appear on the About page.
 const AppAuthor = "IT-Dummköpfen"
@@ -245,6 +245,7 @@ type App struct {
 	fj                  *fjEditor     // FlipperJ
 	mf                  *mufEditor    // Mufflon
 	ig                  *introEditor  // intro generator
+	mp                  *mapEditor    // map editor
 	introOnly           bool          // the program is the stand-alone intro generator
 }
 
@@ -443,6 +444,10 @@ func (a *App) DropFiles(paths []string) {
 		}
 		if a.ig != nil && a.ig.open {
 			a.later(func() { a.introDropped(p) })
+			return
+		}
+		if a.mp != nil && a.mp.open {
+			a.later(func() { a.mapDropped(p) })
 			return
 		}
 		a.later(func() { a.openPath(p) })

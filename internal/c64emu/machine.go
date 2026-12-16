@@ -42,6 +42,7 @@ type Machine struct {
 	DD00     byte
 	Space    bool   // space key held
 	Fire     bool   // fire button of the joystick in port 2 held
+	Joy      byte   // directions of the joystick in port 2 held: bit 0 up, 1 down, 2 left, 3 right
 	Pixels   []byte // ScreenW × ScreenH colour indexes of the last drawn lines
 	Frame    uint64
 	// LogIO records all writes to $D000-$DFFF while set
@@ -167,7 +168,7 @@ func (m *Machine) peek(a uint16) byte {
 		case a < 0xDD00:
 			switch a & 0x0F {
 			case 0x00: // port A: keyboard columns out, joystick 2 in (bit 4 = fire, low active)
-				v := m.ciaPA
+				v := m.ciaPA &^ (m.Joy & 0x0F)
 				if m.Fire {
 					v &^= 0x10
 				}

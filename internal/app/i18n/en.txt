@@ -2291,3 +2291,97 @@
 2575	File dialogs
 2576	Built-in (in the program window)
 2577	Desktop (zenity / kdialog)
+2578	%d blocks were made from the map
+2579	%d cells had more than one colour on the background
+2580	%d cells use a similar character (more than 256 were needed)
+2581	%d new blocks
+2582	%d × %d C64 screens · %d characters used
+2583	%d × %d characters  ·  %d blocks  ·  zoom %d×
+2584	%s → %d × %d characters, %d different characters
+2585	%s: %d characters loaded
+2586	%s: CharPad %d, %d × %d characters, %d blocks
+2587	A font made with C64 DPainter (.c64font), a CharPad project or a C64 character set (.64c, .bin, .chr)
+2588	ACME source with everything (.asm) …
+2589	Block
+2590	Block %d
+2591	Block grid
+2592	Block size (characters)
+2593	Blocks and map of blocks (.bin) …
+2594	Blocks on the block raster
+2595	C64 screens (40 × 25)
+2596	C64 set
+2597	CharPad project (*.ctm)
+2598	Character colours (.bin) …
+2599	Character grid
+2600	Character grid (G)
+2601	Character set (.bin) …
+2602	Character sets (*.c64font, *.ctm, *.64c, *.bin, *.chr)
+2603	Click a cell: take its character (6)
+2604	Click puts the character into the block, right click empties a cell, Alt+click takes it.
+2605	Click to paste the copy; right button or Esc stops
+2606	Close the map editor
+2607	Colour of this character (everywhere on the map):
+2608	Cursor keys = joystick in port 2 · Space ends the viewer · Esc closes
+2609	Drag a rectangle filled with the character (4)
+2610	Drag a rectangle; then copy, delete or make it a block (7)
+2611	Drag the map (also with the middle button or Space) (8)
+2612	Draw with the character; right button erases (1)
+2613	Empty character
+2614	Erase with the empty character (3)
+2615	Fill a connected area of equal characters (5)
+2616	From selection
+2617	Load character set
+2618	Load character set …
+2619	Map
+2620	Map as picture (.png) …
+2621	Map editor
+2622	Map editor …
+2623	Map editor help
+2624	Map editor help (F1)
+2625	Map of characters (.bin) …
+2626	Map size (characters)
+2627	Move the view
+2628	New block
+2629	New map
+2630	New map …
+2631	No blocks yet. Make one with “New block” or from a selection on the map (Ctrl+B).
+2632	Open CharPad project
+2633	Open CharPad project (.ctm) …
+2634	Pick
+2635	Picture → map
+2636	Picture → map: open a picture …
+2637	Picture → map: the current picture
+2638	Pictures (PNG, Art Studio, Koala …)
+2639	Q / W: previous / next character · Alt+click on the map takes a character
+2640	Save as CharPad %d
+2641	Save as CharPad 5 (older CharPad 2.x) …
+2642	Save as CharPad 9 (CharPad Pro / Free 2.8) …
+2643	Save the blocks
+2644	Save the character colours
+2645	Save the character set
+2646	Save the map
+2647	Save the map as picture
+2648	Save the map of blocks
+2649	Save the viewer
+2650	Saved as CharPad %d: %s
+2651	Selection → new blocks
+2652	Stamp the block (2)
+2653	The character of empty cells: eraser, new rows and padding
+2654	The character set, the colours and the blocks stay; the map becomes empty. 40 × 25 characters are one C64 screen.
+2655	The map editor takes .ctm projects and character sets
+2656	The upper case set of the C64
+2657	The viewer ended (space) – on the C64 it makes a reset
+2658	To the start of the map
+2659	Try the viewer (joystick: cursor keys)
+2660	Viewer (as on the C64)
+2661	Viewer for the C64 (.prg) …
+2662	X %d  Y %d  ·  screen %d/%d  ·  $%02X
+2663	not a picture the program can read
+2664	the current picture
+2665	not a CharPad file (CTM)
+2666	the file is shorter than its header says
+2667	bitmap projects are not supported, only character modes
+2668	multicolour project: shown and saved as hires
+2669	extended colour project: shown and saved as hires
+2670	blocks without size
+2671	the map has no size

@@ -690,6 +690,28 @@ Mufflon ist frei nutzbar unter einer Lizenz im zlib-Stil; der Lizenztext liegt d
 -> flipperj | FlipperJ: FLI-Umwandler
 -> about | Über C64 DPainter
 `},
+	{id: "mapeditor", title: "Map-Editor", body: `
+# Map-Editor
+
+**Werkzeuge → Map-Editor …** erstellt Karten aus Zeichen für Spiele und Demos: einen Hires-Zeichensatz (256 Zeichen, eine Farbe pro Zeichen), **Blöcke** (Tiles) aus Zeichen und eine große **Karte**. **Map-Editor schließen** bringt das Malprogramm zurück.
+
+- **Zeichensatz (links):** Klick auf ein Zeichen = damit malen; darunter seine Farbe (sie gilt für dieses Zeichen überall auf der Karte). **Laden …** nimmt einen mit C64 DPainter erstellten Zeichensatz (.c64font), die Zeichen eines CharPad-Projekts oder einen C64-Zeichensatz (.64c, .bin, .chr); **C64-Satz** setzt den Großbuchstaben-Satz des C64 ein.
+- **Karte (Mitte):** gemalt wird mit den Werkzeugen rechts: Zeichen (1), Block (2), Radierer (3), Rechteck (4), Füllen (5), Pipette (6), Auswahl (7), Ansicht verschieben (8). Das Mausrad scrollt (Shift: quer, Strg: Zoom), die mittlere Taste oder Leertaste mit linker Taste verschiebt die Karte, Pfeiltasten bewegen um ein Zeichen (Shift: um einen Bildschirm). Die gelben Linien zeigen die C64-Bildschirme (40 × 25 Zeichen).
+- **Blöcke (rechts):** alle Blöcke sind gleich groß (1 × 1 bis 16 × 16 Zeichen). **Neuer Block** legt einen leeren an, **Aus Auswahl** (Strg+B) macht Blöcke aus einer Auswahl auf der Karte. Klick auf einen Block = ihn stempeln; im Blockeditor darunter setzt ein Klick das Zeichen in den Block. **Blöcke am Blockraster einrasten** lässt Blöcke am Raster einrasten; ausgeschaltet gehen Blöcke überall hin.
+- **Auswahl:** Strg+C kopiert, Strg+X schneidet aus, Strg+V fügt ein (Klick setzt), Entf löscht.
+- **Karte:** Größe in Zeichen und das **Leerzeichen** (Radierer, neue Zeilen, Auffüllen).
+
+**CharPad:** **CharPad-Projekt öffnen** liest .ctm-Dateien der Versionen 4, 5 (CharPad 2.x) und 9 (CharPad Pro / Free 2.8). Multicolor-Projekte werden als Hires gezeigt und gespeichert. **Als CharPad 9** oder **5 speichern**: die Karte wird in Blöcke zerlegt; deine Blöcke werden genommen, wo sie passen, andere Teile werden neue Blöcke. Mit 1 × 1 großen Blöcken wird die Karte als Zeichen gespeichert.
+
+**Bild → Karte** macht Zeichensatz und Karte aus einem Bild: einem Art-Studio- oder anderen C64-Bild, einem PNG (jede Größe, ein Pixel pro Bildpunkt) oder dem aktuellen Bild. Die häufigste Farbe wird Hintergrund; gleiche Zeichen werden nur einmal angelegt; bei mehr als 256 Zeichen werden seltene durch ähnliche ersetzt.
+
+**Export:** ein **Betrachter für den C64** (.prg: der Joystick in Port 2 geht einen Bildschirm nach oben, unten, links oder rechts; die Leertaste beendet ihn mit einem Reset; die Karte darf bis zu 42 Bildschirme haben), ein ACME-Quelltext mit allem, die Karte als PNG und Binärdateien (Zeichensatz, Farben, Karte, Blöcke und Blockkarte). Der Play-Knopf zeigt den Betrachter wie am C64; die Cursortasten sind der Joystick.
+
+Das CharPad-Format folgt VChar64 von Ricardo Quesada (Apache License 2.0).
+
+-> intro | Intro-Generator
+-> petscii | PETSCII-Editor
+`},
 	{id: "intro", title: "Intro-Generator", body: `
 # Intro-Generator
 
@@ -851,7 +873,7 @@ Werden Sprites mit dem Bild kombiniert, zählen die Bitpaare ` + "`%00`" + ` und
 	{id: "about", title: "Über C64 DPainter", body: `
 # Über C64 DPainter
 
-**Version 1.3.1** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
+**Version 1.4** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
 
 Läuft unter **Windows 11** (Windows 10 kann abstürzen), **macOS** (Apple Silicon und Intel) und **Linux**.
 
@@ -895,6 +917,7 @@ Danke euch allen, dass ihr eure Arbeit zur Verfügung stellt und wir sie nutzen 
 - **Color Cycling:** eine Portierung von C64 Color Cycling von IT-Dummköpfen; die Idee stammt aus Deluxe Paint auf dem Amiga.
 - **FLI-Umwandler:** FlipperJ und C64GfxLib von nanzee73 (github.com/nanzee73/FlipperJ, github.com/nanzee73/C64GfxLib), PolyForm Noncommercial License 1.0.0 – nach Go portiert; die Lizenztexte und die Required Notices liegen dem Programm bei (Ordner Licenses). Danke, nanzee73, für die viele Arbeit!
 - **NUFLI/MUIFLI-Umwandler:** Mufflon 3.0 von Bitbreaker/Metalvotze, Crossbow/Crest und DeeKay/Crest, GUI von enthusi/Onslaught, Mr.SID/HVSC und A Life in Hell, Version 3.0 von daddlerTL – frei nutzbar (Lizenz im zlib-Stil); eine veränderte Version, nach Go portiert. Der Lizenztext liegt dem Programm bei (Ordner Licenses). Danke euch allen für Mufflon!
+- **Map-Editor, CharPad-Dateien (.ctm):** der Dateiaufbau folgt VChar64 von Ricardo Quesada (Apache License 2.0); CharPad ist von Subchrist Software.
 - **Intro-Generator, Farbverläufe der Rasterbalken:** die Farbverläufe und Balkenmuster nach Daniel Krajzewicz, „Stretching the c64 Palette“ (Dilettante Habits, 2017, krajzewicz.de), CC BY 4.0 – die Farbfolgen wurden aus den Abbildungen des Artikels gelesen.
 - **Übersetzungen** der Oberfläche: mit Hilfe von KI erstellt – Verbesserungen sind willkommen.
 - **Dither-Stile:** 16 von Hand gepixelte C64-Szenebilder, Muster für Muster analysiert.

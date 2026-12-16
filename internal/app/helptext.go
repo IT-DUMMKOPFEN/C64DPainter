@@ -1498,6 +1498,28 @@ Mufflon is free to use under a zlib-style license; the license text comes with t
 -> flipperj | FlipperJ: FLI converter
 -> about | About C64 DPainter
 `},
+	{id: "mapeditor", title: "Map editor", body: `
+# Map editor
+
+**Tools → Map editor …** makes maps of characters for games and demos: a hires character set (256 characters, one colour per character), **blocks** (tiles) of characters and a large **map**. **Close the map editor** brings back the paint program.
+
+- **Character set (left):** click a character to draw with it; below it its colour (it is the colour of this character everywhere on the map). **Load …** takes a font made with C64 DPainter (.c64font), the characters of a CharPad project or a C64 character set (.64c, .bin, .chr); **C64 set** puts in the upper case set of the C64.
+- **Map (middle):** draw with the tools on the right: character (1), block (2), eraser (3), rectangle (4), fill (5), pick (6), select (7), move the view (8). Mouse wheel scrolls (Shift: across, Ctrl: zoom), the middle button or Space with the left button drags the map, arrow keys move by a character (Shift: by a screen). The yellow lines show the C64 screens (40 × 25 characters).
+- **Blocks (right):** all blocks have the same size (1 × 1 to 16 × 16 characters). **New block** makes an empty one, **From selection** (Ctrl+B) makes blocks from a selection on the map. Click a block to stamp it; in the block editor below, click puts the character into the block. **Blocks on the block raster** makes blocks snap to the raster; switched off, blocks go anywhere.
+- **Selection:** Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes (click to place), Del deletes.
+- **Map:** size in characters and the **empty character** (eraser, new rows, padding).
+
+**CharPad:** **Open CharPad project** reads .ctm files of version 4, 5 (CharPad 2.x) and 9 (CharPad Pro / Free 2.8). Multicolour projects are shown and saved as hires. **Save as CharPad 9** or **5**: the map is cut into blocks; your blocks are used where they fit, other parts become new blocks. With 1 × 1 blocks the map is saved as characters.
+
+**Picture → map** makes the character set and the map from a picture: an Art Studio or other C64 picture, a PNG (any size, one pixel per pixel) or the current picture. The most common colour becomes the background; equal characters are used once; with more than 256 characters, rare ones are replaced by similar ones.
+
+**Export:** a **viewer for the C64** (.prg: the joystick in port 2 moves one screen up, down, left or right; space ends it with a reset; the map can have up to 42 screens), an ACME source with everything, the map as PNG and binary files (character set, colours, map, blocks and map of blocks). The play button shows the viewer as on the C64; the cursor keys are the joystick.
+
+The CharPad format follows VChar64 by Ricardo Quesada (Apache License 2.0).
+
+-> intro | Intro generator
+-> petscii | PETSCII editor
+`},
 	{id: "intro", title: "Intro generator", body: `
 # Intro generator
 
@@ -1659,7 +1681,7 @@ When sprites are combined with the picture, bit pairs ` + "`%00`" + ` and ` + "`
 	{id: "about", title: "About C64 DPainter", body: `
 # About C64 DPainter
 
-**Version 1.3.1** – a paint program for C64 bitmap pictures (multicolor and hires).
+**Version 1.4** – a paint program for C64 bitmap pictures (multicolor and hires).
 
 Runs on **Windows 11** (Windows 10 may crash), **macOS** (Apple silicon and Intel) and **Linux**.
 
@@ -1705,6 +1727,7 @@ Thank you all for making your work available and letting us use it:
 - **Color cycling:** a port of C64 Color Cycling by IT-Dummköpfen; the idea comes from Deluxe Paint on the Amiga.
 - **FLI converter:** FlipperJ and C64GfxLib by nanzee73 (github.com/nanzee73/FlipperJ, github.com/nanzee73/C64GfxLib), PolyForm Noncommercial License 1.0.0 – ported to Go; the license texts and the Required Notices are included with the program (folder Licenses). Thank you, nanzee73, for all the work!
 - **NUFLI/MUIFLI converter:** Mufflon 3.0 by Bitbreaker/Metalvotze, Crossbow/Crest and DeeKay/Crest, GUI by enthusi/Onslaught, Mr.SID/HVSC and A Life in Hell, version 3.0 by daddlerTL – free to use (zlib-style license); an altered version, ported to Go. The license text is included with the program (folder Licenses). Thank you all for Mufflon!
+- **Map editor, CharPad files (.ctm):** the file layout follows VChar64 by Ricardo Quesada (Apache License 2.0); CharPad is by Subchrist Software.
 - **Intro generator, raster bar gradients:** the color gradients and bar patterns after Daniel Krajzewicz, "Stretching the c64 Palette" (Dilettante Habits, 2017, krajzewicz.de), CC BY 4.0 – the color sequences were read from the figures of the article.
 - **Translations** of the interface: made with the help of AI – corrections are welcome.
 - **Inspiration:** Deluxe Paint (Electronic Arts, 1985), PyDPainter and Multipaint (Marq/Kameli).
