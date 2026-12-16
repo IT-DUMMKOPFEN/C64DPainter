@@ -64,7 +64,7 @@ func (r *reader) marker(idx *int) {
 	*idx++
 }
 
-// ReadCTM reads a CharPad file (versions 4, 5 and 9).
+// ReadCTM reads a CharPad file (versions 4, 5, 7 and 9).
 func ReadCTM(data []byte) (*Project, *Report, error) {
 	if len(data) < 19 || string(data[:3]) != "CTM" {
 		return nil, nil, errors.New("not a CharPad file (CTM)")
@@ -77,10 +77,12 @@ func ReadCTM(data []byte) (*Project, *Report, error) {
 		p, err = readCTM4(data, rep)
 	case 5:
 		p, err = readCTM5(data, rep)
+	case 7:
+		p, err = readCTM7(data, rep)
 	case 9:
 		p, err = readCTM9(data, rep)
 	default:
-		return nil, nil, fmt.Errorf("CharPad version %d is not supported (4, 5 and 9 are)", data[3])
+		return nil, nil, fmt.Errorf("CharPad version %d is not supported (4, 5, 7 and 9 are)", data[3])
 	}
 	if err != nil {
 		return nil, nil, err
@@ -279,6 +281,64 @@ func readCTM5(data []byte, rep *Report) (*Project, error) {
 		return nil, r.err
 	}
 	return build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, nil, mw, mh, mapv, colors[0], 14)
+}
+
+// readCTM7 reads version 7 (CharPad 2.7): like version 9 in blocks with markers, but with a
+// header of 12 bytes and one attribute byte per character (colour in the low nibble).
+// Header: "CTM", 7, colours $D021..$D024, colour RAM, colour method, display mode, flags.
+func readCTM7(data []byte, rep *Report) (*Project, error) {
+	r := &reader{b: data}
+	h := r.take(12)
+	bgs, ram := h[4:8], h[8]
+	colorMethod, mode, flags := h[9], h[10], h[11]
+	if mode > 2 {
+		return nil, errors.New("bitmap projects are not supported, only character modes")
+	}
+	rep.Multi = mode == 1
+	if mode == 2 {
+		rep.note("extended colour project: shown and saved as hires")
+	}
+	tileSys := flags&1 != 0
+	idx := 0
+	r.marker(&idx)
+	nChars := r.u16() + 1
+	chars := r.take(nChars * 8)
+	r.marker(&idx)
+	attr := r.take(nChars)
+	charCol := colorsFor(colorMethod, attr, ram, nChars)
+	var tiles [][]int
+	var tileCol []byte
+	tw, th := 1, 1
+	if tileSys {
+		r.marker(&idx)
+		nTiles := r.u16() + 1
+		tw, th = int(r.u8()), int(r.u8())
+		if tw < 1 || th < 1 {
+			return nil, errors.New("blocks without size")
+		}
+		all := r.u16s(nTiles * tw * th)
+		for k := 0; k < nTiles; k++ {
+			tiles = append(tiles, all[k*tw*th:(k+1)*tw*th])
+		}
+		if colorMethod == 1 {
+			r.marker(&idx)
+			tileCol = r.take(nTiles)
+		}
+		r.marker(&idx)
+		r.take(nTiles) // tags
+		r.marker(&idx)
+		for k := 0; k < nTiles && r.err == nil; k++ { // names, each ends with 0
+			for r.u8() != 0 && r.err == nil {
+			}
+		}
+	}
+	r.marker(&idx)
+	mw, mh := r.u16(), r.u16()
+	mapv := r.u16s(mw * mh)
+	if r.err != nil {
+		return nil, r.err
+	}
+	return build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, nil, mw, mh, mapv, bgs[0], 14)
 }
 
 func readCTM9(data []byte, rep *Report) (*Project, error) {

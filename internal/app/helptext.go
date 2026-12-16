@@ -1509,7 +1509,7 @@ Mufflon is free to use under a zlib-style license; the license text comes with t
 - **Selection:** Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes (click to place), Del deletes.
 - **Map:** size in characters and the **empty character** (eraser, new rows, padding).
 
-**CharPad:** **Open CharPad project** reads .ctm files of version 4, 5 (CharPad 2.x) and 9 (CharPad Pro / Free 2.8). Multicolour projects are shown and saved as hires. **Save as CharPad 9** or **5**: the map is cut into blocks; your blocks are used where they fit, other parts become new blocks. With 1 × 1 blocks the map is saved as characters.
+**CharPad:** **Open CharPad project** reads .ctm files of version 4, 5, 7 (CharPad 2.x) and 9 (CharPad Pro / Free 2.8). Multicolour projects are shown and saved as hires. **Save as CharPad 9** or **5**: the map is cut into blocks; your blocks are used where they fit, other parts become new blocks. With 1 × 1 blocks the map is saved as characters.
 
 **Picture → map** makes the character set and the map from a picture: an Art Studio or other C64 picture, a PNG (any size, one pixel per pixel) or the current picture. The most common colour becomes the background; equal characters are used once; with more than 256 characters, rare ones are replaced by similar ones.
 

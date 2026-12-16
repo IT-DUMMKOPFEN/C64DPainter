@@ -701,7 +701,7 @@ Mufflon ist frei nutzbar unter einer Lizenz im zlib-Stil; der Lizenztext liegt d
 - **Auswahl:** Strg+C kopiert, Strg+X schneidet aus, Strg+V fügt ein (Klick setzt), Entf löscht.
 - **Karte:** Größe in Zeichen und das **Leerzeichen** (Radierer, neue Zeilen, Auffüllen).
 
-**CharPad:** **CharPad-Projekt öffnen** liest .ctm-Dateien der Versionen 4, 5 (CharPad 2.x) und 9 (CharPad Pro / Free 2.8). Multicolor-Projekte werden als Hires gezeigt und gespeichert. **Als CharPad 9** oder **5 speichern**: die Karte wird in Blöcke zerlegt; deine Blöcke werden genommen, wo sie passen, andere Teile werden neue Blöcke. Mit 1 × 1 großen Blöcken wird die Karte als Zeichen gespeichert.
+**CharPad:** **CharPad-Projekt öffnen** liest .ctm-Dateien der Versionen 4, 5, 7 (CharPad 2.x) und 9 (CharPad Pro / Free 2.8). Multicolor-Projekte werden als Hires gezeigt und gespeichert. **Als CharPad 9** oder **5 speichern**: die Karte wird in Blöcke zerlegt; deine Blöcke werden genommen, wo sie passen, andere Teile werden neue Blöcke. Mit 1 × 1 großen Blöcken wird die Karte als Zeichen gespeichert.
 
 **Bild → Karte** macht Zeichensatz und Karte aus einem Bild: einem Art-Studio- oder anderen C64-Bild, einem PNG (jede Größe, ein Pixel pro Bildpunkt) oder dem aktuellen Bild. Die häufigste Farbe wird Hintergrund; gleiche Zeichen werden nur einmal angelegt; bei mehr als 256 Zeichen werden seltene durch ähnliche ersetzt.
 

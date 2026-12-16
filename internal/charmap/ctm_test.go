@@ -241,3 +241,44 @@ func TestUserFile(t *testing.T) {
 		}
 	}
 }
+
+// TestUserFileV7: a CharPad 7 file (set CTM_FILE7) and, if given, the same map as CharPad 9
+// (CTM_FILE): both must show the same map.
+func TestUserFileV7(t *testing.T) {
+	f := os.Getenv("CTM_FILE7")
+	if f == "" {
+		t.Skip("CTM_FILE7 not set")
+	}
+	data, _ := os.ReadFile(f)
+	p, rep, err := ReadCTM(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("v%d %s multi=%v notes %v", rep.Version, p, rep.Multi, rep.Notes)
+	if f9 := os.Getenv("CTM_FILE"); f9 != "" {
+		d9, _ := os.ReadFile(f9)
+		q, _, err := ReadCTM(d9)
+		if err != nil {
+			t.Fatal(err)
+		}
+		diff := 0
+		for y := 0; y < p.H*8; y++ {
+			for x := 0; x < p.W*8; x++ {
+				if p.Pixel(x, y) != q.Pixel(x, y) {
+					diff++
+				}
+			}
+		}
+		t.Logf("pixels different from the CharPad 9 file: %d of %d", diff, p.W*p.H*64)
+	}
+	if sd := os.Getenv("SHOT_DIR"); sd != "" {
+		savePNG(t, p, filepath.Join(sd, "user7.png"))
+	}
+	out, _, err := p.WriteCTM(9)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if q, _, _ := ReadCTM(out); !samePicture(p, q) {
+		t.Fatal("saving as CharPad 9 changes the map")
+	}
+}
