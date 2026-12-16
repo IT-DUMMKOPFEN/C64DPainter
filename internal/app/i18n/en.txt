@@ -2385,3 +2385,5 @@
 2669	extended colour project: shown and saved as hires
 2670	blocks without size
 2671	the map has no size
+2672	Page %d/%d · $%03X–$%03X
+2673	Characters in the set, in pages of 256: a C64 screen shows 256 at a time; bigger sets are for CharPad Pro projects

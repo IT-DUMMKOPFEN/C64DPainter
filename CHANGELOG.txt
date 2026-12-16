@@ -5,6 +5,22 @@ A paint program for Commodore 64 bitmap pictures (multicolor and hires)
 for Windows 11, macOS (Apple silicon and Intel) and Linux.
 
 
+Version 1.4.1
+-------------
+
+Map editor
+- Character sets with more than 256 characters, as made by CharPad
+  Pro (e.g. 1024 characters for 256 blocks of 2 x 2): such CharPad 9
+  files are now read correctly - before, every character from 256 on
+  became character 255. The character set shows pages of 256
+  (arrows turn the pages); "Characters" sets the size of the set.
+- Map and blocks keep 16 bit character numbers; CharPad 9 is saved
+  with all characters. CharPad 5 (CharPad 2.x) holds at most 256
+  characters and says so. Binary and ACME exports use 16 bit numbers
+  when more than 256 characters are used.
+- The C64 viewer shows maps with up to 256 characters.
+
+
 Version 1.4
 -----------
 

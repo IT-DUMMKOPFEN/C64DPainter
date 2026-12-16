@@ -4,7 +4,7 @@
 
 A paint program for Windows, macOS (Apple silicon and Intel) and Linux for pictures in the **bitmap modes of the Commodore 64**: multicolor, hires and "hires free". Its look and controls follow Deluxe Paint and PyDPainter.
 
-Version 1.4 · Created by IT-Dummköpfen · Free for private use.
+Version 1.4.1 · Created by IT-Dummköpfen · Free for private use.
 
 ## Download
 
@@ -103,7 +103,7 @@ macOS (app for Apple silicon or Intel, can be built on any OS):
 
 ```
 CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o build/C64DPainter_arm64 ./cmd/c64dpainter
-python3 tools/macbundle.py build/C64DPainter_arm64 res/c64dpainter.png build 1.4
+python3 tools/macbundle.py build/C64DPainter_arm64 res/c64dpainter.png build 1.4.1
 # Intel: GOARCH=amd64
 ```
 

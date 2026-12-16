@@ -41,7 +41,7 @@ var mapToolIcons = [mapToolCount]string{"draw", "stamp", "eraser", "rectf", "fil
 
 type mapClip struct {
 	w, h  int
-	cells []byte
+	cells []uint16
 }
 
 type mapEditor struct {
@@ -52,7 +52,8 @@ type mapEditor struct {
 	version    int // CharPad version of the last save (5 or 9)
 	dirty      bool
 	tool       int
-	ch         byte
+	ch         uint16
+	page       int // page of the character set shown (256 characters each)
 	block      int
 	snap       bool // blocks on the block raster
 	grid       bool // character grid
@@ -103,10 +104,15 @@ func (a *App) closeMapEditor() {
 
 // loadROMCharset puts the upper case set of the C64 into the project (to start with).
 func (e *mapEditor) loadROMCharset() {
-	for c := 0; c < 256; c++ {
+	for c := 0; c < charmap.SetChars; c++ {
 		copy(e.p.Chars[c][:], romChar(c))
 	}
-	e.p.NChars = 256
+}
+
+// setChar chooses a character and shows its page of the character set.
+func (e *mapEditor) setChar(c int) {
+	e.ch = uint16(clampI(c, 0, e.p.N()-1))
+	e.page = int(e.ch) / charmap.SetChars
 }
 
 func (e *mapEditor) push() {
@@ -207,7 +213,7 @@ func (e *mapEditor) pasteAt(x, y int) {
 }
 
 // flood fills the area of equal characters around (x, y) with c.
-func (e *mapEditor) flood(x, y int, c byte) {
+func (e *mapEditor) flood(x, y int, c uint16) {
 	p := e.p
 	old := p.At(x, y)
 	if old == c || x < 0 || y < 0 || x >= p.W || y >= p.H {
@@ -316,7 +322,7 @@ func (a *App) mapCanvasInput() {
 	x, y := e.hx, e.hy
 	// Alt+click picks a character on every tool
 	if pressed && in.Mods.Alt && e.hover {
-		e.ch = e.p.At(x, y)
+		e.setChar(int(e.p.At(x, y)))
 		return
 	}
 	if e.pasting && e.clip != nil {
@@ -331,7 +337,7 @@ func (a *App) mapCanvasInput() {
 	switch e.tool {
 	case mapPick:
 		if pressed && e.hover {
-			e.ch = e.p.At(x, y)
+			e.setChar(int(e.p.At(x, y)))
 		}
 		return
 	case mapFill:
@@ -481,9 +487,9 @@ func (a *App) mapKeys() {
 		case k.Key == KeyHome:
 			e.sx, e.sy = 0, 0
 		case !m.Ctrl && k.Key == 'Q':
-			e.ch--
+			e.setChar((int(e.ch) + e.p.N() - 1) % e.p.N())
 		case !m.Ctrl && k.Key == 'W':
-			e.ch++
+			e.setChar((int(e.ch) + 1) % e.p.N())
 		}
 	}
 	e.clampView()
@@ -528,9 +534,9 @@ func (a *App) mapDrawCanvas() {
 			line := m.Pix[py*m.W:]
 			for vx := 0; vx < vw; vx++ {
 				mx := e.sx + vx
-				c := row[mx>>3]
+				c := int(row[mx>>3])
 				col := bg
-				if p.Chars[c][bitRow]&(0x80>>(mx&7)) != 0 {
+				if c < len(p.Chars) && p.Chars[c][bitRow]&(0x80>>(mx&7)) != 0 {
 					col = fg[p.Colors[c]&15]
 				}
 				px := r.X + vx*z
@@ -612,7 +618,7 @@ func (a *App) mapDrawCanvas() {
 			}
 			dashedFrame(m, cellRect(bx, by, p.TileW, p.TileH), 0xFFFFFF, 0, 0)
 		case e.tool == mapDraw && !e.stroke:
-			a.mapGhost([]byte{e.ch}, 1, 1, e.hx, e.hy)
+			a.mapGhost([]uint16{e.ch}, 1, 1, e.hx, e.hy)
 			dashedFrame(m, cellRect(e.hx, e.hy, 1, 1), 0xFFFFFF, 0, 0)
 		case e.rectStart && e.tool == mapRect:
 			x0, x1 := min(e.rx, e.hx), max(e.rx, e.hx)
@@ -627,7 +633,7 @@ func (a *App) mapDrawCanvas() {
 }
 
 // mapGhost draws characters half transparent over the map at cell (x, y).
-func (a *App) mapGhost(cells []byte, w, h, x, y int) {
+func (a *App) mapGhost(cells []uint16, w, h, x, y int) {
 	e := a.mp
 	m := a.img
 	z := e.zoom
@@ -635,9 +641,9 @@ func (a *App) mapGhost(cells []byte, w, h, x, y int) {
 	pal := a.pal.Colors
 	for cy := 0; cy < h; cy++ {
 		for cx := 0; cx < w; cx++ {
-			c := cells[cy*w+cx]
+			c := int(cells[cy*w+cx])
 			X, Y := x+cx, y+cy
-			if X >= p.W || Y >= p.H {
+			if X >= p.W || Y >= p.H || c >= len(p.Chars) {
 				continue
 			}
 			for yy := 0; yy < 8; yy++ {
@@ -686,10 +692,13 @@ func (a *App) mapScrollbars() {
 }
 
 // mapGlyph draws a character of the project at (x, y) with pixel size s.
-func (a *App) mapGlyph(x, y, s int, c byte, fg, bg uint32) {
+func (a *App) mapGlyph(x, y, s int, c uint16, fg, bg uint32) {
 	m := a.img
 	if bg != 0xFFFFFFFF {
 		m.Fill(gfx.Rect{X: x, Y: y, W: 8 * s, H: 8 * s}, bg)
+	}
+	if int(c) >= len(a.mp.p.Chars) {
+		return
 	}
 	ch := a.mp.p.Chars[c]
 	for yy := 0; yy < 8; yy++ {

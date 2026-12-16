@@ -13,7 +13,7 @@ func TestViewer(t *testing.T) {
 	p := New(100, 60, 2, 2) // 3 × 3 screens, the last ones padded
 	for y := 0; y < p.H; y++ {
 		for x := 0; x < p.W; x++ {
-			p.Set(x, y, byte((x/40)+3*(y/25)+1)) // character = screen number + 1
+			p.Set(x, y, uint16((x/40)+3*(y/25)+1)) // character = screen number + 1
 		}
 	}
 	for c := 0; c < 16; c++ {
@@ -58,7 +58,7 @@ func TestViewer(t *testing.T) {
 	}
 	// the padded part of screen 3 shows the empty character
 	push(right)
-	if m.RAM[0x0400+19] != 3 || m.RAM[0x0400+20] != p.Empty {
+	if m.RAM[0x0400+19] != 3 || m.RAM[0x0400+20] != byte(p.Empty) {
 		t.Fatalf("padding: %d %d", m.RAM[0x0400+19], m.RAM[0x0400+20])
 	}
 	m.Space = true
@@ -107,7 +107,7 @@ func TestFromPicture(t *testing.T) {
 		px[i] = rnd.Intn(2)
 	}
 	p, rep = FromPicture(px, w, h, 0, 1, 1)
-	if p.NChars != 256 || rep.Merged == 0 || rep.Unique <= 256 {
-		t.Fatalf("chars %d merged %d unique %d", p.NChars, rep.Merged, rep.Unique)
+	if p.HighChar() != 255 || rep.Merged == 0 || rep.Unique <= 256 {
+		t.Fatalf("chars %d merged %d unique %d", p.HighChar()+1, rep.Merged, rep.Unique)
 	}
 }

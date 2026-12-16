@@ -103,28 +103,25 @@ func build(rep *Report, chars []byte, nChars int, charCol []byte, tw, th int, ti
 		return nil, errors.New("the map has no size")
 	}
 	p := &Project{BG: bg & 15, Border: border & 15, Empty: 32, TileW: 1, TileH: 1}
-	p.NChars = min(nChars, MaxChars)
-	if nChars > MaxChars {
-		rep.note("%d characters: only the first 256 are used", nChars)
-	}
-	for i := 0; i < p.NChars && (i+1)*8 <= len(chars); i++ {
+	nChars = min(nChars, MaxChars)
+	p.SetCount(nChars)
+	for i := 0; i < nChars && (i+1)*8 <= len(chars); i++ {
 		copy(p.Chars[i][:], chars[i*8:i*8+8])
 	}
 	for i := range p.Colors {
-		p.Colors[i] = 14
 		if i < len(charCol) {
 			p.Colors[i] = charCol[i] & 15
 		}
 	}
-	clampChar := func(c int) byte {
-		if c >= p.NChars {
-			return byte(p.NChars - 1)
+	clampChar := func(c int) uint16 {
+		if c >= p.N() {
+			return uint16(p.N() - 1)
 		}
-		return byte(c)
+		return uint16(c)
 	}
 	// colours from blocks: the first use of a character decides
-	colored := make([]bool, MaxChars)
-	setCol := func(c byte, col byte) {
+	colored := make([]bool, p.N())
+	setCol := func(c uint16, col byte) {
 		if !colored[c] {
 			colored[c] = true
 			p.Colors[c] = col & 15
@@ -134,7 +131,7 @@ func build(rep *Report, chars []byte, nChars int, charCol []byte, tw, th int, ti
 	}
 	if tiles == nil {
 		p.W, p.H = mw, mh
-		p.Map = make([]byte, mw*mh)
+		p.Map = make([]uint16, mw*mh)
 		for i := range p.Map {
 			p.Map[i] = clampChar(mapv[i])
 		}
@@ -146,7 +143,7 @@ func build(rep *Report, chars []byte, nChars int, charCol []byte, tw, th int, ti
 		rep.note("blocks of %d×%d: only the top left %d×%d characters are used", tw, th, p.TileW, p.TileH)
 	}
 	for k, t := range tiles {
-		b := make([]byte, p.TileW*p.TileH)
+		b := make([]uint16, p.TileW*p.TileH)
 		for y := 0; y < p.TileH; y++ {
 			for x := 0; x < p.TileW; x++ {
 				c := clampChar(t[y*tw+x])
@@ -162,7 +159,7 @@ func build(rep *Report, chars []byte, nChars int, charCol []byte, tw, th int, ti
 		p.Tiles = append(p.Tiles, b)
 	}
 	p.W, p.H = min(mw*p.TileW, MaxMapDim), min(mh*p.TileH, MaxMapDim)
-	p.Map = make([]byte, p.W*p.H)
+	p.Map = make([]uint16, p.W*p.H)
 	for my := 0; my < mh; my++ {
 		for mx := 0; mx < mw; mx++ {
 			k := mapv[my*mw+mx]
@@ -350,18 +347,25 @@ func readCTM9(data []byte, rep *Report) (*Project, error) {
 // where they fit, other parts become new blocks (appended). The map is padded with empty
 // cells to whole blocks. It returns the blocks, the map of block numbers (mw × mh) and the
 // number of new blocks.
-func (p *Project) CutTiles() (tiles [][]byte, mapv []int, mw, mh, added int) {
+func (p *Project) CutTiles() (tiles [][]uint16, mapv []int, mw, mh, added int) {
 	tw, th := p.TileW, p.TileH
 	mw, mh = (p.W+tw-1)/tw, (p.H+th-1)/th
 	index := map[string]int{}
+	key := func(t []uint16) string {
+		b := make([]byte, 2*len(t))
+		for i, c := range t {
+			b[2*i], b[2*i+1] = byte(c), byte(c>>8)
+		}
+		return string(b)
+	}
 	for k, t := range p.Tiles {
-		tiles = append(tiles, append([]byte(nil), t...))
-		if _, ok := index[string(t)]; !ok {
-			index[string(t)] = k
+		tiles = append(tiles, append([]uint16(nil), t...))
+		if _, ok := index[key(t)]; !ok {
+			index[key(t)] = k
 		}
 	}
 	mapv = make([]int, mw*mh)
-	cell := make([]byte, tw*th)
+	cell := make([]uint16, tw*th)
 	for my := 0; my < mh; my++ {
 		for mx := 0; mx < mw; mx++ {
 			for y := 0; y < th; y++ {
@@ -369,11 +373,12 @@ func (p *Project) CutTiles() (tiles [][]byte, mapv []int, mw, mh, added int) {
 					cell[y*tw+x] = p.At(mx*tw+x, my*th+y)
 				}
 			}
-			k, ok := index[string(cell)]
+			ck := key(cell)
+			k, ok := index[ck]
 			if !ok {
 				k = len(tiles)
-				tiles = append(tiles, append([]byte(nil), cell...))
-				index[string(cell)] = k
+				tiles = append(tiles, append([]uint16(nil), cell...))
+				index[ck] = k
 				added++
 			}
 			mapv[my*mw+mx] = k
@@ -387,8 +392,14 @@ func (p *Project) CutTiles() (tiles [][]byte, mapv []int, mw, mh, added int) {
 // as characters. added is the number of blocks that were made from the map.
 func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 	n := p.UsedChars()
+	if version == 5 && n > SetChars {
+		if p.Wide() {
+			return nil, 0, fmt.Errorf("CharPad 5 holds at most 256 characters, the map uses %d: save as CharPad 9", p.HighChar()+1)
+		}
+		n = SetChars // the characters above 255 are not used: CharPad 2.x gets one set
+	}
 	useTiles := p.TileW*p.TileH > 1
-	var tiles [][]byte
+	var tiles [][]uint16
 	var mapv []int
 	mw, mh := p.W, p.H
 	if useTiles {
@@ -404,6 +415,11 @@ func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 	}
 	var b bytes.Buffer
 	u16 := func(v int) { binary.Write(&b, binary.LittleEndian, uint16(v)) }
+	if n > p.N() { // characters used on the map beyond the set: grow the set of a copy
+		q := p.Clone()
+		q.SetCount(n)
+		p = q
+	}
 	chars := func() {
 		for i := 0; i < n; i++ {
 			b.Write(p.Chars[i][:])

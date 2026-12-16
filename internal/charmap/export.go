@@ -25,8 +25,22 @@ func (p *Project) ColorsBin() []byte {
 	return out
 }
 
-// MapBin: the map as characters, row by row.
-func (p *Project) MapBin() []byte { return append([]byte(nil), p.Map...) }
+// chars16: character numbers as bytes, or as 16 bit little endian with more than 256 characters.
+func (p *Project) chars16(cs []uint16) []byte {
+	var out []byte
+	wide := p.Wide()
+	for _, c := range cs {
+		if wide {
+			out = append(out, byte(c), byte(c>>8))
+		} else {
+			out = append(out, byte(c))
+		}
+	}
+	return out
+}
+
+// MapBin: the map as characters, row by row (16 bit each with more than 256 characters).
+func (p *Project) MapBin() []byte { return p.chars16(p.Map) }
 
 // TilesBin: the blocks (as for CharPad: own blocks first, then the ones made from the map),
 // TileW × TileH characters each, and the map of block numbers (one byte each, two bytes
@@ -34,7 +48,7 @@ func (p *Project) MapBin() []byte { return append([]byte(nil), p.Map...) }
 func (p *Project) TilesBin() (tiles, tileMap []byte, mw, mh int) {
 	ts, mv, mw, mh, _ := p.CutTiles()
 	for _, t := range ts {
-		tiles = append(tiles, t...)
+		tiles = append(tiles, p.chars16(t)...)
 	}
 	for _, v := range mv {
 		if len(ts) > 256 {
@@ -61,7 +75,11 @@ func (p *Project) ASM(name string) string {
 	var sb strings.Builder
 	w := func(f string, a ...any) { fmt.Fprintf(&sb, f+"\n", a...) }
 	tiles, tileMap, mw, mh := p.TilesBin()
-	nt := len(tiles) / max(1, p.TileW*p.TileH)
+	cw := 1
+	if p.Wide() {
+		cw = 2
+	}
+	nt := len(tiles) / max(1, p.TileW*p.TileH*cw)
 	w("; %s – made with the map editor of C64 DPainter", name)
 	w("; hires characters, one colour per character")
 	w("")
@@ -76,6 +94,10 @@ func (p *Project) ASM(name string) string {
 	if nt > 256 {
 		w("; more than 256 blocks: tilemap holds 16 bit numbers (low, high)")
 	}
+	if p.Wide() {
+		w("; more than 256 characters: tiles and charmap hold 16 bit numbers (low, high);")
+		w("; one C64 screen can show 256 of them at a time")
+	}
 	w("BACKGROUND   = %d        ; $d021", p.BG)
 	w("BORDER       = %d        ; $d020", p.Border)
 	w("")
@@ -89,7 +111,7 @@ func (p *Project) ASM(name string) string {
 	w("")
 	w("; the blocks: TILE_WIDTH × TILE_HEIGHT characters each, row by row")
 	w("tiles")
-	hexLines(&sb, tiles, min(16, p.TileW*p.TileH))
+	hexLines(&sb, tiles, min(16, p.TileW*p.TileH*cw))
 	w("")
 	w("; the map as blocks: TMAP_WIDTH × TMAP_HEIGHT block numbers")
 	w("tilemap")
@@ -97,6 +119,6 @@ func (p *Project) ASM(name string) string {
 	w("")
 	w("; the map as characters: MAP_WIDTH × MAP_HEIGHT")
 	w("charmap")
-	hexLines(&sb, p.Map, min(40, p.W))
+	hexLines(&sb, p.MapBin(), min(40, p.W)*cw)
 	return sb.String()
 }

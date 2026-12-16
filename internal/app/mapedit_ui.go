@@ -151,7 +151,7 @@ func (a *App) mapLeft(x, y, w int) int {
 		big := gfx.Rect{X: x, Y: y, W: 64, H: 64}
 		a.mapGlyph(big.X, big.Y, 8, e.ch, pal[p.Colors[e.ch]&15], pal[p.BG&15])
 		m.Frame(big.Inset(-1), th.Border)
-		m.Text(font.UI, x+74, y+4, fmt.Sprintf("$%02X  (%d)", e.ch, e.ch), th.Text)
+		m.Text(font.UI, x+74, y+4, fmt.Sprintf("$%s  (%d)", mapHex(p, int(e.ch)), e.ch), th.Text)
 		m.Text(font.UI, x+74, y+24, T(c64.ColorNames[p.Colors[e.ch]&15]), th.TextDim)
 		y += 74
 		y = a.fjText(x, y, w, "Colour of this character (everywhere on the map):", true)
@@ -163,23 +163,40 @@ func (a *App) mapLeft(x, y, w int) int {
 		}) + 8
 	}
 	if y, open = a.edSection("mp.Set", "Character set", y, 0); open {
+		// pages of 256 characters (more than one page as in CharPad Pro)
+		pages := (p.N() + charmap.SetChars - 1) / charmap.SetChars
+		e.page = clampI(e.page, 0, pages-1)
+		base := e.page * charmap.SetChars
+		if pages > 1 {
+			if u.Button("mp_pprev", gfx.Rect{X: x, Y: y, W: 26, H: 22}, "◂") {
+				e.page = (e.page + pages - 1) % pages
+			}
+			mid := gfx.Rect{X: x + 30, Y: y, W: w - 60, H: 22}
+			m.TextC(font.UI, mid, fmt.Sprintf(T("Page %d/%d · $%03X–$%03X"), e.page+1, pages, base, min(p.N(), base+256)-1), th.Text)
+			if u.Button("mp_pnext", gfx.Rect{X: x + w - 26, Y: y, W: 26, H: 22}, "▸") {
+				e.page = (e.page + 1) % pages
+			}
+			base = e.page * charmap.SetChars
+			y += 26
+		}
 		// 16 × 16 characters, each 8 × 8 pixels in a cell of 13
 		cell := w / 16
 		grid := gfx.Rect{X: x, Y: y, W: cell * 16, H: cell * 16}
 		m.Fill(grid, pal[p.BG&15])
-		for c := 0; c < 256; c++ {
-			cx, cy := x+(c%16)*cell, y+(c/16)*cell
-			a.mapGlyph(cx+(cell-8)/2, cy+(cell-8)/2, 1, byte(c), pal[p.Colors[c]&15], 0xFFFFFFFF)
-			if byte(c) == e.ch {
+		for i := 0; i < charmap.SetChars && base+i < p.N(); i++ {
+			c := base + i
+			cx, cy := x+(i%16)*cell, y+(i/16)*cell
+			a.mapGlyph(cx+(cell-8)/2, cy+(cell-8)/2, 1, uint16(c), pal[p.Colors[c]&15], 0xFFFFFFFF)
+			if uint16(c) == e.ch {
 				m.Frame(gfx.Rect{X: cx, Y: cy, W: cell, H: cell}, 0xFFFFFF)
 			}
 		}
 		if u.hover(grid) {
-			c := ((a.in.MY-y)/cell)*16 + (a.in.MX-x)/cell
-			if c >= 0 && c < 256 {
-				u.Tip("mp_cs", grid, fmt.Sprintf("$%02X (%d)", c, c))
+			c := base + ((a.in.MY-y)/cell)*16 + (a.in.MX-x)/cell
+			if c >= base && c < min(p.N(), base+256) {
+				u.Tip("mp_cs", grid, fmt.Sprintf("$%s (%d)", mapHex(p, c), c))
 				if a.in.Pressed[0] && !u.blocked {
-					e.ch = byte(c)
+					e.ch = uint16(c)
 					if e.tool != mapFill && e.tool != mapRect {
 						e.tool = mapDraw
 					}
@@ -198,6 +215,14 @@ func (a *App) mapLeft(x, y, w int) int {
 		}
 		u.Tip("mp_lcs", gfx.Rect{X: x, Y: y, W: bw, H: 22}, "A font made with C64 DPainter (.c64font), a CharPad project or a C64 character set (.64c, .bin, .chr)")
 		u.Tip("mp_rom", gfx.Rect{X: x + bw + 4, Y: y, W: bw, H: 22}, "The upper case set of the C64")
+		y += 28
+		m.TextL(font.UI, gfx.Rect{X: x, Y: y, W: 120, H: 22}, "Characters", th.Text)
+		if n := u.Spinner("mp_nchars", gfx.Rect{X: x + 122, Y: y, W: w - 122, H: 22}, p.N(), charmap.SetChars, 4096, charmap.SetChars, ""); n != p.N() {
+			n = max(n, p.HighChar()+1) // used characters stay
+			e.push()
+			e.p.SetCount((n + charmap.SetChars - 1) / charmap.SetChars * charmap.SetChars)
+		}
+		u.Tip("mp_nchars", gfx.Rect{X: x + 122, Y: y, W: w - 122, H: 22}, "Characters in the set, in pages of 256: a C64 screen shows 256 at a time; bigger sets are for CharPad Pro projects")
 		y += 28
 		y = a.fjText(x, y, w, "Q / W: previous / next character · Alt+click on the map takes a character", true)
 		y += 4
@@ -274,7 +299,7 @@ func (a *App) mapRight(x, y, w int) int {
 		bw := (w - 4) / 2
 		if u.Button("mp_bnew", gfx.Rect{X: x, Y: y, W: bw, H: 22}, "New block") {
 			e.push()
-			t := make([]byte, p.TileW*p.TileH)
+			t := make([]uint16, p.TileW*p.TileH)
 			for i := range t {
 				t[i] = p.Empty
 			}
@@ -290,7 +315,7 @@ func (a *App) mapRight(x, y, w int) int {
 		has := len(p.Tiles) > 0
 		if u.ButtonEx("mp_bdup", gfx.Rect{X: x, Y: y, W: bw, H: 22}, "Duplicate", false, has) && has {
 			e.push()
-			e.p.Tiles = append(e.p.Tiles, append([]byte(nil), e.p.Tiles[e.block]...))
+			e.p.Tiles = append(e.p.Tiles, append([]uint16(nil), e.p.Tiles[e.block]...))
 			e.block = len(e.p.Tiles) - 1
 		}
 		if u.ButtonEx("mp_bdel", gfx.Rect{X: x + bw + 4, Y: y, W: bw, H: 22}, "Delete", false, has) && has {
@@ -323,7 +348,7 @@ func (a *App) mapRight(x, y, w int) int {
 				if i >= 0 && i < len(t) {
 					switch {
 					case a.in.Down[0] && a.in.Mods.Alt:
-						e.ch = t[i]
+						e.setChar(int(t[i]))
 					case a.in.Pressed[0] || (a.in.Down[0] && t[i] != e.ch):
 						if a.in.Pressed[0] {
 							e.push()
@@ -357,9 +382,9 @@ func (a *App) mapRight(x, y, w int) int {
 		y = a.fjText(x, y, w, fmt.Sprintf(T("%d × %d C64 screens · %d characters used"), sw, sh, p.UsedChars()), true)
 		y += 4
 		m.TextL(font.UI, gfx.Rect{X: x, Y: y, W: 160, H: 22}, "Empty character", th.Text)
-		ec := u.Spinner("mp_empty", gfx.Rect{X: x + 162, Y: y, W: w - 162, H: 22}, int(p.Empty), 0, 255, 1, "")
-		if byte(ec) != p.Empty {
-			e.p.Empty = byte(ec)
+		ec := u.Spinner("mp_empty", gfx.Rect{X: x + 162, Y: y, W: w - 162, H: 22}, int(p.Empty), 0, p.N()-1, 1, "")
+		if uint16(ec) != p.Empty {
+			e.p.Empty = uint16(ec)
 		}
 		u.Tip("mp_empty", gfx.Rect{X: x + 162, Y: y, W: w - 162, H: 22}, "The character of empty cells: eraser, new rows and padding")
 		y += 30
@@ -402,7 +427,7 @@ func (d *mapNewDialog) Draw(a *App, r gfx.Rect) {
 		e.push()
 		p := e.p.Clone()
 		np := charmap.New(d.w, d.h, d.tw, d.th)
-		np.Chars, np.Colors, np.NChars, np.BG, np.Border, np.Empty = p.Chars, p.Colors, p.NChars, p.BG, p.Border, p.Empty
+		np.Chars, np.Colors, np.BG, np.Border, np.Empty = p.Chars, p.Colors, p.BG, p.Border, p.Empty
 		np.Tiles = p.Tiles
 		np.SetTileSize(d.tw, d.th) // (blocks keep their top left part)
 		np.TileW, np.TileH = d.tw, d.th
@@ -452,6 +477,7 @@ func (a *App) mapOpenPath(path string) {
 	e := a.mp
 	e.push()
 	e.p, e.path, e.sel, e.sx, e.sy, e.block = p, path, false, 0, 0, 0
+	e.setChar(int(e.ch))
 	if rep.Version == 5 || rep.Version == 9 {
 		e.version = rep.Version
 	}
@@ -527,10 +553,10 @@ func (a *App) mapLoadCharsetPath(path string) {
 			a.host.Info(AppName, filepath.Base(path)+": "+T(err.Error()))
 			return
 		}
-		for i := 0; i < q.NChars; i++ {
+		for i := 0; i < q.N(); i++ {
 			chars = append(chars, q.Chars[i][:]...)
 		}
-		colors = q.Colors[:q.NChars]
+		colors = q.Colors
 	default:
 		switch len(data) {
 		case 2050, 1026, 4098, 514:
@@ -543,14 +569,14 @@ func (a *App) mapLoadCharsetPath(path string) {
 		chars = data
 	}
 	e.push()
-	n := min(len(chars)/8, 256)
+	n := min(len(chars)/8, charmap.MaxChars)
+	e.p.SetCount(max(e.p.N(), n))
 	for c := 0; c < n; c++ {
 		copy(e.p.Chars[c][:], chars[c*8:c*8+8])
 	}
 	for i, c := range colors {
 		e.p.Colors[i] = c & 15
 	}
-	e.p.NChars = max(e.p.NChars, n)
 	a.setStatus(fmt.Sprintf(T("%s: %d characters loaded"), filepath.Base(path), n))
 }
 
@@ -651,7 +677,7 @@ func (a *App) mapFromPixels(px []int, w, h int, name string) {
 	np.Border = e.p.Border
 	e.p = np
 	e.sel, e.sx, e.sy, e.block, e.path = false, 0, 0, 0, ""
-	msg := fmt.Sprintf(T("%s → %d × %d characters, %d different characters"), name, np.W, np.H, np.NChars)
+	msg := fmt.Sprintf(T("%s → %d × %d characters, %d different characters"), name, np.W, np.H, np.HighChar()+1)
 	if rep.Merged > 0 {
 		msg += " · " + fmt.Sprintf(T("%d cells use a similar character (more than 256 were needed)"), rep.Merged)
 	}
@@ -814,4 +840,15 @@ func (d *mapViewerDialog) Draw(a *App, r gfx.Rect) {
 	}
 	m.Frame(gfx.Rect{X: dx - 1, Y: dy - 1, W: dw + 2, H: dh + 2}, th.Border)
 	m.TextC(font.UI, gfx.Rect{X: r.X, Y: r.Bottom() - 36, W: r.W, H: 24}, T("Cursor keys = joystick in port 2 · Space ends the viewer · Esc closes"), th.TextDim)
+}
+
+// mapHex: a character number as 2 hex digits, or 3–4 with a bigger set.
+func mapHex(p *charmap.Project, c int) string {
+	switch {
+	case p.N() > 4096:
+		return fmt.Sprintf("%04X", c)
+	case p.N() > 256:
+		return fmt.Sprintf("%03X", c)
+	}
+	return fmt.Sprintf("%02X", c)
 }

@@ -6,6 +6,7 @@ import (
 	"image/png"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 )
 
@@ -64,7 +65,7 @@ func samePicture(p, q *Project) bool {
 var testPal = []uint32{0x000000, 0xFFFFFF, 0x813338, 0x75CEC8, 0x8E3C97, 0x56AC4D, 0x2E2C9B, 0xEDF171, 0x8E5029, 0x553800, 0xC46C71, 0x4A4A4A, 0x7B7B7B, 0xA9FF9F, 0x706DEB, 0xB2B2B2}
 
 func savePNG(t *testing.T, p *Project, path string) {
-	w, h := min(p.W*8, 2048), min(p.H*8, 2048)
+	w, h := min(p.W*8, 4096), min(p.H*8, 4096)
 	im := image.NewRGBA(image.Rect(0, 0, w, h))
 	for y := 0; y < h; y++ {
 		for x := 0; x < w; x++ {
@@ -90,7 +91,7 @@ func TestRoundTrip(t *testing.T) {
 		p.Colors[c] = byte(c % 16)
 	}
 	p.Chars[32] = [8]byte{}
-	p.Tiles = [][]byte{{1, 2, 3, 4, 5, 6}, {7, 8, 9, 10, 11, 12}}
+	p.Tiles = [][]uint16{{1, 2, 3, 4, 5, 6}, {7, 8, 9, 10, 11, 12}}
 	p.Stamp(0, 0, 0)
 	p.Stamp(1, 3, 0)
 	p.Stamp(1, 5, 7) // not on the block raster
@@ -120,7 +121,7 @@ func TestRoundTrip(t *testing.T) {
 		if q.Colors[5] != 5 || q.Chars[9] != p.Chars[9] || q.BG != p.BG {
 			t.Fatalf("v%d: characters or colours differ", v)
 		}
-		if len(q.Tiles) < 2 || string(q.Tiles[0]) != string(p.Tiles[0]) || string(q.Tiles[1]) != string(p.Tiles[1]) {
+		if len(q.Tiles) < 2 || !slices.Equal(q.Tiles[0], p.Tiles[0]) || !slices.Equal(q.Tiles[1], p.Tiles[1]) {
 			t.Fatalf("v%d: own blocks are not first", v)
 		}
 		if added == 0 || len(q.Tiles) != 2+added {
@@ -133,5 +134,70 @@ func TestRoundTrip(t *testing.T) {
 	q, rep, err := ReadCTM(data)
 	if err != nil || rep.TileMode || q.W != 37 || q.H != 19 || q.At(36, 18) != 39 {
 		t.Fatalf("character map: %v %+v", err, rep)
+	}
+}
+
+// TestWideCharset: more than 256 characters (as CharPad Pro) survive CharPad 9; CharPad 5 refuses.
+func TestWideCharset(t *testing.T) {
+	p := New(40, 20, 2, 2)
+	p.SetCount(1024)
+	for c := 0; c < 1024; c++ {
+		p.Chars[c] = [8]byte{byte(c), byte(c >> 8), byte(c * 3), 0x81, byte(c * 7), 0x42, byte(c >> 2), 0xFF}
+		p.Colors[c] = byte(c % 16)
+	}
+	for i := range p.Map {
+		p.Map[i] = uint16(i % 1024)
+	}
+	data, _, err := p.WriteCTM(9)
+	if err != nil {
+		t.Fatal(err)
+	}
+	q, _, err := ReadCTM(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if q.N() != 1024 || !samePicture(p, q) || q.Colors[1000] != 1000%16 {
+		t.Fatalf("CharPad 9 with 1024 characters: %d characters", q.N())
+	}
+	if _, _, err := p.WriteCTM(5); err == nil {
+		t.Fatal("CharPad 5 must refuse more than 256 characters in use")
+	}
+	if !p.Wide() || len(p.MapBin()) != 2*len(p.Map) {
+		t.Fatal("binary map must be 16 bit")
+	}
+	if _, err := p.ViewerPRG(); err == nil {
+		t.Fatal("the viewer must refuse more than 256 characters")
+	}
+	// a set of 1024 characters that only uses the first 256 still goes to CharPad 5
+	for i := range p.Map {
+		p.Map[i] = uint16(i % 200)
+	}
+	if _, _, err := p.WriteCTM(5); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// TestUserFile: a real CharPad 9 file (set CTM_FILE).
+func TestUserFile(t *testing.T) {
+	f := os.Getenv("CTM_FILE")
+	if f == "" {
+		t.Skip("CTM_FILE not set")
+	}
+	data, _ := os.ReadFile(f)
+	p, rep, err := ReadCTM(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("v%d %s notes %v", rep.Version, p, rep.Notes)
+	out, _, err := p.WriteCTM(9)
+	if err != nil {
+		t.Fatal(err)
+	}
+	q, _, _ := ReadCTM(out)
+	if !samePicture(p, q) {
+		t.Fatal("round trip changes the map")
+	}
+	if sd := os.Getenv("SHOT_DIR"); sd != "" {
+		savePNG(t, p, filepath.Join(sd, "user.png"))
 	}
 }

@@ -2369,3 +2369,5 @@
 2669	Extended-Color-Projekt: wird als Hires gezeigt und gespeichert
 2670	Blöcke ohne Größe
 2671	die Karte hat keine Größe
+2672	Seite %d/%d · $%03X–$%03X
+2673	Zeichen im Satz, in Seiten zu 256: ein C64-Bildschirm zeigt 256 auf einmal; größere Sätze sind für CharPad-Pro-Projekte

@@ -15,7 +15,7 @@ import (
 // AppName can be changed by a front end before New (the stand-alone intro generator).
 var AppName = "C64 DPainter"
 
-const AppVersion = "1.4"
+const AppVersion = "1.4.1"
 
 // AppAuthor and AppLicense appear on the About page.
 const AppAuthor = "IT-Dummköpfen"

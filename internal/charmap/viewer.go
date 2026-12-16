@@ -27,6 +27,9 @@ const ViewerMaxBytes = viewerMapEnd - viewerMap
 func (p *Project) ViewerSource() (string, error) {
 	sw, sh := p.ViewerScreens()
 	wp := sw * 40
+	if p.Wide() {
+		return "", fmt.Errorf("the map uses %d characters; the viewer can show maps with up to 256 characters", p.HighChar()+1)
+	}
 	if wp*sh*25 > ViewerMaxBytes {
 		return "", fmt.Errorf("the map needs %d bytes as whole screens; the viewer has room for %d (%d screens)", wp*sh*25, ViewerMaxBytes, ViewerMaxBytes/1000)
 	}
@@ -195,7 +198,7 @@ joy     !byte 0`, p.Border&15, p.BG&15)
 	w("sxlo    !byte %s", strings.Join(lo, ","))
 	w("sxhi    !byte %s", strings.Join(hi, ","))
 	w("colors")
-	cols := make([]byte, 256)
+	cols := make([]byte, SetChars)
 	for i := range cols {
 		cols[i] = p.Colors[i] & 15
 	}
@@ -203,7 +206,7 @@ joy     !byte 0`, p.Border&15, p.BG&15)
 	w("")
 	w("        *= $%04x          ; the character set", viewerCharset)
 	var cs []byte
-	for i := 0; i < MaxChars; i++ {
+	for i := 0; i < SetChars; i++ {
 		cs = append(cs, p.Chars[i][:]...)
 	}
 	hexLines(&sb, cs, 8)
@@ -212,7 +215,7 @@ joy     !byte 0`, p.Border&15, p.BG&15)
 	row := make([]byte, wp)
 	for y := 0; y < sh*25; y++ {
 		for x := range row {
-			row[x] = p.At(x, y)
+			row[x] = byte(p.At(x, y))
 		}
 		hexLines(&sb, row, 40)
 	}

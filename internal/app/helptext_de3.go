@@ -695,7 +695,7 @@ Mufflon ist frei nutzbar unter einer Lizenz im zlib-Stil; der Lizenztext liegt d
 
 **Werkzeuge → Map-Editor …** erstellt Karten aus Zeichen für Spiele und Demos: einen Hires-Zeichensatz (256 Zeichen, eine Farbe pro Zeichen), **Blöcke** (Tiles) aus Zeichen und eine große **Karte**. **Map-Editor schließen** bringt das Malprogramm zurück.
 
-- **Zeichensatz (links):** Klick auf ein Zeichen = damit malen; darunter seine Farbe (sie gilt für dieses Zeichen überall auf der Karte). **Laden …** nimmt einen mit C64 DPainter erstellten Zeichensatz (.c64font), die Zeichen eines CharPad-Projekts oder einen C64-Zeichensatz (.64c, .bin, .chr); **C64-Satz** setzt den Großbuchstaben-Satz des C64 ein.
+- **Zeichensatz (links):** Klick auf ein Zeichen = damit malen; darunter seine Farbe (sie gilt für dieses Zeichen überall auf der Karte). **Laden …** nimmt einen mit C64 DPainter erstellten Zeichensatz (.c64font), die Zeichen eines CharPad-Projekts oder einen C64-Zeichensatz (.64c, .bin, .chr); **C64-Satz** setzt den Großbuchstaben-Satz des C64 ein. Wie bei CharPad Pro kann ein Projekt mehr als 256 Zeichen haben (**Zeichen**, in Seiten zu 256; ◂ ▸ blättert); ein C64-Bildschirm zeigt davon 256 auf einmal.
 - **Karte (Mitte):** gemalt wird mit den Werkzeugen rechts: Zeichen (1), Block (2), Radierer (3), Rechteck (4), Füllen (5), Pipette (6), Auswahl (7), Ansicht verschieben (8). Das Mausrad scrollt (Shift: quer, Strg: Zoom), die mittlere Taste oder Leertaste mit linker Taste verschiebt die Karte, Pfeiltasten bewegen um ein Zeichen (Shift: um einen Bildschirm). Die gelben Linien zeigen die C64-Bildschirme (40 × 25 Zeichen).
 - **Blöcke (rechts):** alle Blöcke sind gleich groß (1 × 1 bis 16 × 16 Zeichen). **Neuer Block** legt einen leeren an, **Aus Auswahl** (Strg+B) macht Blöcke aus einer Auswahl auf der Karte. Klick auf einen Block = ihn stempeln; im Blockeditor darunter setzt ein Klick das Zeichen in den Block. **Blöcke am Blockraster einrasten** lässt Blöcke am Raster einrasten; ausgeschaltet gehen Blöcke überall hin.
 - **Auswahl:** Strg+C kopiert, Strg+X schneidet aus, Strg+V fügt ein (Klick setzt), Entf löscht.
@@ -873,7 +873,7 @@ Werden Sprites mit dem Bild kombiniert, zählen die Bitpaare ` + "`%00`" + ` und
 	{id: "about", title: "Über C64 DPainter", body: `
 # Über C64 DPainter
 
-**Version 1.4** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
+**Version 1.4.1** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
 
 Läuft unter **Windows 11** (Windows 10 kann abstürzen), **macOS** (Apple Silicon und Intel) und **Linux**.
 

@@ -1503,7 +1503,7 @@ Mufflon is free to use under a zlib-style license; the license text comes with t
 
 **Tools → Map editor …** makes maps of characters for games and demos: a hires character set (256 characters, one colour per character), **blocks** (tiles) of characters and a large **map**. **Close the map editor** brings back the paint program.
 
-- **Character set (left):** click a character to draw with it; below it its colour (it is the colour of this character everywhere on the map). **Load …** takes a font made with C64 DPainter (.c64font), the characters of a CharPad project or a C64 character set (.64c, .bin, .chr); **C64 set** puts in the upper case set of the C64.
+- **Character set (left):** click a character to draw with it; below it its colour (it is the colour of this character everywhere on the map). **Load …** takes a font made with C64 DPainter (.c64font), the characters of a CharPad project or a C64 character set (.64c, .bin, .chr); **C64 set** puts in the upper case set of the C64. Like CharPad Pro, a project can have more than 256 characters (**Characters**, in pages of 256; ◂ ▸ turns the pages); one C64 screen shows 256 of them at a time.
 - **Map (middle):** draw with the tools on the right: character (1), block (2), eraser (3), rectangle (4), fill (5), pick (6), select (7), move the view (8). Mouse wheel scrolls (Shift: across, Ctrl: zoom), the middle button or Space with the left button drags the map, arrow keys move by a character (Shift: by a screen). The yellow lines show the C64 screens (40 × 25 characters).
 - **Blocks (right):** all blocks have the same size (1 × 1 to 16 × 16 characters). **New block** makes an empty one, **From selection** (Ctrl+B) makes blocks from a selection on the map. Click a block to stamp it; in the block editor below, click puts the character into the block. **Blocks on the block raster** makes blocks snap to the raster; switched off, blocks go anywhere.
 - **Selection:** Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes (click to place), Del deletes.
@@ -1681,7 +1681,7 @@ When sprites are combined with the picture, bit pairs ` + "`%00`" + ` and ` + "`
 	{id: "about", title: "About C64 DPainter", body: `
 # About C64 DPainter
 
-**Version 1.4** – a paint program for C64 bitmap pictures (multicolor and hires).
+**Version 1.4.1** – a paint program for C64 bitmap pictures (multicolor and hires).
 
 Runs on **Windows 11** (Windows 10 may crash), **macOS** (Apple silicon and Intel) and **Linux**.
 

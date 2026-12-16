@@ -79,18 +79,17 @@ func FromPicture(px []int, w, h int, bg byte, tw, th int) (*Project, *ConvertRep
 	}
 	rep.Unique = len(order)
 	keep := order
-	if len(order) > MaxChars {
+	if len(order) > SetChars { // one C64 character set
 		rest := order[1:]
 		sortByCount(rest, count)
-		keep = append([]charKey{empty}, rest[:MaxChars-1]...)
+		keep = append([]charKey{empty}, rest[:SetChars-1]...)
 	}
-	index := map[charKey]byte{}
+	index := map[charKey]uint16{}
 	for i, k := range keep {
-		index[k] = byte(i)
+		index[k] = uint16(i)
 		p.Chars[i] = k.bits
 		p.Colors[i] = k.col
 	}
-	p.NChars = len(keep)
 	p.Empty = 0
 	for i, k := range cells {
 		if k.bits == empty.bits {
@@ -131,7 +130,7 @@ func sortByCount(ks []charKey, count map[charKey]int) {
 }
 
 // nearest: the most similar kept character (different pixels; another colour counts as 16 pixels).
-func nearest(k charKey, keep []charKey) byte {
+func nearest(k charKey, keep []charKey) uint16 {
 	best, bestD := 0, 1<<30
 	for i, c := range keep {
 		d := 0
@@ -145,5 +144,5 @@ func nearest(k charKey, keep []charKey) byte {
 			best, bestD = i, d
 		}
 	}
-	return byte(best)
+	return uint16(best)
 }
