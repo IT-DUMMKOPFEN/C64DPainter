@@ -2372,3 +2372,48 @@
 2672	Seite %d/%d · $%03X–$%03X
 2673	Zeichen im Satz, in Seiten zu 256: ein C64-Bildschirm zeigt 256 auf einmal; größere Sätze sind für CharPad-Pro-Projekte
 2674	%d Bildschirme brauchen mehr als 255 verschiedene Zeichen (bis zu %d) und zeigen ein paar falsche Zeichen: Bildschirm %s
+2675	Map-Editor-Hires …
+2676	Map-Editor-MC …
+2677	Ereignisse
+2678	Setzt die Ereignis-Nummer in Zellen (Gegner, Türen, Auslöser …); rechte Taste löscht (9)
+2679	  ·  Ereignis %d
+2680	Ereignis-Ebene (.bin) …
+2681	Ereignisse zeigen
+2682	Zeichen animieren
+2683	Multicolor 1 ($D022)
+2684	Multicolor 2 ($D023)
+2685	geöffnet in %s
+2686	Ereignis-Ebene speichern
+2687	Spiegeln links ↔ rechts
+2688	Spiegeln oben ↕ unten
+2689	Um 90° drehen (nur Hires-Zeichen)
+2690	Invertieren (Multicolor: Stifte 0 ↔ 3 und 1 ↔ 2)
+2691	Pixel verschieben (rundherum)
+2692	Pixel und Farbe des Zeichens kopieren
+2693	Multicolor-Zeichen
+2694	Farbe 8–15 im Farb-RAM: Pixelpaare in vier Farben. Aus: ein Hires-Zeichen in Farbe 0–7
+2695	Farbe dieses Zeichens (0–7, überall auf der Karte):
+2696	Stift für die linke Taste (rechte Taste: Hintergrund):
+2697	Zeichen
+2698	HG
+2699	Hintergrund ($D021) – Pixelpaar 00
+2700	Multicolor 1 ($D022) – Pixelpaar 01
+2701	Multicolor 2 ($D023) – Pixelpaar 10
+2702	Farbe des Zeichens (Farb-RAM) – Pixelpaar 11
+2703	Bild %d der Animation von Zeichen $%s.
+2704	Zum animierten Zeichen
+2705	Bilder
+2706	Tempo (1/50 s)
+2707	Bilder: dieses Zeichen und die folgenden wechseln sich ab; 1 = keine Animation
+2708	1/50 s je Bild (der C64-Betrachter animiert auch)
+2709	Die Zeichen $%s–$%s wechseln sich auf der Karte ab, je %d/50 s.
+2710	Name des Blocks – klicken und tippen, Enter beendet
+2711	Flags (für dein Spiel):
+2712	Flag-Bit %d des Blocks (z. B. fest, tödlich, Leiter)
+2713	Nummer, die das Ereignis-Werkzeug in die Zellen setzt (1–255, 0 = nichts)
+2714	Ereignis-Werkzeug (9)
+2715	Ereignisse auf der Karte zeigen
+2716	%d Zellen mit Ereignissen · ein Byte je Zelle, als eigene Ebene exportiert
+2717	Alle Ereignisse löschen
+2718	Ereignisse, Animationen und Block-Namen in %s
+2719	mit %s

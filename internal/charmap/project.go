@@ -296,27 +296,7 @@ func (p *Project) Pixel(x, y int) byte { return p.CharPixel(p.At(x/8, y/8), x&7,
 // CharPixel returns the colour of pixel (x, y) of character c: hires, or in a multicolour
 // project for a character with colour 8..15 one of background, MC1, MC2 and colour 0..7
 // for each pair of pixels.
-func (p *Project) CharPixel(c uint16, x, y int) byte {
-	if int(c) >= len(p.Chars) {
-		return p.BG & 15
-	}
-	b, col := p.Chars[c][y], p.Colors[c]&15
-	if p.Multi && col >= 8 {
-		switch (b >> (6 - uint(x&6))) & 3 {
-		case 0:
-			return p.BG & 15
-		case 1:
-			return p.MC1 & 15
-		case 2:
-			return p.MC2 & 15
-		}
-		return col & 7
-	}
-	if b&(0x80>>uint(x)) != 0 {
-		return col
-	}
-	return p.BG & 15
-}
+func (p *Project) CharPixel(c uint16, x, y int) byte { return p.FramePixel(c, c, x, y) }
 
 func (p *Project) String() string {
 	return fmt.Sprintf("map %d×%d, %d characters, %d blocks of %d×%d", p.W, p.H, p.UsedChars(), len(p.Tiles), p.TileW, p.TileH)

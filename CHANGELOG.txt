@@ -5,6 +5,35 @@ A paint program for Commodore 64 bitmap pictures (multicolor and hires)
 for Windows 11, macOS (Apple silicon and Intel) and Linux.
 
 
+Version 1.5
+-----------
+
+Map editors
+- Tools now has two map editors: "Map-Editor-Hires" (the map editor
+  so far) and the new "Map-Editor-MC" for multicolour maps. Each keeps
+  its own project.
+- Map-Editor-MC: background ($D021), multicolour 1 ($D022) and
+  multicolour 2 ($D023) plus a colour 0-7 per character; characters
+  can also stay hires. Multicolour CharPad projects (version 4, 5, 7
+  and 9) are shown and saved in multicolour; a hires project opened in
+  the MC editor goes to the hires editor and the other way round.
+  Picture -> map makes multicolour maps from Koala and other
+  multicolour pictures.
+- Character editor in both editors: draw the pixels of a character
+  (multicolour with the pens BG, MC1, MC2 and character colour),
+  mirror, turn (hires), invert, shift, copy and paste characters.
+- Block names and 8 flag bits per block (e.g. solid, deadly, ladder),
+  saved in CharPad 9 and exported in the ACME source.
+- Event layer: one byte per map cell for enemies, doors, triggers ...
+  New tool (9), shown over the map, exported as .bin and in the ACME
+  source.
+- Animated characters: a character and the following ones take turns
+  with a speed in 1/50 s; shown on the map and in the C64 viewer.
+- Events, animations, block names and flags are also saved beside the
+  .ctm as "name.ctm.extras" and read again when the project is opened.
+- Both C64 viewers show multicolour maps and animate characters.
+
+
 Version 1.4.1
 -------------
 

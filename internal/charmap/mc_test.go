@@ -207,3 +207,49 @@ func TestViewerMCAnim(t *testing.T) {
 		}
 	}
 }
+
+func TestCharTools(t *testing.T) {
+	ch := [8]byte{0x80, 0x40, 0, 0, 0, 0, 0, 0x01}
+	c := ch
+	FlipH(&c, false)
+	if c[0] != 0x01 || c[1] != 0x02 || c[7] != 0x80 {
+		t.Fatalf("FlipH %x", c)
+	}
+	c = [8]byte{0xC4} // pairs 11 00 01 00
+	FlipH(&c, true)
+	if c[0] != 0x13 { // 00 01 00 11
+		t.Fatalf("FlipH mc %x", c[0])
+	}
+	c = ch
+	for i := 0; i < 4; i++ {
+		Rotate(&c)
+	}
+	if c != ch {
+		t.Fatalf("4× rotate %x", c)
+	}
+	c = [8]byte{0x80}
+	Rotate(&c) // top left → top right
+	if c[0] != 0x01 {
+		t.Fatalf("rotate %x", c)
+	}
+	c = [8]byte{0xC0}
+	Shift(&c, 1, 0, true)
+	if c[0] != 0x30 {
+		t.Fatalf("shift mc %x", c[0])
+	}
+	Shift(&c, -1, 1, false)
+	if c[1] != 0x60 || c[0] != 0 {
+		t.Fatalf("shift %x", c)
+	}
+	p := New(1, 1, 1, 1)
+	p.Multi, p.Colors[5] = true, 9
+	p.SetPen(5, 3, 0, 2) // pixels 2,3 = pen 2
+	if p.Chars[5][0] != 0x20 || p.Pen(5, 2, 0) != 2 || p.CharPixel(5, 2, 0) != p.MC2 {
+		t.Fatalf("SetPen mc %x", p.Chars[5][0])
+	}
+	p.SetAnim(10, 4, 3)
+	p.SetAnim(12, 2, 1)
+	if len(p.Anims) != 1 || p.Anims[0].Base != 12 {
+		t.Fatalf("anims %v", p.Anims)
+	}
+}

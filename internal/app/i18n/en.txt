@@ -2388,3 +2388,48 @@
 2672	Page %d/%d · $%03X–$%03X
 2673	Characters in the set, in pages of 256: a C64 screen shows 256 at a time; bigger sets are for CharPad Pro projects
 2674	%d screens need more than 255 different characters (up to %d) and show a few wrong characters: screen %s
+2675	Map-Editor-Hires …
+2676	Map-Editor-MC …
+2677	Events
+2678	Put the event number into cells (enemies, doors, triggers …); right button erases (9)
+2679	  ·  event %d
+2680	Event layer (.bin) …
+2681	Show events
+2682	Animate characters
+2683	Multicolour 1 ($D022)
+2684	Multicolour 2 ($D023)
+2685	opened in %s
+2686	Save the event layer
+2687	Mirror left ↔ right
+2688	Mirror top ↕ bottom
+2689	Turn by 90° (hires characters only)
+2690	Invert (multicolour: pens 0 ↔ 3 and 1 ↔ 2)
+2691	Shift the pixels (around the edge)
+2692	Copy the pixels and the colour of the character
+2693	Multicolour character
+2694	Colour 8–15 in the colour RAM: pairs of pixels in four colours. Off: a hires character in colour 0–7
+2695	Colour of this character (0–7, everywhere on the map):
+2696	Pen for the left button (right button: background):
+2697	Char
+2698	BG
+2699	Background ($D021) – pixel pair 00
+2700	Multicolour 1 ($D022) – pixel pair 01
+2701	Multicolour 2 ($D023) – pixel pair 10
+2702	Colour of the character (colour RAM) – pixel pair 11
+2703	Frame %d of the animation of character $%s.
+2704	To the animated character
+2705	Frames
+2706	Speed (1/50 s)
+2707	Frames: this character and the following ones take turns; 1 = no animation
+2708	Frames of 1/50 s for each picture (the C64 viewer animates too)
+2709	Characters $%s–$%s take turns on the map, %d/50 s each.
+2710	Name of the block – click and type, Enter ends
+2711	Flags (for your game):
+2712	Flag bit %d of the block (e.g. solid, deadly, ladder)
+2713	Number the event tool puts into the cells (1–255, 0 = nothing)
+2714	Event tool (9)
+2715	Show events on the map
+2716	%d cells with events · one byte per cell, exported as its own layer
+2717	Clear all events
+2718	events, animations and block names in %s
+2719	with %s

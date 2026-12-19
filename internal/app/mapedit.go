@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"c64dpainter/internal/charmap"
+	"c64dpainter/internal/font"
 	"c64dpainter/internal/gfx"
 )
 
@@ -23,10 +24,11 @@ const (
 	mapPick
 	mapSelect
 	mapHand
+	mapEvent
 	mapToolCount
 )
 
-var mapToolNames = [mapToolCount]string{"Character", "Block", "Eraser", "Rectangle", "Fill", "Pick", "Select", "Move the view"}
+var mapToolNames = [mapToolCount]string{"Character", "Block", "Eraser", "Rectangle", "Fill", "Pick", "Select", "Move the view", "Events"}
 var mapToolTips = [mapToolCount]string{
 	"Draw with the character; right button erases (1)",
 	"Stamp the block (2)",
@@ -36,8 +38,9 @@ var mapToolTips = [mapToolCount]string{
 	"Click a cell: take its character (6)",
 	"Drag a rectangle; then copy, delete or make it a block (7)",
 	"Drag the map (also with the middle button or Space) (8)",
+	"Put the event number into cells (enemies, doors, triggers …); right button erases (9)",
 }
-var mapToolIcons = [mapToolCount]string{"draw", "stamp", "eraser", "rectf", "fill", "picker", "select", "hand"}
+var mapToolIcons = [mapToolCount]string{"draw", "stamp", "eraser", "rectf", "fill", "picker", "select", "hand", "dots"}
 
 type mapClip struct {
 	w, h  int
@@ -46,6 +49,7 @@ type mapClip struct {
 
 type mapEditor struct {
 	open       bool
+	mc         bool // Map-Editor-MC
 	p          *charmap.Project
 	undo, redo []*charmap.Project
 	path       string
@@ -81,19 +85,61 @@ type mapEditor struct {
 	pasting    bool
 	charScroll int
 	blockSel   int // cell of the block editor under the mouse
+	// character editor
+	pen       int  // multicolour pen 0..3 (background, MC1, MC2, character colour)
+	cePaint   bool // a stroke in the character editor
+	cePen     int
+	ceGrid    gfx.Rect
+	ceLX      int
+	ceLY      int
+	charClip  *[8]byte
+	charClipC byte
+	// events, animations, block names
+	evVal      int
+	showEvents bool
+	anim       bool // animated characters move on the map
+	nameTF     *textField
+	nameBlock  int
+	nameDirty  bool
 }
 
-func (a *App) openMapEditor() {
+func (a *App) openMapEditor() { a.openMapEditorMode(false) }
+
+// openMapEditorMode opens Map-Editor-Hires or Map-Editor-MC (each keeps its own project).
+func (a *App) openMapEditorMode(mc bool) {
 	a.commitOrCancelForHistory()
 	a.menuOpen = -1
-	if a.mp == nil {
-		e := &mapEditor{p: charmap.New(120, 50, 4, 4), zoom: 2, snap: true, blockGrid: true, screenGrid: true, version: 9}
-		e.loadROMCharset()
-		e.ch = 1
-		a.mp = e
+	slot := &a.mpHires
+	if mc {
+		slot = &a.mpMC
 	}
+	if *slot == nil {
+		e := &mapEditor{mc: mc, p: charmap.New(120, 50, 4, 4), zoom: 2, snap: true, blockGrid: true, screenGrid: true,
+			version: 9, evVal: 1, anim: true, nameBlock: -1, nameTF: &textField{maxLen: 32}}
+		e.loadROMCharset()
+		if mc {
+			e.p.Multi, e.p.BG, e.p.MC1, e.p.MC2 = true, 0, 11, 12
+			for i := range e.p.Colors {
+				e.p.Colors[i] = 8 + 1 // multicolour, pen 3 white
+			}
+		}
+		e.ch = 1
+		*slot = e
+	}
+	if a.mp != nil && a.mp != *slot {
+		a.mp.open = false
+	}
+	a.mp = *slot
 	a.mp.open = true
-	a.setStatus("Map editor")
+	a.setStatus(a.mp.title())
+}
+
+// title: the name of the editor.
+func (e *mapEditor) title() string {
+	if e.mc {
+		return "Map-Editor-MC"
+	}
+	return "Map-Editor-Hires"
 }
 
 func (a *App) closeMapEditor() {
@@ -318,6 +364,9 @@ func (a *App) mapCanvasInput() {
 		return
 	}
 	pressed := inside && (in.Pressed[0] || in.Pressed[1])
+	if pressed {
+		e.nameTF.focus = false
+	}
 	right := in.Pressed[1] || (in.Down[1] && !in.Down[0])
 	x, y := e.hx, e.hy
 	// Alt+click picks a character on every tool
@@ -425,6 +474,14 @@ func (a *App) mapCanvasInput() {
 }
 
 func (e *mapEditor) setCell(x, y int, erase bool) {
+	if e.tool == mapEvent {
+		v := byte(e.evVal)
+		if erase {
+			v = 0
+		}
+		e.p.SetEvent(x, y, v)
+		return
+	}
 	if erase || e.tool == mapErase {
 		e.p.Set(x, y, e.p.Empty)
 		return
@@ -434,6 +491,20 @@ func (e *mapEditor) setCell(x, y int, erase bool) {
 
 func (a *App) mapKeys() {
 	e := a.mp
+	if e.nameTF.focus {
+		for _, k := range a.in.Keys {
+			switch k.Key {
+			case KeyEsc, KeyEnter:
+				e.nameTF.focus = false
+			default:
+				e.nameTF.Key(k)
+			}
+		}
+		for _, c := range a.in.Chars {
+			e.nameTF.Char(c)
+		}
+		return
+	}
 	for _, k := range a.in.Keys {
 		m := k.Mods
 		switch {
@@ -467,7 +538,7 @@ func (a *App) mapKeys() {
 			e.pasting, e.sel, e.rectStart = false, false, false
 		case k.Key == KeyF1:
 			a.openHelp("mapeditor")
-		case !m.Ctrl && !m.Alt && k.Key >= '1' && k.Key <= '8':
+		case !m.Ctrl && !m.Alt && k.Key >= '1' && k.Key <= '9':
 			e.tool = int(k.Key - '1')
 			e.pasting = false
 		case !m.Ctrl && k.Key == 'G':
@@ -518,9 +589,7 @@ func (a *App) mapDrawCanvas() {
 	m.Fill(r, a.th.Bg)
 	mapW, mapH := p.W*8, p.H*8
 	vw, vh := min(r.W/z, mapW-e.sx), min(r.H/z, mapH-e.sy)
-	bg := pal[p.BG&15]
-	fg := make([]uint32, 16)
-	copy(fg, pal[:16])
+	frames := a.mapFrames()
 	for vy := 0; vy < vh; vy++ {
 		my := e.sy + vy
 		cy := my >> 3
@@ -534,11 +603,12 @@ func (a *App) mapDrawCanvas() {
 			line := m.Pix[py*m.W:]
 			for vx := 0; vx < vw; vx++ {
 				mx := e.sx + vx
-				c := int(row[mx>>3])
-				col := bg
-				if c < len(p.Chars) && p.Chars[c][bitRow]&(0x80>>(mx&7)) != 0 {
-					col = fg[p.Colors[c]&15]
+				c := row[mx>>3]
+				f := c
+				if frames != nil && int(c) < len(frames) {
+					f = frames[c]
 				}
+				col := pal[p.FramePixel(c, f, mx&7, bitRow)]
 				px := r.X + vx*z
 				for dx := 0; dx < z; dx++ {
 					line[px+dx] = col
@@ -599,6 +669,23 @@ func (a *App) mapDrawCanvas() {
 	cellRect := func(x, y, w, h int) gfx.Rect {
 		return gfx.Rect{X: r.X + (x*8-e.sx)*z, Y: r.Y + (y*8-e.sy)*z, W: w * 8 * z, H: h * 8 * z}
 	}
+	// the event layer
+	if (e.showEvents || e.tool == mapEvent) && p.Events != nil {
+		for cy := e.sy / 8; cy <= min(p.H-1, (e.sy+vh)/8); cy++ {
+			for cx := e.sx / 8; cx <= min(p.W-1, (e.sx+vw)/8); cx++ {
+				v := p.Event(cx, cy)
+				if v == 0 {
+					continue
+				}
+				cr := cellRect(cx, cy, 1, 1)
+				m.FillA(cr, mapEventColor(v), 150)
+				m.Frame(cr, mapEventColor(v))
+				if cr.W >= 20 {
+					m.TextC(font.UI, cr, fmt.Sprintf("%02X", v), 0xFFFFFF)
+				}
+			}
+		}
+	}
 	// selection
 	if e.sel {
 		x0, y0, x1, y1 := e.selRect()
@@ -617,6 +704,10 @@ func (a *App) mapDrawCanvas() {
 				a.mapGhost(p.Tiles[e.block], p.TileW, p.TileH, bx, by)
 			}
 			dashedFrame(m, cellRect(bx, by, p.TileW, p.TileH), 0xFFFFFF, 0, 0)
+		case e.tool == mapEvent:
+			cr := cellRect(e.hx, e.hy, 1, 1)
+			m.FillA(cr, mapEventColor(byte(e.evVal)), 120)
+			dashedFrame(m, cr, 0xFFFFFF, 0, 0)
 		case e.tool == mapDraw && !e.stroke:
 			a.mapGhost([]uint16{e.ch}, 1, 1, e.hx, e.hy)
 			dashedFrame(m, cellRect(e.hx, e.hy, 1, 1), 0xFFFFFF, 0, 0)
@@ -648,10 +739,7 @@ func (a *App) mapGhost(cells []uint16, w, h, x, y int) {
 			}
 			for yy := 0; yy < 8; yy++ {
 				for xx := 0; xx < 8; xx++ {
-					col := pal[p.BG&15]
-					if p.Chars[c][yy]&(0x80>>xx) != 0 {
-						col = pal[p.Colors[c]&15]
-					}
+					col := pal[p.CharPixel(uint16(c), xx, yy)]
 					m.FillA(gfx.Rect{X: e.canvas.X + ((X*8+xx)-e.sx)*z, Y: e.canvas.Y + ((Y*8+yy)-e.sy)*z, W: z, H: z}, col, 190)
 				}
 			}
@@ -691,21 +779,41 @@ func (a *App) mapScrollbars() {
 	}
 }
 
-// mapGlyph draws a character of the project at (x, y) with pixel size s.
-func (a *App) mapGlyph(x, y, s int, c uint16, fg, bg uint32) {
+// mapGlyph draws a character of the project at (x, y) with pixel size s (multicolour aware).
+func (a *App) mapGlyph(x, y, s int, c uint16) {
 	m := a.img
-	if bg != 0xFFFFFFFF {
-		m.Fill(gfx.Rect{X: x, Y: y, W: 8 * s, H: 8 * s}, bg)
-	}
-	if int(c) >= len(a.mp.p.Chars) {
-		return
-	}
-	ch := a.mp.p.Chars[c]
+	p := a.mp.p
+	pal := a.pal.Colors
 	for yy := 0; yy < 8; yy++ {
 		for xx := 0; xx < 8; xx++ {
-			if ch[yy]&(0x80>>xx) != 0 {
-				m.Fill(gfx.Rect{X: x + xx*s, Y: y + yy*s, W: s, H: s}, fg)
-			}
+			m.Fill(gfx.Rect{X: x + xx*s, Y: y + yy*s, W: s, H: s}, pal[p.CharPixel(c, xx, yy)])
 		}
 	}
+}
+
+// mapFrames: for each character the character whose pixels it shows now (nil: no animation).
+func (a *App) mapFrames() []uint16 {
+	e := a.mp
+	p := e.p
+	if !e.anim || len(p.Anims) == 0 {
+		return nil
+	}
+	f := make([]uint16, p.N())
+	for i := range f {
+		f[i] = uint16(i)
+	}
+	t := int(a.now / 20)
+	for _, an := range p.Anims {
+		if int(an.Base) < len(f) {
+			f[an.Base] = p.AnimFrame(an.Base, t)
+		}
+	}
+	a.needAnim = true
+	return f
+}
+
+// mapEventColor: a colour for each event number.
+func mapEventColor(v byte) uint32 {
+	cols := [...]uint32{0xE04040, 0x40C040, 0x4080FF, 0xE0C020, 0xC040E0, 0x20C0C0, 0xFF8020, 0xA0A0A0}
+	return cols[int(v-1)%len(cols)]
 }

@@ -690,18 +690,28 @@ Mufflon ist frei nutzbar unter einer Lizenz im zlib-Stil; der Lizenztext liegt d
 -> flipperj | FlipperJ: FLI-Umwandler
 -> about | Über C64 DPainter
 `},
-	{id: "mapeditor", title: "Map-Editor", body: `
-# Map-Editor
+	{id: "mapeditor", title: "Map-Editoren (Hires und MC)", body: `
+# Map-Editor-Hires und Map-Editor-MC
 
-**Werkzeuge → Map-Editor …** erstellt Karten aus Zeichen für Spiele und Demos: einen Hires-Zeichensatz (256 Zeichen, eine Farbe pro Zeichen), **Blöcke** (Tiles) aus Zeichen und eine große **Karte**. **Map-Editor schließen** bringt das Malprogramm zurück.
+**Werkzeuge → Map-Editor-Hires …** und **Werkzeuge → Map-Editor-MC …** erstellen Karten aus Zeichen für Spiele und Demos: einen Zeichensatz (eine Farbe pro Zeichen), **Blöcke** (Tiles) aus Zeichen und eine große **Karte**. Beide Editoren arbeiten gleich; **Map-Editor-MC** macht Multicolor-Karten (siehe unten). Jeder Editor behält sein eigenes Projekt. **Map-Editor schließen** bringt das Malprogramm zurück.
 
-- **Zeichensatz (links):** Klick auf ein Zeichen = damit malen; darunter seine Farbe (sie gilt für dieses Zeichen überall auf der Karte). **Laden …** nimmt einen mit C64 DPainter erstellten Zeichensatz (.c64font), die Zeichen eines CharPad-Projekts oder einen C64-Zeichensatz (.64c, .bin, .chr); **C64-Satz** setzt den Großbuchstaben-Satz des C64 ein. Wie bei CharPad Pro kann ein Projekt mehr als 256 Zeichen haben (**Zeichen**, in Seiten zu 256; ◂ ▸ blättert); ein C64-Bildschirm zeigt davon 256 auf einmal.
+- **Zeichen (links oben):** der Pixel-Editor des Zeichens: die linke Taste malt, die rechte löscht; die Knöpfe daneben spiegeln, drehen (nur Hires), invertieren und verschieben das Zeichen (rundherum); **Kopieren** / **Einfügen** übertragen Pixel und Farbe auf ein anderes Zeichen. Jede Änderung ist sofort überall auf der Karte zu sehen.
+- **Zeichensatz (links):** Klick auf ein Zeichen = damit malen; darüber seine Farbe (sie gilt für dieses Zeichen überall auf der Karte). **Laden …** nimmt einen mit C64 DPainter erstellten Zeichensatz (.c64font), die Zeichen eines CharPad-Projekts oder einen C64-Zeichensatz (.64c, .bin, .chr); **C64-Satz** setzt den Großbuchstaben-Satz des C64 ein. Wie bei CharPad Pro kann ein Projekt mehr als 256 Zeichen haben (**Zeichen**, in Seiten zu 256; ◂ ▸ blättert); ein C64-Bildschirm zeigt davon 256 auf einmal.
 - **Karte (Mitte):** gemalt wird mit den Werkzeugen rechts: Zeichen (1), Block (2), Radierer (3), Rechteck (4), Füllen (5), Pipette (6), Auswahl (7), Ansicht verschieben (8). Das Mausrad scrollt (Shift: quer, Strg: Zoom), die mittlere Taste oder Leertaste mit linker Taste verschiebt die Karte, Pfeiltasten bewegen um ein Zeichen (Shift: um einen Bildschirm). Die gelben Linien zeigen die C64-Bildschirme (40 × 25 Zeichen).
 - **Blöcke (rechts):** alle Blöcke sind gleich groß (1 × 1 bis 16 × 16 Zeichen). **Neuer Block** legt einen leeren an, **Aus Auswahl** (Strg+B) macht Blöcke aus einer Auswahl auf der Karte. Klick auf einen Block = ihn stempeln; im Blockeditor darunter setzt ein Klick das Zeichen in den Block. **Blöcke am Blockraster einrasten** lässt Blöcke am Raster einrasten; ausgeschaltet gehen Blöcke überall hin.
 - **Auswahl:** Strg+C kopiert, Strg+X schneidet aus, Strg+V fügt ein (Klick setzt), Entf löscht.
 - **Karte:** Größe in Zeichen und das **Leerzeichen** (Radierer, neue Zeilen, Auffüllen).
+- **Block-Name und Flags:** im Blockeditor bekommt jeder Block einen Namen und 8 Flag-Bits (z. B. fest, tödlich, Leiter – was sie bedeuten, bestimmt dein Spiel). Sie werden in CharPad 9 gespeichert und im ACME-Quelltext exportiert.
+- **Ereignisse (9):** eine eigene Ebene mit einem Byte pro Kartenzelle für Gegner, Türen, Auslöser … Rechts die Nummer (1–255) wählen und in die Karte klicken; die rechte Taste löscht. **Ereignisse zeigen** blendet die Ebene über der Karte ein. Exportiert wird sie als **Ereignis-Ebene (.bin)** und im ACME-Quelltext.
+- **Animierte Zeichen:** unter **Animation** werden ein Zeichen und die folgenden zu einer Animation (**Bilder**) mit einem **Tempo** in 1/50 s. Die Karte zeigt die Animation (Ansicht → Zeichen animieren), und der C64-Betrachter animiert auch.
 
-**CharPad:** **CharPad-Projekt öffnen** liest .ctm-Dateien der Versionen 4, 5, 7 (CharPad 2.x) und 9 (CharPad Pro / Free 2.8). Multicolor-Projekte werden als Hires gezeigt und gespeichert. **Als CharPad 9** oder **5 speichern**: die Karte wird in Blöcke zerlegt; deine Blöcke werden genommen, wo sie passen, andere Teile werden neue Blöcke. Mit 1 × 1 großen Blöcken wird die Karte als Zeichen gespeichert.
+## Multicolor (Map-Editor-MC)
+
+In Multicolor zeigt jedes Zeichen mit Farbe 8–15 Pixelpaare in vier Farben: **Hintergrund** ($D021), **Multicolor 1** ($D022), **Multicolor 2** ($D023) und die Farbe des Zeichens (0–7, aus dem Farb-RAM). Zeichen mit Farbe 0–7 bleiben Hires (**Multicolor-Zeichen** aus). Im Pixel-Editor wählst du den Stift (HG, MC1, MC2, Zeichen) für die linke Taste; die rechte malt Hintergrund. Hires-Projekte, die im Map-Editor-MC geöffnet werden, kommen in den Map-Editor-Hires und umgekehrt. **Bild → Karte** nimmt im Map-Editor-MC Multicolor-Bilder (Koala, Advanced Art Studio …): die zwei Farben, die in den meisten Zellen vorkommen, werden MC1 und MC2.
+
+**Extras-Datei:** Ereignisse, Animationen, Block-Namen und Flags werden zusätzlich neben der .ctm als „name.ctm.extras" gespeichert (CharPad hat keinen Platz für Ereignisse und Animationen); beim Öffnen des Projekts wird sie wieder gelesen.
+
+**CharPad:** **CharPad-Projekt öffnen** liest .ctm-Dateien der Versionen 4, 5, 7 (CharPad 2.x) und 9 (CharPad Pro / Free 2.8), Hires und Multicolor. **Als CharPad 9** oder **5 speichern**: die Karte wird in Blöcke zerlegt; deine Blöcke werden genommen, wo sie passen, andere Teile werden neue Blöcke. Mit 1 × 1 großen Blöcken wird die Karte als Zeichen gespeichert.
 
 **Bild → Karte** macht Zeichensatz und Karte aus einem Bild: einem Art-Studio- oder anderen C64-Bild, einem PNG (jede Größe, ein Pixel pro Bildpunkt) oder dem aktuellen Bild. Die häufigste Farbe wird Hintergrund; gleiche Zeichen werden nur einmal angelegt; bei mehr als 256 Zeichen werden seltene durch ähnliche ersetzt.
 
@@ -873,7 +883,7 @@ Werden Sprites mit dem Bild kombiniert, zählen die Bitpaare ` + "`%00`" + ` und
 	{id: "about", title: "Über C64 DPainter", body: `
 # Über C64 DPainter
 
-**Version 1.4.1** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
+**Version 1.5** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
 
 Läuft unter **Windows 11** (Windows 10 kann abstürzen), **macOS** (Apple Silicon und Intel) und **Linux**.
 

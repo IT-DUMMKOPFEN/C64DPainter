@@ -48,10 +48,13 @@ func (a *App) mapFrame() {
 	if e.hover {
 		c := e.p.At(e.hx, e.hy)
 		mid = fmt.Sprintf(T("X %d  Y %d  ·  screen %d/%d  ·  $%02X"), e.hx, e.hy, e.hx/40, e.hy/25, c)
+		if v := e.p.Event(e.hx, e.hy); v != 0 {
+			mid += fmt.Sprintf(T("  ·  event %d"), v)
+		}
 	}
 	right := fmt.Sprintf(T("%d × %d characters  ·  %d blocks  ·  zoom %d×"), e.p.W, e.p.H, len(e.p.Tiles), e.zoom)
 	a.edStatus(L.status, left, mid, right)
-	a.edMenus("Map editor", "mapeditor", a.mapMenus(), "Close the map editor", a.closeMapEditor)
+	a.edMenus(e.title(), "mapeditor", a.mapMenus(), "Close the map editor", a.closeMapEditor)
 	a.edEnd()
 }
 
@@ -104,6 +107,7 @@ func (a *App) mapMenus() []*Menu {
 			item("Character colours (.bin) …", "", exp("colors")),
 			item("Map of characters (.bin) …", "", exp("map")),
 			item("Blocks and map of blocks (.bin) …", "", exp("tiles")),
+			{Label: "Event layer (.bin) …", Action: exp("events"), Enabled: func() bool { return e.p.HasEvents() }},
 			sep(),
 			item("Close the map editor", "", func() { a.later(a.closeMapEditor) }),
 		}},
@@ -127,6 +131,8 @@ func (a *App) mapMenus() []*Menu {
 			check("Character grid", "G", func() bool { return e.grid }, func() { e.grid = !e.grid }),
 			check("Block grid", "", func() bool { return e.blockGrid }, func() { e.blockGrid = !e.blockGrid }),
 			check("C64 screens (40 × 25)", "", func() bool { return e.screenGrid }, func() { e.screenGrid = !e.screenGrid }),
+			check("Show events", "", func() bool { return e.showEvents }, func() { e.showEvents = !e.showEvents }),
+			check("Animate characters", "", func() bool { return e.anim }, func() { e.anim = !e.anim }),
 			sep(),
 			item("Zoom in", "+", func() { e.setZoom(e.zoom+1, e.canvas.X+e.canvas.W/2, e.canvas.Y+e.canvas.H/2) }),
 			item("Zoom out", "−", func() { e.setZoom(e.zoom-1, e.canvas.X+e.canvas.W/2, e.canvas.Y+e.canvas.H/2) }),
@@ -148,19 +154,7 @@ func (a *App) mapLeft(x, y, w int) int {
 	p := e.p
 	var open bool
 	if y, open = a.edSection("mp.Char", "Character", y, 0); open {
-		big := gfx.Rect{X: x, Y: y, W: 64, H: 64}
-		a.mapGlyph(big.X, big.Y, 8, e.ch, pal[p.Colors[e.ch]&15], pal[p.BG&15])
-		m.Frame(big.Inset(-1), th.Border)
-		m.Text(font.UI, x+74, y+4, fmt.Sprintf("$%s  (%d)", mapHex(p, int(e.ch)), e.ch), th.Text)
-		m.Text(font.UI, x+74, y+24, T(c64.ColorNames[p.Colors[e.ch]&15]), th.TextDim)
-		y += 74
-		y = a.fjText(x, y, w, "Colour of this character (everywhere on the map):", true)
-		y += a.toolPalette("mp_ccol", x, y, w, int(p.Colors[e.ch]&15), func(c int) {
-			if p.Colors[e.ch] != byte(c) {
-				e.push()
-				e.p.Colors[e.ch] = byte(c)
-			}
-		}) + 8
+		y = a.mapCharSection(x, y, w)
 	}
 	if y, open = a.edSection("mp.Set", "Character set", y, 0); open {
 		// pages of 256 characters (more than one page as in CharPad Pro)
@@ -186,7 +180,7 @@ func (a *App) mapLeft(x, y, w int) int {
 		for i := 0; i < charmap.SetChars && base+i < p.N(); i++ {
 			c := base + i
 			cx, cy := x+(i%16)*cell, y+(i/16)*cell
-			a.mapGlyph(cx+(cell-8)/2, cy+(cell-8)/2, 1, uint16(c), pal[p.Colors[c]&15], 0xFFFFFFFF)
+			a.mapGlyph(cx+(cell-8)/2, cy+(cell-8)/2, 1, uint16(c))
 			if uint16(c) == e.ch {
 				m.Frame(gfx.Rect{X: cx, Y: cy, W: cell, H: cell}, 0xFFFFFF)
 			}
@@ -240,6 +234,10 @@ func (a *App) mapLeft(x, y, w int) int {
 		}) + 8
 	}
 	colRow("mp.BG", "Background ($D021)", "mp_bg", &e.p.BG)
+	if e.mc {
+		colRow("mp.MC1", "Multicolour 1 ($D022)", "mp_mc1", &e.p.MC1)
+		colRow("mp.MC2", "Multicolour 2 ($D023)", "mp_mc2", &e.p.MC2)
+	}
 	colRow("mp.Border", "Border ($D020)", "mp_bo", &e.p.Border)
 	return y
 }
@@ -277,7 +275,7 @@ func (a *App) mapRight(x, y, w int) int {
 			for ty := 0; ty < p.TileH; ty++ {
 				for tx := 0; tx < p.TileW; tx++ {
 					c := t[ty*p.TileW+tx]
-					a.mapGlyph(cx+2+tx*8*s, cy+2+ty*8*s, s, c, pal[p.Colors[c]&15], 0xFFFFFFFF)
+					a.mapGlyph(cx+2+tx*8*s, cy+2+ty*8*s, s, c)
 				}
 			}
 			if k == e.block {
@@ -289,7 +287,11 @@ func (a *App) mapRight(x, y, w int) int {
 				e.tool = mapBlock
 				e.pasting = false
 			}
-			u.Tip("mp_blk"+itoa(k), r, fmt.Sprintf(T("Block %d"), k))
+			tip := fmt.Sprintf(T("Block %d"), k)
+			if n := p.TileName(k); n != "" {
+				tip += ": " + n
+			}
+			u.Tip("mp_blk"+itoa(k), r, tip)
 		}
 		if len(p.Tiles) > 0 {
 			y += ((len(p.Tiles)+cols-1)/cols)*chh + 4
@@ -303,8 +305,7 @@ func (a *App) mapRight(x, y, w int) int {
 			for i := range t {
 				t[i] = p.Empty
 			}
-			e.p.Tiles = append(e.p.Tiles, t)
-			e.block = len(e.p.Tiles) - 1
+			e.block = e.p.AddTile(t)
 		}
 		if u.ButtonEx("mp_bsel", gfx.Rect{X: x + bw + 4, Y: y, W: bw, H: 22}, "From selection", false, e.sel) && e.sel {
 			if n := e.selToBlocks(); n > 0 {
@@ -315,12 +316,13 @@ func (a *App) mapRight(x, y, w int) int {
 		has := len(p.Tiles) > 0
 		if u.ButtonEx("mp_bdup", gfx.Rect{X: x, Y: y, W: bw, H: 22}, "Duplicate", false, has) && has {
 			e.push()
-			e.p.Tiles = append(e.p.Tiles, append([]uint16(nil), e.p.Tiles[e.block]...))
-			e.block = len(e.p.Tiles) - 1
+			k := e.p.AddTile(append([]uint16(nil), e.p.Tiles[e.block]...))
+			e.p.SetTileInfo(k, e.p.TileName(e.block), e.p.TileFlag(e.block))
+			e.block = k
 		}
 		if u.ButtonEx("mp_bdel", gfx.Rect{X: x + bw + 4, Y: y, W: bw, H: 22}, "Delete", false, has) && has {
 			e.push()
-			e.p.Tiles = append(e.p.Tiles[:e.block], e.p.Tiles[e.block+1:]...)
+			e.p.DeleteTile(e.block)
 			e.block = clampI(e.block, 0, max(0, len(e.p.Tiles)-1))
 		}
 		y += 28
@@ -337,7 +339,7 @@ func (a *App) mapRight(x, y, w int) int {
 			for ty := 0; ty < p.TileH; ty++ {
 				for tx := 0; tx < p.TileW; tx++ {
 					c := t[ty*p.TileW+tx]
-					a.mapGlyph(x+tx*8*s, y+ty*8*s, s, c, pal[p.Colors[c]&15], 0xFFFFFFFF)
+					a.mapGlyph(x+tx*8*s, y+ty*8*s, s, c)
 				}
 			}
 			m.Frame(r.Inset(-1), th.Border)
@@ -365,7 +367,11 @@ func (a *App) mapRight(x, y, w int) int {
 			y += r.H + 6
 			y = a.fjText(x, y, w, "Click puts the character into the block, right click empties a cell, Alt+click takes it.", true)
 			y += 4
+			y = a.mapBlockInfo(x, y, w)
 		}
+	}
+	if y, open = a.edSection("mp.Events", "Events", y, 0); open {
+		y = a.mapEventsSection(x, y, w)
 	}
 	if y, open = a.edSection("mp.Map", "Map", y, 0); open {
 		m.TextL(font.UI, gfx.Rect{X: x, Y: y, W: 90, H: 22}, "Size", th.Text)
@@ -428,7 +434,8 @@ func (d *mapNewDialog) Draw(a *App, r gfx.Rect) {
 		p := e.p.Clone()
 		np := charmap.New(d.w, d.h, d.tw, d.th)
 		np.Chars, np.Colors, np.BG, np.Border, np.Empty = p.Chars, p.Colors, p.BG, p.Border, p.Empty
-		np.Tiles = p.Tiles
+		np.Multi, np.MC1, np.MC2, np.Anims = p.Multi, p.MC1, p.MC2, p.Anims
+		np.Tiles, np.TileNames, np.TileFlags = p.Tiles, p.TileNames, p.TileFlags
 		np.SetTileSize(d.tw, d.th) // (blocks keep their top left part)
 		np.TileW, np.TileH = d.tw, d.th
 		for i := range np.Map {
@@ -474,17 +481,26 @@ func (a *App) mapOpenPath(path string) {
 		a.host.Info(AppName, filepath.Base(path)+": "+T(err.Error()))
 		return
 	}
+	extra := a.mapLoadExtras(p, path)
+	switched := ""
+	if p.Multi != a.mp.mc { // multicolour projects go to Map-Editor-MC, hires ones to Map-Editor-Hires
+		a.openMapEditorMode(p.Multi)
+		switched = fmt.Sprintf(T("opened in %s"), a.mp.title())
+	}
 	e := a.mp
 	e.push()
 	e.p, e.path, e.sel, e.sx, e.sy, e.block = p, path, false, 0, 0, 0
+	e.nameBlock = -1
 	e.setChar(int(e.ch))
 	if rep.Version == 5 || rep.Version == 9 {
 		e.version = rep.Version
 	}
 	e.dirty = false
 	msg := fmt.Sprintf(T("%s: CharPad %d, %d × %d characters, %d blocks"), filepath.Base(path), rep.Version, p.W, p.H, len(p.Tiles))
-	for _, n := range rep.Notes {
-		msg += " · " + T(n)
+	for _, n := range append(rep.Notes, extra, switched) {
+		if n != "" {
+			msg += " · " + T(n)
+		}
 	}
 	a.setStatus(msg)
 }
@@ -514,6 +530,9 @@ func (a *App) mapSave(as bool) {
 	}
 	e.path, e.dirty = path, false
 	msg := fmt.Sprintf(T("Saved as CharPad %d: %s"), e.version, filepath.Base(path))
+	if x := a.mapSaveExtras(path); x != "" {
+		msg += " · " + x
+	}
 	if added > 0 {
 		msg += " · " + fmt.Sprintf(T("%d blocks were made from the map"), added)
 	}
@@ -672,7 +691,13 @@ func (a *App) mapFromPixels(px []int, w, h int, name string) {
 		}
 	}
 	e := a.mp
-	np, rep := charmap.FromPicture(px, w, h, byte(bg), e.p.TileW, e.p.TileH)
+	var np *charmap.Project
+	var rep *charmap.ConvertReport
+	if e.mc {
+		np, rep = charmap.FromPictureMC(px, w, h, byte(bg), a.pal.Colors[:16], e.p.TileW, e.p.TileH)
+	} else {
+		np, rep = charmap.FromPicture(px, w, h, byte(bg), e.p.TileW, e.p.TileH)
+	}
 	e.push()
 	np.Border = e.p.Border
 	e.p = np
@@ -726,6 +751,8 @@ func (a *App) mapExport(kind string) {
 	case "tiles":
 		t, tm, _, _ := e.p.TilesBin()
 		files = []out{{base + "-tiles.bin", "bin", "Save the blocks", t}, {base + "-tilemap.bin", "bin", "Save the map of blocks", tm}}
+	case "events":
+		files = []out{{base + "-events.bin", "bin", "Save the event layer", e.p.EventsBin()}}
 	}
 	for _, f := range files {
 		p, ok := a.host.SaveFile(f.title, []Filter{{Name: strings.ToUpper(f.ext) + " (*." + f.ext + ")", Pattern: "*." + f.ext}}, a.mapDir(), f.name, f.ext)

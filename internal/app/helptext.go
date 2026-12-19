@@ -1498,18 +1498,28 @@ Mufflon is free to use under a zlib-style license; the license text comes with t
 -> flipperj | FlipperJ: FLI converter
 -> about | About C64 DPainter
 `},
-	{id: "mapeditor", title: "Map editor", body: `
-# Map editor
+	{id: "mapeditor", title: "Map editors (Hires and MC)", body: `
+# Map-Editor-Hires and Map-Editor-MC
 
-**Tools → Map editor …** makes maps of characters for games and demos: a hires character set (256 characters, one colour per character), **blocks** (tiles) of characters and a large **map**. **Close the map editor** brings back the paint program.
+**Tools → Map-Editor-Hires …** and **Tools → Map-Editor-MC …** make maps of characters for games and demos: a character set (one colour per character), **blocks** (tiles) of characters and a large **map**. Both editors work the same; **Map-Editor-MC** makes multicolour maps (see below). Each editor keeps its own project. **Close the map editor** brings back the paint program.
 
-- **Character set (left):** click a character to draw with it; below it its colour (it is the colour of this character everywhere on the map). **Load …** takes a font made with C64 DPainter (.c64font), the characters of a CharPad project or a C64 character set (.64c, .bin, .chr); **C64 set** puts in the upper case set of the C64. Like CharPad Pro, a project can have more than 256 characters (**Characters**, in pages of 256; ◂ ▸ turns the pages); one C64 screen shows 256 of them at a time.
+- **Character (left, top):** the pixel editor of the character: the left button draws, the right button erases; the buttons beside it mirror, turn (hires only), invert and shift the character (around the edge); **Copy** / **Paste** take pixels and colour to another character. Every change is shown at once everywhere on the map.
+- **Character set (left):** click a character to draw with it; above it its colour (it is the colour of this character everywhere on the map). **Load …** takes a font made with C64 DPainter (.c64font), the characters of a CharPad project or a C64 character set (.64c, .bin, .chr); **C64 set** puts in the upper case set of the C64. Like CharPad Pro, a project can have more than 256 characters (**Characters**, in pages of 256; ◂ ▸ turns the pages); one C64 screen shows 256 of them at a time.
 - **Map (middle):** draw with the tools on the right: character (1), block (2), eraser (3), rectangle (4), fill (5), pick (6), select (7), move the view (8). Mouse wheel scrolls (Shift: across, Ctrl: zoom), the middle button or Space with the left button drags the map, arrow keys move by a character (Shift: by a screen). The yellow lines show the C64 screens (40 × 25 characters).
 - **Blocks (right):** all blocks have the same size (1 × 1 to 16 × 16 characters). **New block** makes an empty one, **From selection** (Ctrl+B) makes blocks from a selection on the map. Click a block to stamp it; in the block editor below, click puts the character into the block. **Blocks on the block raster** makes blocks snap to the raster; switched off, blocks go anywhere.
 - **Selection:** Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes (click to place), Del deletes.
 - **Map:** size in characters and the **empty character** (eraser, new rows, padding).
+- **Block name and flags:** in the block editor every block gets a name and 8 flag bits (e.g. solid, deadly, ladder – their meaning is up to your game). They are saved in CharPad 9 and exported in the ACME source.
+- **Events (9):** a layer of its own with one byte per map cell for enemies, doors, triggers … Choose the number (1–255) on the right and click into the map; the right button erases. **Show events** shows the layer over the map. It is exported as **Event layer (.bin)** and in the ACME source.
+- **Animated characters:** under **Animation** a character and the following ones become an animation (**Frames**) with a **Speed** in 1/50 s. The map shows the animation (View → Animate characters), and the C64 viewer animates too.
 
-**CharPad:** **Open CharPad project** reads .ctm files of version 4, 5, 7 (CharPad 2.x) and 9 (CharPad Pro / Free 2.8). Multicolour projects are shown and saved as hires. **Save as CharPad 9** or **5**: the map is cut into blocks; your blocks are used where they fit, other parts become new blocks. With 1 × 1 blocks the map is saved as characters.
+## Multicolour (Map-Editor-MC)
+
+In multicolour every character with colour 8–15 shows pairs of pixels in four colours: **background** ($D021), **multicolour 1** ($D022), **multicolour 2** ($D023) and the colour of the character (0–7, from the colour RAM). Characters with colour 0–7 stay hires (**Multicolour character** switched off). In the pixel editor choose the pen (BG, MC1, MC2, Char) for the left button; the right button draws background. Hires projects opened in Map-Editor-MC go to Map-Editor-Hires and the other way round. **Picture → map** in Map-Editor-MC takes multicolour pictures (Koala, Advanced Art Studio …): the two colours found in most cells become MC1 and MC2.
+
+**Extras file:** events, animations, block names and flags are also saved beside the .ctm as "name.ctm.extras" (CharPad has no place for events and animations); it is read again when the project is opened.
+
+**CharPad:** **Open CharPad project** reads .ctm files of version 4, 5, 7 (CharPad 2.x) and 9 (CharPad Pro / Free 2.8), hires and multicolour. **Save as CharPad 9** or **5**: the map is cut into blocks; your blocks are used where they fit, other parts become new blocks. With 1 × 1 blocks the map is saved as characters.
 
 **Picture → map** makes the character set and the map from a picture: an Art Studio or other C64 picture, a PNG (any size, one pixel per pixel) or the current picture. The most common colour becomes the background; equal characters are used once; with more than 256 characters, rare ones are replaced by similar ones.
 
@@ -1681,7 +1691,7 @@ When sprites are combined with the picture, bit pairs ` + "`%00`" + ` and ` + "`
 	{id: "about", title: "About C64 DPainter", body: `
 # About C64 DPainter
 
-**Version 1.4.1** – a paint program for C64 bitmap pictures (multicolor and hires).
+**Version 1.5** – a paint program for C64 bitmap pictures (multicolor and hires).
 
 Runs on **Windows 11** (Windows 10 may crash), **macOS** (Apple silicon and Intel) and **Linux**.
 
