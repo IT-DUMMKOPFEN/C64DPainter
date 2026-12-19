@@ -186,6 +186,13 @@ sx      !byte 0
 sy      !byte 0
 held    !byte 0
 joy     !byte 0`, p.Border&15, p.BG&15)
+	src := sb.String()
+	sb.Reset()
+	src = strings.Replace(src, "        lda #$08\n        sta $d016\n", p.viewerMC(), 1)
+	src = strings.Replace(src, "loop    jsr vsync\n", "loop    jsr vsync\n        jsr anim\n", 1)
+	sb.WriteString(src)
+	sb.WriteString(p.animV1())
+	w("v1end")
 	var lo, hi []string
 	for y := 0; y < sh; y++ {
 		a := viewerMap + y*25*wp
@@ -237,7 +244,7 @@ func (p *Project) ViewerPRG() ([]byte, *ViewerReport, error) {
 		if err != nil {
 			return nil, nil, err
 		}
-		if end := r.Labels["joy"]; end >= viewerCharset-0x100 {
+		if end := r.Labels["v1end"]; end > viewerCharset {
 			return nil, nil, fmt.Errorf("viewer code too long ($%04x)", end)
 		}
 		prg := r.PRG()

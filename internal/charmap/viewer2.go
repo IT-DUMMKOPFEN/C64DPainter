@@ -239,7 +239,19 @@ vsync   bit $d011
         rts
 
 ; build screen sx, sy on the hidden screen, then show it
-build   ldx sy                  ; row tables of this screen
+build   ldx lastn               ; forget the characters of the last screen
+        beq +
+-       dex
+        lda usedl,x
+        sta lp
+        lda usedh,x
+        sta lp+1
+        lda #$ff
+        ldy #0
+        sta (lp),y
+        cpx #0
+        bne -
++       ldx sy                  ; row tables of this screen
         lda syrtl,x
         sta rtl
         lda syrth,x
@@ -420,19 +432,9 @@ have    ldy c
         cmp #25
         beq +
         jmp row
-+       ldx next                ; forget the characters of this screen
-        beq +
--       dex
-        lda usedl,x
-        sta lp
-        lda usedh,x
-        sta lp+1
-        lda #$ff
-        ldy #0
-        sta (lp),y
-        cpx #0
-        bne -
-+       jsr vsync               ; show the new screen
++       lda next                ; the LUT stays for the animations of this screen
+        sta lastn
+        jsr vsync               ; show the new screen
         lda hid
         bne +
         lda #$3a                ; screen $0c00, characters $2800
@@ -468,11 +470,21 @@ sx      !byte 0
 sy      !byte 0
 held    !byte 0
 joy     !byte 0
+lastn   !byte 0
+ANIMCODE
 codeend
 lcol    = $1800             ; colour of each character of the screen
 usedl   = $1900             ; LUT entries used on this screen
 usedh   = $1a00
 cbuf    = $1c00             ; colours of the hidden screen`, p.Border&15, p.BG&15)
+	{
+		src := sb.String()
+		sb.Reset()
+		src = strings.Replace(src, "        lda #$08\n        sta $d016\n", p.viewerMC(), 1)
+		src = strings.Replace(src, "loop    jsr vsync\n", "loop    jsr vsync\n        jsr anim\n", 1)
+		src = strings.Replace(src, "ANIMCODE\n", p.animV2(aPool, aLut), 1)
+		sb.WriteString(src)
+	}
 	lohi := func(name string, vals []int) {
 		var lo, hi []string
 		for _, v := range vals {

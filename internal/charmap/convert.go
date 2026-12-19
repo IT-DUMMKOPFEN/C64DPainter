@@ -62,7 +62,14 @@ func FromPicture(px []int, w, h int, bg byte, tw, th int) (*Project, *ConvertRep
 			cells[cy*cw+cx] = k
 		}
 	}
-	// the empty character first, then the characters by how often they are used
+	p.fillFromCells(cells, rep)
+	return p, rep
+}
+
+// fillFromCells makes the character set and the map from the characters of the cells: the
+// empty character first, then the characters by how often they are used; with more than 256,
+// rare ones are replaced by the most similar kept one.
+func (p *Project) fillFromCells(cells []charKey, rep *ConvertReport) {
 	count := map[charKey]int{}
 	var order []charKey
 	empty := charKey{}
@@ -104,7 +111,6 @@ func FromPicture(px []int, w, h int, bg byte, tw, th int) (*Project, *ConvertRep
 		}
 		p.Map[i] = c
 	}
-	return p, rep
 }
 
 func sortByCount(ks []charKey, count map[charKey]int) {
@@ -145,4 +151,136 @@ func nearest(k charKey, keep []charKey) uint16 {
 		}
 	}
 	return uint16(best)
+}
+
+// FromPictureMC makes a multicolour project from a picture: px holds the colour of each pixel
+// (w × h, wide pixels as two equal pixels; the left one of each pair counts). bg is the
+// background; the two colours most cells use become multicolour 1 and 2; every cell gets its
+// most common other colour as the character colour (0..7). pal (the 16 colours as RGB) is used
+// to replace colours that do not fit by the nearest one.
+func FromPictureMC(px []int, w, h int, bg byte, pal []uint32, tw, th int) (*Project, *ConvertReport) {
+	cw, ch := max(1, w/8), max(1, h/8)
+	p := New(cw, ch, tw, th)
+	p.Multi, p.BG = true, bg&15
+	rep := &ConvertReport{Cells: cw * ch}
+	at := func(X, Y int) int {
+		if X < w && Y < h {
+			return px[Y*w+X] & 15
+		}
+		return int(bg)
+	}
+	// multicolour 1 and 2: the colours found in the most cells
+	var inCells [16]int
+	for cy := 0; cy < ch; cy++ {
+		for cx := 0; cx < cw; cx++ {
+			var seen [16]bool
+			for y := 0; y < 8; y++ {
+				for x := 0; x < 8; x += 2 {
+					seen[at(cx*8+x, cy*8+y)] = true
+				}
+			}
+			for c, s := range seen {
+				if s && c != int(bg) {
+					inCells[c]++
+				}
+			}
+		}
+	}
+	first, second := -1, -1
+	for c := 0; c < 16; c++ {
+		if c == int(bg) || inCells[c] == 0 {
+			continue
+		}
+		if first < 0 || inCells[c] > inCells[first] {
+			first, second = c, first
+		} else if second < 0 || inCells[c] > inCells[second] {
+			second = c
+		}
+	}
+	if first < 0 {
+		first = 11
+	}
+	if second < 0 {
+		second = 12
+	}
+	p.MC1, p.MC2 = byte(first), byte(second)
+	dist := func(a, b int) int {
+		if len(pal) < 16 {
+			if a == b {
+				return 0
+			}
+			return 1
+		}
+		ca, cb := pal[a], pal[b]
+		dr, dg, db := int(ca>>16&255)-int(cb>>16&255), int(ca>>8&255)-int(cb>>8&255), int(ca&255)-int(cb&255)
+		return 3*dr*dr + 4*dg*dg + 2*db*db
+	}
+	cells := make([]charKey, cw*ch)
+	for cy := 0; cy < ch; cy++ {
+		for cx := 0; cx < cw; cx++ {
+			var n [16]int
+			for y := 0; y < 8; y++ {
+				for x := 0; x < 8; x += 2 {
+					n[at(cx*8+x, cy*8+y)]++
+				}
+			}
+			// the character colour: the most common colour that is not bg, MC1 or MC2
+			col := -1
+			for c := 0; c < 16; c++ {
+				if c != int(bg) && c != first && c != second && n[c] > 0 && (col < 0 || n[c] > n[col]) {
+					col = c
+				}
+			}
+			changed := false
+			if col >= 8 { // the character colour must be 0..7
+				best := 0
+				for c := 1; c < 8; c++ {
+					if dist(col, c) < dist(col, best) {
+						best = c
+					}
+				}
+				col, changed = best, true
+			}
+			pens := [4]int{int(bg), first, second, col}
+			k := charKey{col: 8}
+			if col >= 0 {
+				k.col = byte(8 | col)
+			}
+			uses3 := false
+			for y := 0; y < 8; y++ {
+				for x := 0; x < 8; x += 2 {
+					c := at(cx*8+x, cy*8+y)
+					pen := -1
+					for i, pc := range pens {
+						if pc == c {
+							pen = i
+							break
+						}
+					}
+					if pen < 0 { // a colour that does not fit: the nearest pen
+						changed = true
+						pen = 0
+						for i := 1; i < 4; i++ {
+							if pens[i] >= 0 && dist(c, pens[i]) < dist(c, pens[pen]) {
+								pen = i
+							}
+						}
+					}
+					if pen == 3 {
+						uses3 = true
+					}
+					k.bits[y] |= byte(pen) << (6 - uint(x&6))
+				}
+			}
+			if !uses3 {
+				k.col = 8 // the character colour is not visible: one character for all colours
+			}
+			if changed {
+				rep.Changed++
+			}
+			cells[cy*cw+cx] = k
+		}
+	}
+	p.fillFromCells(cells, rep)
+	return p, rep
 }

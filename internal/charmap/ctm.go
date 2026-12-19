@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"strings"
 )
 
 // CharPad project files (.ctm). Versions 4 and 5 come from CharPad 2.x, version 9
@@ -87,9 +88,7 @@ func ReadCTM(data []byte) (*Project, *Report, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	if rep.Multi {
-		rep.note("multicolour project: shown and saved as hires")
-	}
+
 	p.Empty = p.commonChar()
 	if rep.Conflicts > 0 {
 		rep.note("%d characters were used with different colours; each keeps its first colour", rep.Conflicts)
@@ -100,11 +99,11 @@ func ReadCTM(data []byte) (*Project, *Report, error) {
 // build makes the project from the parts of a file: tiles is nil when the file has no
 // blocks (the map then holds characters); tileCol/cellCol give per block / per cell colours.
 func build(rep *Report, chars []byte, nChars int, charCol []byte, tw, th int, tiles [][]int, tileCol []byte, cellCol [][]byte,
-	mw, mh int, mapv []int, bg, border byte) (*Project, error) {
+	mw, mh int, mapv []int, bg, border byte, mc1, mc2 byte) (*Project, error) {
 	if mw < 1 || mh < 1 {
 		return nil, errors.New("the map has no size")
 	}
-	p := &Project{BG: bg & 15, Border: border & 15, Empty: 32, TileW: 1, TileH: 1}
+	p := &Project{BG: bg & 15, Border: border & 15, Empty: 32, TileW: 1, TileH: 1, Multi: rep.Multi, MC1: mc1 & 15, MC2: mc2 & 15}
 	nChars = min(nChars, MaxChars)
 	p.SetCount(nChars)
 	for i := 0; i < nChars && (i+1)*8 <= len(chars); i++ {
@@ -218,7 +217,7 @@ func readCTM4(data []byte, rep *Report) (*Project, error) {
 	for i, v := range m8 {
 		mapv[i] = int(v)
 	}
-	return build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, cellCol, mw, mh, mapv, colors[0], 14)
+	return build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, cellCol, mw, mh, mapv, colors[0], 14, colors[1], colors[2])
 }
 
 // colorsFor: the colour of every character. Mode 0 = one colour for all (ram), 2 = per character
@@ -280,7 +279,7 @@ func readCTM5(data []byte, rep *Report) (*Project, error) {
 	if r.err != nil {
 		return nil, r.err
 	}
-	return build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, nil, mw, mh, mapv, colors[0], 14)
+	return build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, nil, mw, mh, mapv, colors[0], 14, colors[1], colors[2])
 }
 
 // readCTM7 reads version 7 (CharPad 2.7): like version 9 in blocks with markers, but with a
@@ -307,7 +306,8 @@ func readCTM7(data []byte, rep *Report) (*Project, error) {
 	attr := r.take(nChars)
 	charCol := colorsFor(colorMethod, attr, ram, nChars)
 	var tiles [][]int
-	var tileCol []byte
+	var tileCol, tags []byte
+	var names []string
 	tw, th := 1, 1
 	if tileSys {
 		r.marker(&idx)
@@ -325,12 +325,9 @@ func readCTM7(data []byte, rep *Report) (*Project, error) {
 			tileCol = r.take(nTiles)
 		}
 		r.marker(&idx)
-		r.take(nTiles) // tags
+		tags = append([]byte(nil), r.take(nTiles)...)
 		r.marker(&idx)
-		for k := 0; k < nTiles && r.err == nil; k++ { // names, each ends with 0
-			for r.u8() != 0 && r.err == nil {
-			}
-		}
+		names = readNames(r, nTiles)
 	}
 	r.marker(&idx)
 	mw, mh := r.u16(), r.u16()
@@ -338,7 +335,28 @@ func readCTM7(data []byte, rep *Report) (*Project, error) {
 	if r.err != nil {
 		return nil, r.err
 	}
-	return build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, nil, mw, mh, mapv, bgs[0], 14)
+	p, err := build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, nil, mw, mh, mapv, bgs[0], 14, bgs[1], bgs[2])
+	if p != nil {
+		p.TileFlags, p.TileNames = tags, names
+	}
+	return p, err
+}
+
+// readNames reads n strings that each end with a 0 byte.
+func readNames(r *reader, n int) []string {
+	var names []string
+	for k := 0; k < n && r.err == nil; k++ {
+		var b []byte
+		for {
+			c := r.u8()
+			if c == 0 || r.err != nil {
+				break
+			}
+			b = append(b, c)
+		}
+		names = append(names, string(b))
+	}
+	return names
 }
 
 func readCTM9(data []byte, rep *Report) (*Project, error) {
@@ -369,7 +387,8 @@ func readCTM9(data []byte, rep *Report) (*Project, error) {
 		copy(charCol, r.take(nChars))
 	}
 	var tiles [][]int
-	var tileCol []byte
+	var tileCol, tags []byte
+	var names []string
 	tw, th := 1, 1
 	if tileSys {
 		r.marker(&idx)
@@ -387,12 +406,9 @@ func readCTM9(data []byte, rep *Report) (*Project, error) {
 			tileCol = r.take(nTiles)
 		}
 		r.marker(&idx)
-		r.take(nTiles) // tags
+		tags = append([]byte(nil), r.take(nTiles)...)
 		r.marker(&idx)
-		for k := 0; k < nTiles && r.err == nil; k++ { // names, each ends with 0
-			for r.u8() != 0 && r.err == nil {
-			}
-		}
+		names = readNames(r, nTiles)
 	}
 	r.marker(&idx)
 	mw, mh := r.u16(), r.u16()
@@ -400,7 +416,11 @@ func readCTM9(data []byte, rep *Report) (*Project, error) {
 	if r.err != nil {
 		return nil, r.err
 	}
-	return build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, nil, mw, mh, mapv, bgs[0], 14)
+	p, err := build(rep, chars, nChars, charCol, tw, th, tiles, tileCol, nil, mw, mh, mapv, bgs[0], 14, bgs[1], bgs[2])
+	if p != nil {
+		p.TileFlags, p.TileNames = tags, names
+	}
+	return p, err
 }
 
 // CutTiles cuts the map into blocks of the block size: the blocks of the project are used
@@ -501,11 +521,14 @@ func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 	case 5:
 		b.WriteString("CTM")
 		b.WriteByte(5)
-		b.Write([]byte{p.BG & 15, 11, 12, 14}) // background, MC1, MC2, colour RAM
-		b.WriteByte(2)                         // colour per character
+		b.Write([]byte{p.BG & 15, p.MC1 & 15, p.MC2 & 15, 14}) // background, MC1, MC2, colour RAM
+		b.WriteByte(2)                                         // colour per character
 		flags := byte(0)
 		if useTiles {
-			flags = 1 // tile system, not expanded, hires
+			flags = 1 // tile system, not expanded
+		}
+		if p.Multi {
+			flags |= 4
 		}
 		b.WriteByte(flags)
 		u16(n - 1)
@@ -529,7 +552,11 @@ func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 	case 9:
 		b.WriteString("CTM")
 		b.WriteByte(9)
-		b.WriteByte(0) // hires text mode
+		mode := byte(0) // hires text mode
+		if p.Multi {
+			mode = 1 // multicolour text mode
+		}
+		b.WriteByte(mode)
 		b.WriteByte(2) // colour per character
 		flags := byte(0)
 		if useTiles {
@@ -539,8 +566,8 @@ func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 		u16(max(p.TileW, 1)) // flexi grid
 		u16(max(p.TileH, 1))
 		b.WriteByte(0)
-		b.Write([]byte{p.BG & 15, 11, 12, 0}) // $D021..$D024
-		b.Write([]byte{14, 0, 0})             // project colours (not used with colour per character)
+		b.Write([]byte{p.BG & 15, p.MC1 & 15, p.MC2 & 15, 0}) // $D021..$D024
+		b.Write([]byte{14, 0, 0})                             // project colours (not used with colour per character)
 		idx := 0
 		mark := func() { b.Write([]byte{0xDA, 0xB0 | byte(idx)}); idx++ }
 		mark()
@@ -558,9 +585,14 @@ func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 			b.Write([]byte{byte(p.TileW), byte(p.TileH)})
 			tileData()
 			mark()
-			b.Write(make([]byte, len(tiles))) // tags
+			for k := range tiles { // tags: the 8 flags of each block
+				b.WriteByte(p.TileFlag(k))
+			}
 			mark()
-			b.Write(make([]byte, len(tiles))) // names: all empty
+			for k := range tiles { // names, each ends with 0
+				b.WriteString(strings.ReplaceAll(p.TileName(k), "\x00", ""))
+				b.WriteByte(0)
+			}
 		}
 		mark()
 		u16(mw)

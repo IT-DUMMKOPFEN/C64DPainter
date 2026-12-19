@@ -100,6 +100,13 @@ func (p *Project) ASM(name string) string {
 	}
 	w("BACKGROUND   = %d        ; $d021", p.BG)
 	w("BORDER       = %d        ; $d020", p.Border)
+	if p.Multi {
+		w("MULTICOLOR   = 1         ; $d016 bit 4; characters with colour 8..15 are multicolour")
+		w("MC1          = %d        ; $d022", p.MC1)
+		w("MC2          = %d        ; $d023", p.MC2)
+	} else {
+		w("MULTICOLOR   = 0")
+	}
 	w("")
 	w("; the character set (put it at a 2 KB boundary for the VIC)")
 	w("charset")
@@ -120,5 +127,34 @@ func (p *Project) ASM(name string) string {
 	w("; the map as characters: MAP_WIDTH × MAP_HEIGHT")
 	w("charmap")
 	hexLines(&sb, p.MapBin(), min(40, p.W)*cw)
+	w("")
+	w("; the 8 flags of each block (CharPad: tags)")
+	w("tileflags")
+	flags := make([]byte, nt)
+	for k := range flags {
+		flags[k] = p.TileFlag(k)
+	}
+	hexLines(&sb, flags, 16)
+	for k := 0; k < nt; k++ {
+		if n := p.TileName(k); n != "" {
+			w("; block %d: %s", k, n)
+		}
+	}
+	if p.HasEvents() {
+		w("")
+		w("; the event layer: MAP_WIDTH × MAP_HEIGHT bytes, 0 = none")
+		w("events")
+		hexLines(&sb, p.EventsBin(), min(40, p.W))
+	}
+	if len(p.Anims) > 0 {
+		w("")
+		w("; animated characters: base character (16 bit), number of frames, frames (1/50 s) per step;")
+		w("; the character base shows the pixels of base, base+1, … one after the other")
+		w("ANIM_COUNT   = %d", len(p.Anims))
+		w("anims")
+		for _, a := range p.Anims {
+			w("        !byte $%02x,$%02x,%d,%d", a.Base&255, a.Base>>8, a.Count, a.Speed)
+		}
+	}
 	return sb.String()
 }

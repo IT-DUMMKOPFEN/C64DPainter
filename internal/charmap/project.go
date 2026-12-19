@@ -18,22 +18,38 @@ const (
 
 // Project: one map with its character set and blocks.
 type Project struct {
-	Chars  [][8]byte // hires: a set bit is the character colour; at least 256
-	Colors []byte    // colour of each character (colour RAM, 0..15)
+	Chars  [][8]byte // the pixels of each character; at least 256
+	Colors []byte    // colour of each character (colour RAM, 0..15; multicolour: 8..15 = MC, colour 0..7)
 	BG     byte      // $D021
 	Border byte      // $D020
+	Multi  bool      // multicolour project: characters with colour 8..15 show in multicolour
+	MC1    byte      // $D022 (multicolour 1)
+	MC2    byte      // $D023 (multicolour 2)
 
 	TileW, TileH int        // size of a block in characters
 	Tiles        [][]uint16 // block k: TileW*TileH characters, row by row
+	TileNames    []string   // name of each block (may be shorter than Tiles)
+	TileFlags    []byte     // 8 flag bits of each block (may be shorter than Tiles)
 
-	W, H  int      // map size in characters
-	Map   []uint16 // character of each map cell, row by row
-	Empty uint16   // character of empty cells (for new rows and padding)
+	W, H   int      // map size in characters
+	Map    []uint16 // character of each map cell, row by row
+	Events []byte   // event layer: one byte per map cell (0 = none); nil when unused
+	Empty  uint16   // character of empty cells (for new rows and padding)
+
+	Anims []Anim // animated characters
+}
+
+// Anim: a character that shows the pixels of Count characters from Base on, one after the
+// other, Speed frames (1/50 s) each. The map uses the character Base.
+type Anim struct {
+	Base  uint16 `json:"base"`
+	Count int    `json:"count"`
+	Speed int    `json:"speed"`
 }
 
 // New makes an empty project: 256 empty characters, light blue on blue.
 func New(w, h, tw, th int) *Project {
-	p := &Project{BG: 6, Border: 14, TileW: clamp(tw, 1, MaxTileDim), TileH: clamp(th, 1, MaxTileDim), Empty: 32}
+	p := &Project{BG: 6, Border: 14, MC1: 11, MC2: 12, TileW: clamp(tw, 1, MaxTileDim), TileH: clamp(th, 1, MaxTileDim), Empty: 32}
 	p.SetCount(SetChars)
 	p.W, p.H = clamp(w, 1, MaxMapDim), clamp(h, 1, MaxMapDim)
 	p.Map = make([]uint16, p.W*p.H)
@@ -69,7 +85,112 @@ func (p *Project) Clone() *Project {
 	for i, t := range p.Tiles {
 		q.Tiles[i] = append([]uint16(nil), t...)
 	}
+	q.TileNames = append([]string(nil), p.TileNames...)
+	q.TileFlags = append([]byte(nil), p.TileFlags...)
+	if p.Events != nil {
+		q.Events = append([]byte(nil), p.Events...)
+	}
+	q.Anims = append([]Anim(nil), p.Anims...)
 	return &q
+}
+
+// TileName and TileFlag: the name and flags of block k ("" and 0 when not set).
+func (p *Project) TileName(k int) string {
+	if k < len(p.TileNames) {
+		return p.TileNames[k]
+	}
+	return ""
+}
+
+func (p *Project) TileFlag(k int) byte {
+	if k < len(p.TileFlags) {
+		return p.TileFlags[k]
+	}
+	return 0
+}
+
+// SetTileInfo sets name and flags of block k.
+func (p *Project) SetTileInfo(k int, name string, flags byte) {
+	for len(p.TileNames) <= k {
+		p.TileNames = append(p.TileNames, "")
+	}
+	for len(p.TileFlags) <= k {
+		p.TileFlags = append(p.TileFlags, 0)
+	}
+	p.TileNames[k], p.TileFlags[k] = name, flags
+}
+
+// AddTile appends a block (without name and flags) and returns its number.
+func (p *Project) AddTile(t []uint16) int {
+	p.Tiles = append(p.Tiles, t)
+	return len(p.Tiles) - 1
+}
+
+// DeleteTile removes block k with its name and flags.
+func (p *Project) DeleteTile(k int) {
+	if k < 0 || k >= len(p.Tiles) {
+		return
+	}
+	p.Tiles = append(p.Tiles[:k], p.Tiles[k+1:]...)
+	if k < len(p.TileNames) {
+		p.TileNames = append(p.TileNames[:k], p.TileNames[k+1:]...)
+	}
+	if k < len(p.TileFlags) {
+		p.TileFlags = append(p.TileFlags[:k], p.TileFlags[k+1:]...)
+	}
+}
+
+// Event and SetEvent: the event layer.
+func (p *Project) Event(x, y int) byte {
+	if p.Events == nil || x < 0 || y < 0 || x >= p.W || y >= p.H {
+		return 0
+	}
+	return p.Events[y*p.W+x]
+}
+
+func (p *Project) SetEvent(x, y int, v byte) {
+	if x < 0 || y < 0 || x >= p.W || y >= p.H {
+		return
+	}
+	if p.Events == nil {
+		if v == 0 {
+			return
+		}
+		p.Events = make([]byte, p.W*p.H)
+	}
+	p.Events[y*p.W+x] = v
+}
+
+// HasEvents: the event layer holds something.
+func (p *Project) HasEvents() bool {
+	for _, v := range p.Events {
+		if v != 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// AnimOf: the animation whose characters include c (nil if none).
+func (p *Project) AnimOf(c uint16) *Anim {
+	for i := range p.Anims {
+		a := &p.Anims[i]
+		if c >= a.Base && int(c) < int(a.Base)+a.Count {
+			return a
+		}
+	}
+	return nil
+}
+
+// AnimFrame: the character whose pixels character c shows at frame t (1/50 s).
+func (p *Project) AnimFrame(c uint16, t int) uint16 {
+	for i := range p.Anims {
+		a := &p.Anims[i]
+		if c == a.Base && a.Count > 1 {
+			return a.Base + uint16((t/max(1, a.Speed))%a.Count)
+		}
+	}
+	return c
 }
 
 // At returns the character of a map cell (Empty outside the map).
@@ -104,12 +225,19 @@ func (p *Project) Stamp(k, x, y int) {
 func (p *Project) Resize(w, h int) {
 	w, h = clamp(w, 1, MaxMapDim), clamp(h, 1, MaxMapDim)
 	m := make([]uint16, w*h)
+	var ev []byte
+	if p.Events != nil {
+		ev = make([]byte, w*h)
+	}
 	for y := 0; y < h; y++ {
 		for x := 0; x < w; x++ {
 			m[y*w+x] = p.At(x, y)
+			if ev != nil {
+				ev[y*w+x] = p.Event(x, y)
+			}
 		}
 	}
-	p.W, p.H, p.Map = w, h, m
+	p.W, p.H, p.Map, p.Events = w, h, m, ev
 }
 
 // SetTileSize changes the block size; blocks keep their top left part.
@@ -139,8 +267,7 @@ func (p *Project) NewTile(x, y int) int {
 			t[ty*p.TileW+tx] = p.At(x+tx, y+ty)
 		}
 	}
-	p.Tiles = append(p.Tiles, t)
-	return len(p.Tiles) - 1
+	return p.AddTile(t)
 }
 
 // HighChar: the highest character used on the map or in a block.
@@ -164,13 +291,29 @@ func (p *Project) UsedChars() int { return max(p.N(), p.HighChar()+1) }
 func (p *Project) Wide() bool { return p.HighChar() >= SetChars }
 
 // Pixel returns the colour (0..15) of map pixel (x, y).
-func (p *Project) Pixel(x, y int) byte {
-	c := int(p.At(x/8, y/8))
-	if c >= len(p.Chars) {
+func (p *Project) Pixel(x, y int) byte { return p.CharPixel(p.At(x/8, y/8), x&7, y&7) }
+
+// CharPixel returns the colour of pixel (x, y) of character c: hires, or in a multicolour
+// project for a character with colour 8..15 one of background, MC1, MC2 and colour 0..7
+// for each pair of pixels.
+func (p *Project) CharPixel(c uint16, x, y int) byte {
+	if int(c) >= len(p.Chars) {
 		return p.BG & 15
 	}
-	if p.Chars[c][y&7]&(0x80>>(x&7)) != 0 {
-		return p.Colors[c] & 15
+	b, col := p.Chars[c][y], p.Colors[c]&15
+	if p.Multi && col >= 8 {
+		switch (b >> (6 - uint(x&6))) & 3 {
+		case 0:
+			return p.BG & 15
+		case 1:
+			return p.MC1 & 15
+		case 2:
+			return p.MC2 & 15
+		}
+		return col & 7
+	}
+	if b&(0x80>>uint(x)) != 0 {
+		return col
 	}
 	return p.BG & 15
 }
