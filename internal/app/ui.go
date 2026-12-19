@@ -61,6 +61,7 @@ type Input struct {
 	Chars    []rune
 	Mods     Mods
 	Space    bool
+	Held     map[int]bool // keys held down (for the joystick of the C64 viewers)
 	Moved    bool
 }
 

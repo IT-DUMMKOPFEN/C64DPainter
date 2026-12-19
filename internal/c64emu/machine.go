@@ -1,8 +1,8 @@
 // Package c64emu is a small PAL C64 for running and previewing generated intros: a cycle-exact 6510,
 // RAM with the I/O area, the VIC raster (63 cycles × 312 lines, raster IRQ, badlines that stop the CPU)
 // and a character-mode display that is drawn line by line. No ROMs are included; programs that switch the
-// ROMs off ($01 = $35) and use their own interrupt vectors run as on a real C64. Sprites, bitmap modes and
-// sound are not emulated.
+// ROMs off ($01 = $35) and use their own interrupt vectors run as on a real C64. Sprites are drawn inside the
+// display window (no collisions); bitmap modes and sound are not emulated.
 package c64emu
 
 import (
@@ -340,6 +340,67 @@ func (m *Machine) drawLine(line int) {
 			row[x] = cc
 		} else {
 			row[x] = bg
+		}
+	}
+	m.drawSprites(line, row[left:right], left, scr)
+}
+
+// drawSprites puts the sprites of a raster line over the display window (sprite 0 in front).
+func (m *Machine) drawSprites(line int, win []byte, left int, scr uint16) {
+	en := m.VIC[0x15]
+	if en == 0 {
+		return
+	}
+	for n := 7; n >= 0; n-- {
+		bit := byte(1) << n
+		if en&bit == 0 {
+			continue
+		}
+		ey, ex := 1, 1
+		if m.VIC[0x17]&bit != 0 {
+			ey = 2
+		}
+		if m.VIC[0x1D]&bit != 0 {
+			ex = 2
+		}
+		r := line - (int(m.VIC[1+2*n]) + 1)
+		if r < 0 || r >= 21*ey {
+			continue
+		}
+		r /= ey
+		ptr := uint16(m.vicRead(scr+0x3F8+uint16(n))) * 64
+		var d [3]byte
+		for i := range d {
+			d[i] = m.vicRead(ptr + uint16(r*3+i))
+		}
+		sx := int(m.VIC[2*n]) | int(m.VIC[0x10]&bit)<<(8-n)
+		col := m.VIC[0x27+n] & 15
+		mc := m.VIC[0x1C]&bit != 0
+		for p := 0; p < 24; p++ {
+			var c byte
+			if mc {
+				switch (d[p/8] >> (6 - uint(p&6))) & 3 {
+				case 0:
+					continue
+				case 1:
+					c = m.VIC[0x25] & 15
+				case 2:
+					c = col
+				default:
+					c = m.VIC[0x26] & 15
+				}
+			} else {
+				if d[p/8]&(0x80>>uint(p&7)) == 0 {
+					continue
+				}
+				c = col
+			}
+			for e := 0; e < ex; e++ {
+				x := sx + 8 + p*ex + e - left
+				if x >= 0 && x < len(win) {
+					win[x] = c
+				}
+			}
 		}
 	}
 }

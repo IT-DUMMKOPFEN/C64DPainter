@@ -23,6 +23,7 @@ type Report struct {
 	TileMode  bool     // the file uses blocks
 	Notes     []string // remarks for the user
 	Conflicts int      // characters that had different colours (per block / per cell)
+	materials []byte   // CharPad material of each character (4 bits)
 }
 
 func (r *Report) note(f string, a ...any) { r.Notes = append(r.Notes, fmt.Sprintf(f, a...)) }
@@ -103,9 +104,14 @@ func build(rep *Report, chars []byte, nChars int, charCol []byte, tw, th int, ti
 	if mw < 1 || mh < 1 {
 		return nil, errors.New("the map has no size")
 	}
-	p := &Project{BG: bg & 15, Border: border & 15, Empty: 32, TileW: 1, TileH: 1, Multi: rep.Multi, MC1: mc1 & 15, MC2: mc2 & 15}
+	p := &Project{BG: bg & 15, Border: border & 15, Empty: 32, TileW: 1, TileH: 1, Multi: rep.Multi, MC1: mc1 & 15, MC2: mc2 & 15, Game: DefaultGame()}
 	nChars = min(nChars, MaxChars)
 	p.SetCount(nChars)
+	for i := range p.CharFlags {
+		if i < len(rep.materials) {
+			p.CharFlags[i] = rep.materials[i] & 15
+		}
+	}
 	for i := 0; i < nChars && (i+1)*8 <= len(chars); i++ {
 		copy(p.Chars[i][:], chars[i*8:i*8+8])
 	}
@@ -188,6 +194,7 @@ func readCTM4(data []byte, rep *Report) (*Project, error) {
 	}
 	chars := r.take(nChars * 8)
 	attr := r.take(nChars)
+	rep.materials = highNibbles(attr)
 	cells := r.take(nTiles * tw * th)
 	var tileCol []byte
 	if colorMode == 1 {
@@ -248,6 +255,7 @@ func readCTM5(data []byte, rep *Report) (*Project, error) {
 	rep.Multi = flags&4 != 0
 	chars := r.take(nChars * 8)
 	attr := r.take(nChars)
+	rep.materials = highNibbles(attr)
 	charCol := colorsFor(colorMode, attr, colors[3], nChars)
 	var tiles [][]int
 	var tileCol []byte
@@ -304,6 +312,7 @@ func readCTM7(data []byte, rep *Report) (*Project, error) {
 	chars := r.take(nChars * 8)
 	r.marker(&idx)
 	attr := r.take(nChars)
+	rep.materials = highNibbles(attr)
 	charCol := colorsFor(colorMethod, attr, ram, nChars)
 	var tiles [][]int
 	var tileCol, tags []byte
@@ -377,7 +386,7 @@ func readCTM9(data []byte, rep *Report) (*Project, error) {
 	nChars := r.u16() + 1
 	chars := r.take(nChars * 8)
 	r.marker(&idx)
-	r.take(nChars) // materials
+	rep.materials = append([]byte(nil), r.take(nChars)...)
 	charCol := make([]byte, nChars)
 	for i := range charCol {
 		charCol[i] = proj[0] & 15
@@ -543,7 +552,7 @@ func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 		u16(mh)
 		chars()
 		for i := 0; i < n; i++ {
-			b.WriteByte(p.Colors[i] & 15) // attribute: material 0, colour
+			b.WriteByte(p.Colors[i]&15 | p.CharFlag(uint16(i))<<4) // attribute: material, colour
 		}
 		if useTiles {
 			tileData()
@@ -574,7 +583,9 @@ func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 		u16(n - 1)
 		chars()
 		mark()
-		b.Write(make([]byte, n)) // materials
+		for i := 0; i < n; i++ {
+			b.WriteByte(p.CharFlag(uint16(i)) & 15) // materials
+		}
 		mark()
 		for i := 0; i < n; i++ {
 			b.WriteByte(p.Colors[i] & 15)
@@ -602,4 +613,13 @@ func (p *Project) WriteCTM(version int) (data []byte, added int, err error) {
 		return nil, 0, fmt.Errorf("CharPad version %d cannot be written (5 and 9 can)", version)
 	}
 	return b.Bytes(), added, nil
+}
+
+// highNibbles: the materials of CharPad 2.x attribute bytes.
+func highNibbles(attr []byte) []byte {
+	out := make([]byte, len(attr))
+	for i, a := range attr {
+		out[i] = a >> 4
+	}
+	return out
 }

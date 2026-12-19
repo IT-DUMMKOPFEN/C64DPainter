@@ -253,3 +253,27 @@ func TestCharTools(t *testing.T) {
 		t.Fatalf("anims %v", p.Anims)
 	}
 }
+
+func TestCharFlags(t *testing.T) {
+	p := New(8, 8, 2, 2)
+	p.SetCharFlag(3, 0x25) // material 5 + bit 5
+	p.Tiles = [][]uint16{{7, 7, 8, p.Empty}}
+	p.SetTileInfo(0, "", 0x02)
+	if n := p.BlockFlagsToChars(); n != 2 || p.CharFlag(7) != 2 || p.CharFlag(p.Empty) != 0 {
+		t.Fatalf("block flags → chars: %d", n)
+	}
+	for _, v := range []int{5, 9} {
+		d, _, err := p.WriteCTM(v)
+		if err != nil {
+			t.Fatal(err)
+		}
+		q, _, err := ReadCTM(d)
+		if err != nil || q.CharFlag(3) != 5 || q.CharFlag(7) != 2 {
+			t.Fatalf("v%d materials: %v %d %d", v, err, q.CharFlag(3), q.CharFlag(7))
+		}
+		q.ApplyExtras(p.ExtrasJSON())
+		if q.CharFlag(3) != 0x25 {
+			t.Fatalf("extras char flags %x", q.CharFlag(3))
+		}
+	}
+}

@@ -11,26 +11,47 @@ import (
 // ("name.ctm.extras").
 
 type extrasFile struct {
-	Format    string   `json:"format"`
-	Version   int      `json:"version"`
-	W         int      `json:"w"`
-	H         int      `json:"h"`
-	Events    string   `json:"events,omitempty"` // base64, W × H bytes
-	Anims     []Anim   `json:"anims,omitempty"`
-	TileNames []string `json:"tileNames,omitempty"`
-	TileFlags []byte   `json:"tileFlags,omitempty"`
+	Format    string        `json:"format"`
+	Version   int           `json:"version"`
+	W         int           `json:"w"`
+	H         int           `json:"h"`
+	Events    string        `json:"events,omitempty"` // base64, W × H bytes
+	Anims     []Anim        `json:"anims,omitempty"`
+	TileNames []string      `json:"tileNames,omitempty"`
+	TileFlags []byte        `json:"tileFlags,omitempty"`
+	CharFlags string        `json:"charFlags,omitempty"` // base64, one byte per character
+	Game      *GameSettings `json:"game,omitempty"`
 }
 
 const extrasFormat = "c64dpainter-map-extras"
 
 // HasExtras: there is something CharPad cannot store (events or animations).
-func (p *Project) HasExtras() bool { return p.HasEvents() || len(p.Anims) > 0 }
+func (p *Project) HasExtras() bool {
+	return p.HasEvents() || len(p.Anims) > 0 || p.HasCharFlags() || p.Game != DefaultGame()
+}
+
+// HasCharFlags: a character has flags.
+func (p *Project) HasCharFlags() bool {
+	for _, f := range p.CharFlags {
+		if f != 0 {
+			return true
+		}
+	}
+	return false
+}
 
 // ExtrasJSON: the extras of the project.
 func (p *Project) ExtrasJSON() []byte {
 	x := extrasFile{Format: extrasFormat, Version: 1, W: p.W, H: p.H, Anims: p.Anims, TileNames: p.TileNames, TileFlags: p.TileFlags}
 	if p.HasEvents() {
 		x.Events = base64.StdEncoding.EncodeToString(p.Events)
+	}
+	if p.Game != DefaultGame() {
+		gs := p.Game
+		x.Game = &gs
+	}
+	if p.HasCharFlags() {
+		x.CharFlags = base64.StdEncoding.EncodeToString(p.CharFlags)
 	}
 	b, _ := json.MarshalIndent(x, "", " ")
 	return b
@@ -66,6 +87,18 @@ func (p *Project) ApplyExtras(data []byte) error {
 	}
 	if len(p.TileFlags) == 0 && len(x.TileFlags) > 0 {
 		p.TileFlags = x.TileFlags
+	}
+	if x.Game != nil {
+		p.Game = *x.Game
+	}
+	if x.CharFlags != "" {
+		cf, err := base64.StdEncoding.DecodeString(x.CharFlags)
+		if err != nil {
+			return errors.New("the character flags of the extras file are damaged")
+		}
+		for c := 0; c < min(len(cf), p.N()); c++ {
+			p.SetCharFlag(uint16(c), cf[c])
+		}
 	}
 	return nil
 }

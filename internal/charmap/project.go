@@ -37,6 +37,10 @@ type Project struct {
 	Empty  uint16   // character of empty cells (for new rows and padding)
 
 	Anims []Anim // animated characters
+	// CharFlags: 8 flag bits of each character (collision for the level tester: solid, deadly,
+	// ladder, goal …); the low 4 bits are the CharPad material.
+	CharFlags []byte
+	Game      GameSettings // the level tester
 }
 
 // Anim: a character that shows the pixels of Count characters from Base on, one after the
@@ -49,7 +53,7 @@ type Anim struct {
 
 // New makes an empty project: 256 empty characters, light blue on blue.
 func New(w, h, tw, th int) *Project {
-	p := &Project{BG: 6, Border: 14, MC1: 11, MC2: 12, TileW: clamp(tw, 1, MaxTileDim), TileH: clamp(th, 1, MaxTileDim), Empty: 32}
+	p := &Project{BG: 6, Border: 14, MC1: 11, MC2: 12, TileW: clamp(tw, 1, MaxTileDim), TileH: clamp(th, 1, MaxTileDim), Empty: 32, Game: DefaultGame()}
 	p.SetCount(SetChars)
 	p.W, p.H = clamp(w, 1, MaxMapDim), clamp(h, 1, MaxMapDim)
 	p.Map = make([]uint16, p.W*p.H)
@@ -72,7 +76,10 @@ func (p *Project) SetCount(n int) {
 		p.Chars = append(p.Chars, [8]byte{})
 		p.Colors = append(p.Colors, 14)
 	}
-	p.Chars, p.Colors = p.Chars[:n], p.Colors[:n]
+	for len(p.CharFlags) < len(p.Chars) {
+		p.CharFlags = append(p.CharFlags, 0)
+	}
+	p.Chars, p.Colors, p.CharFlags = p.Chars[:n], p.Colors[:n], p.CharFlags[:n]
 }
 
 // Clone makes a deep copy (for undo).
@@ -91,6 +98,7 @@ func (p *Project) Clone() *Project {
 		q.Events = append([]byte(nil), p.Events...)
 	}
 	q.Anims = append([]Anim(nil), p.Anims...)
+	q.CharFlags = append([]byte(nil), p.CharFlags...)
 	return &q
 }
 
@@ -313,4 +321,45 @@ func (p *Project) commonChar() uint16 {
 		}
 	}
 	return best
+}
+
+// CharFlag: the flags of character c.
+func (p *Project) CharFlag(c uint16) byte {
+	if int(c) < len(p.CharFlags) {
+		return p.CharFlags[c]
+	}
+	return 0
+}
+
+// SetCharFlag sets the flags of character c.
+func (p *Project) SetCharFlag(c uint16, f byte) {
+	if int(c) < p.N() {
+		for len(p.CharFlags) < p.N() {
+			p.CharFlags = append(p.CharFlags, 0)
+		}
+		p.CharFlags[c] = f
+	}
+}
+
+// BlockFlagsToChars gives every character the flags of the blocks it is used in (or-ed);
+// characters in no block with flags keep theirs. Returns the number of characters changed.
+func (p *Project) BlockFlagsToChars() int {
+	acc := map[uint16]byte{}
+	for k, t := range p.Tiles {
+		f := p.TileFlag(k)
+		if f == 0 {
+			continue
+		}
+		for _, c := range t {
+			acc[c] |= f
+		}
+	}
+	n := 0
+	for c, f := range acc {
+		if c != p.Empty && p.CharFlag(c) != f {
+			p.SetCharFlag(c, f)
+			n++
+		}
+	}
+	return n
 }

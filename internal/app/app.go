@@ -393,6 +393,10 @@ func (a *App) KeyDown(key int, m Mods) {
 	if key == KeySpace {
 		a.in.Space = true
 	}
+	if a.in.Held == nil {
+		a.in.Held = map[int]bool{}
+	}
+	a.in.Held[key] = true
 	a.in.Keys = append(a.in.Keys, KeyEvent{key, m})
 }
 
@@ -401,6 +405,7 @@ func (a *App) KeyUp(key int, m Mods) {
 	if key == KeySpace {
 		a.in.Space = false
 	}
+	delete(a.in.Held, key)
 }
 
 func (a *App) SetMods(m Mods) { a.in.Mods = m }

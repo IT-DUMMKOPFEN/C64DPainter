@@ -49,7 +49,10 @@ func (p *Project) v2Cut() (q *Project, tiles [][]uint16, mapv []int, mw, mh int,
 }
 
 // viewer2Source makes the ACME source of the block viewer.
-func (p *Project) viewer2Source() (string, *ViewerReport, error) {
+func (p *Project) viewer2Source() (string, *ViewerReport, error) { return p.viewer2SourceG(nil) }
+
+// viewer2SourceG: the block viewer, or with game the level tester screen by screen.
+func (p *Project) viewer2SourceG(game *gameGen) (string, *ViewerReport, error) {
 	q, tiles, mapv, mw, mh, err := p.v2Cut()
 	if err != nil {
 		return "", nil, err
@@ -123,6 +126,12 @@ func (p *Project) viewer2Source() (string, *ViewerReport, error) {
 	aRIL, aRIH := place(rows), place(rows)
 	aCTL, aCTH := place(cols), place(cols)
 	aCI := place(cols)
+	var aFlg, aShape, aGame int
+	if game != nil {
+		aFlg = place(nch)
+		aShape = place(64)
+		aGame = addr
+	}
 	if addr > v2End {
 		return "", nil, fmt.Errorf("the map needs %d bytes in the viewer, there is room for %d", addr-v2Data, v2End-v2Data)
 	}
@@ -483,6 +492,9 @@ cbuf    = $1c00             ; colours of the hidden screen`, p.Border&15, p.BG&1
 		src = strings.Replace(src, "        lda #$08\n        sta $d016\n", p.viewerMC(), 1)
 		src = strings.Replace(src, "loop    jsr vsync\n", "loop    jsr vsync\n        jsr anim\n", 1)
 		src = strings.Replace(src, "ANIMCODE\n", p.animV2(aPool, aLut), 1)
+		if game != nil {
+			src = game.flipPatch(src)
+		}
 		sb.WriteString(src)
 	}
 	lohi := func(name string, vals []int) {
@@ -582,6 +594,27 @@ cbuf    = $1c00             ; colours of the hidden screen`, p.Border&15, p.BG&1
 	tab(ct, 0)
 	tab(ct, 8)
 	tab(ci, 0)
+	if game != nil {
+		w("RTLA    = $%04x", aRTL)
+		w("RTHA    = $%04x", aRTH)
+		w("RILA    = $%04x", aRIL)
+		w("RIHA    = $%04x", aRIH)
+		w("CTLA    = $%04x", aCTL)
+		w("CTHA    = $%04x", aCTH)
+		w("CIA     = $%04x", aCI)
+		w("FLG     = $%04x", aFlg)
+		w("        *= $%04x", aFlg)
+		fl := make([]byte, nch)
+		for c := range fl {
+			fl[c] = p.CharFlag(uint16(c))
+		}
+		hexLines(&sb, fl, 32)
+		w("        *= $%04x", aShape)
+		hexLines(&sb, circleSprite(), 16)
+		w("        *= $%04x", aGame)
+		sb.WriteString(game.code(nil, aShape))
+		w("gameend")
+	}
 	return sb.String(), rep, nil
 }
 
