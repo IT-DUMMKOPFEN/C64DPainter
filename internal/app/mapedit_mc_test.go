@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
 	"c64dpainter/internal/charmap"
 )
@@ -113,4 +114,54 @@ func TestMapEditorMC(t *testing.T) {
 		png.Encode(f, img)
 		f.Close()
 	}
+}
+
+// TestMapLevelUI: the level tester and the scrolling viewer run from the map editor.
+func TestMapLevelUI(t *testing.T) {
+	a := newTestApp(t)
+	a.openMapEditorMode(false)
+	e := a.mp
+	p := charmap.New(60, 30, 2, 2)
+	for x := 0; x < 60; x++ {
+		p.Set(x, 20, 1)
+	}
+	p.Chars[1] = [8]byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff}
+	p.SetCharFlag(1, 1)
+	p.SetEvent(3, 10, 1)
+	e.p = p
+	e.showFlags = true
+	a.Frame()
+	a.mapTryLevel()
+	d, ok := a.modal.(*mapViewerDialog)
+	if !ok || !d.game {
+		t.Fatal("no level tester")
+	}
+	a.KeyDown(KeyRight, Mods{})
+	for i := 0; i < 30; i++ {
+		d.last = d.last.Add(-60 * time.Millisecond)
+		a.Frame()
+	}
+	a.KeyUp(KeyRight, Mods{})
+	x := int(d.m.RAM[0x62]) | int(d.m.RAM[0x63])<<8
+	y := int(d.m.RAM[0x64]) | int(d.m.RAM[0x65])<<8
+	if x <= 24 || y != 148 {
+		t.Fatalf("circle at %d,%d", x, y)
+	}
+	if out := os.Getenv("MAP_SHOT3"); out != "" {
+		a.Frame()
+		img := image.NewRGBA(image.Rect(0, 0, a.img.W, a.img.H))
+		for i, c := range a.img.Pix {
+			img.SetRGBA(i%a.img.W, i/a.img.W, color.RGBA{uint8(c >> 16), uint8(c >> 8), uint8(c), 255})
+		}
+		f, _ := os.Create(out)
+		png.Encode(f, img)
+		f.Close()
+	}
+	a.modal = nil
+	a.mapTryScroll()
+	if _, ok := a.modal.(*mapViewerDialog); !ok {
+		t.Fatal("no scrolling viewer")
+	}
+	a.modal = nil
+	a.Frame()
 }

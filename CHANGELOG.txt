@@ -5,6 +5,38 @@ A paint program for Commodore 64 bitmap pictures (multicolor and hires)
 for Windows 11, macOS (Apple silicon and Intel) and Linux.
 
 
+Version 1.6
+-----------
+
+Map editors
+- Flags per character (8 bits, the low 4 are the CharPad material),
+  shown on the map with View -> Show collision flags. "Block flags ->
+  characters" gives every character the flags of its blocks.
+- Level tester: a circle walks through the map, steered with the
+  joystick in port 2. Jump & run (gravity, fire jumps, ladders) or top
+  view (8 directions). Which flag bit is solid, deadly, ladder and goal
+  is set in the editor, as are speed and jump height. Deadly
+  characters make the circle blink red, the goal green; then it starts
+  again at event 1. Maps with up to 256 different characters scroll
+  with the circle, bigger ones change the screen. Runs in the app and
+  exports as C64 program (.prg).
+- Scrolling viewer: the joystick scrolls the map pixel by pixel in 8
+  directions (1, 2 or 4 pixels per frame), hires and multicolour, with
+  animated characters. Export as .prg.
+
+D64 disk manager (Tools)
+- New tool: make and change .d64 disk images: add files from the PC,
+  save files on the PC, rename, sort, delete, change the type, disk
+  name and ID.
+- The viewers and the level tester of the map editor go straight on
+  the disk.
+- Directory art: DEL lines with names of PETSCII characters (also the
+  reversed control codes), shown as the C64 lists the directory.
+
+Emulator
+- The built-in C64 shows sprites (for the level tester).
+
+
 Version 1.5
 -----------
 

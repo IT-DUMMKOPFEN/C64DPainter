@@ -224,6 +224,7 @@ func (a *App) buildMenus() {
 			item("Intro generator …", "", func() { a.later(a.openIntroTool) }),
 			item("Map-Editor-Hires …", "", func() { a.later(func() { a.openMapEditorMode(false) }) }),
 			item("Map-Editor-MC …", "", func() { a.later(func() { a.openMapEditorMode(true) }) }),
+			item("D64 disk manager …", "", func() { a.later(a.openDiskEditor) }),
 			sep(),
 			item("Sprites over the picture …", "", func() { a.later(a.openOverlay) }),
 			sep(),

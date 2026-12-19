@@ -101,6 +101,9 @@ type mapEditor struct {
 	nameTF     *textField
 	nameBlock  int
 	nameDirty  bool
+	// scrolling viewer and level tester
+	scrollSpeed int
+	showFlags   bool
 }
 
 func (a *App) openMapEditor() { a.openMapEditorMode(false) }
@@ -115,7 +118,7 @@ func (a *App) openMapEditorMode(mc bool) {
 	}
 	if *slot == nil {
 		e := &mapEditor{mc: mc, p: charmap.New(120, 50, 4, 4), zoom: 2, snap: true, blockGrid: true, screenGrid: true,
-			version: 9, evVal: 1, anim: true, nameBlock: -1, nameTF: &textField{maxLen: 32}}
+			version: 9, evVal: 1, anim: true, nameBlock: -1, nameTF: &textField{maxLen: 32}, scrollSpeed: 2}
 		e.loadROMCharset()
 		if mc {
 			e.p.Multi, e.p.BG, e.p.MC1, e.p.MC2 = true, 0, 11, 12
@@ -668,6 +671,10 @@ func (a *App) mapDrawCanvas() {
 	}
 	cellRect := func(x, y, w, h int) gfx.Rect {
 		return gfx.Rect{X: r.X + (x*8-e.sx)*z, Y: r.Y + (y*8-e.sy)*z, W: w * 8 * z, H: h * 8 * z}
+	}
+	// the flags of the characters (collision of the level tester)
+	if e.showFlags {
+		a.mapFlagOverlay(cellRect, vw, vh)
 	}
 	// the event layer
 	if (e.showEvents || e.tool == mapEvent) && p.Events != nil {

@@ -15,7 +15,7 @@ import (
 // AppName can be changed by a front end before New (the stand-alone intro generator).
 var AppName = "C64 DPainter"
 
-const AppVersion = "1.5"
+const AppVersion = "1.6"
 
 // AppAuthor and AppLicense appear on the About page.
 const AppAuthor = "IT-Dummköpfen"
@@ -247,6 +247,7 @@ type App struct {
 	ig                  *introEditor  // intro generator
 	mp                  *mapEditor    // map editor in use (one of the two below)
 	mpHires, mpMC       *mapEditor    // Map-Editor-Hires and Map-Editor-MC
+	dk                  *diskEditor   // D64 disk manager
 	introOnly           bool          // the program is the stand-alone intro generator
 }
 
@@ -454,6 +455,10 @@ func (a *App) DropFiles(paths []string) {
 		}
 		if a.mp != nil && a.mp.open {
 			a.later(func() { a.mapDropped(p) })
+			return
+		}
+		if a.dk != nil && a.dk.open {
+			a.later(func() { a.diskDropped(p) })
 			return
 		}
 		a.later(func() { a.openPath(p) })

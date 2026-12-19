@@ -2433,3 +2433,101 @@
 2717	Clear all events
 2718	events, animations and block names in %s
 2719	with %s
+2720	%d bytes · %d blocks
+2721	%d different characters on the map: the map scrolls with the circle.
+2722	%d different characters on the map (more than 256): the level tester changes the screen when the circle leaves it; the scrolling viewer cannot show the map.
+2723	%d entries · %d blocks free
+2724	%s added (%d blocks)
+2725	%d characters got the flags of their blocks
+2726	solid
+2727	deadly
+2728	ladder
+2729	goal
+2730	A 1541 disk holds %d blocks of 254 bytes and 144 directory entries.
+2731	A new DEL entry for directory art: give it a name of PETSCII characters
+2732	Add files …
+2733	Add …
+2734	Art line
+2735	Block flags → characters
+2736	Blocks shown
+2737	Click a character: it goes to the cursor. Reversed characters are control codes that the C64 shows reversed in quotes.
+2738	Click a line of the directory; type or pick characters for its name
+2739	Close the disk manager
+2740	Cursor keys = joystick · Ctrl or Enter = fire (jump) · Space ends · Esc closes
+2741	D64 disk manager
+2742	D64 disk manager …
+2743	Deadly
+2744	Ladder
+2745	Goal
+2746	Disk
+2747	Disk ID: usually 2 characters (the 1541 adds “2A”)
+2748	Disk manager help
+2749	Disk manager help (F1)
+2750	Up
+2751	Down
+2752	Every character gets the flags of the blocks it is used in (the level tester reads the flags of the characters)
+2753	Flag bit %d of the character – the level tester reads it (see Level tester on the right)
+2754	Flags (collision)
+2755	From %s
+2756	From the map editor
+2757	Jump & run
+2758	Top view
+2759	Jump height
+2760	1 = 2 characters … 5 = 7 characters
+2761	Keys: letters and digits type, ← → move the cursor, Backspace / Del delete, ↑ ↓ choose the line, Alt+↑ ↓ move the entry.
+2762	Level tester
+2763	Level tester (.prg)
+2764	Level tester (.prg) …
+2765	Level tester (as on the C64)
+2766	Scrolling viewer (as on the C64)
+2767	Load address $%04X
+2768	Move down
+2769	Move up
+2770	Name: click the top line of the directory and type.
+2771	New directory art line
+2772	New disk
+2773	new disk
+2774	Open disk image (.d64) …
+2775	Open disk image
+2776	Save disk image
+2777	Add a file to the disk
+2778	Play the level
+2779	Play the level (level tester)
+2780	Put files from the PC on the disk (.prg as PRG, others as SEQ)
+2781	Save on PC …
+2782	Save the file on the PC …
+2783	Save the file on the PC
+2784	Saving writes the disk new: all files are kept, special formats (own loaders) are not.
+2785	Scroll speed
+2786	Pixels per frame of the scrolling viewer
+2787	Scrolling viewer
+2788	Scrolling viewer (.prg)
+2789	Scrolling viewer (.prg) …
+2790	Save the scrolling viewer
+2791	Save the level tester
+2792	Show collision flags
+2793	Speed (pixels)
+2794	Start: column %d, row %d
+2795	put event 1 where the circle starts
+2796	The circle blinks green and starts again
+2797	The circle blinks red and starts again
+2798	Walls and floors: the circle cannot go through
+2799	Up and down with the joystick (jump & run)
+2800	The number in front of the name (directory art: often 0)
+2801	Try the scrolling viewer
+2802	Try the viewer
+2803	Viewer
+2804	Viewer (.prg)
+2805	Which flag bit means what:
+2806	Open a map editor (Tools) to put its viewers and the level tester on the disk.
+2807	Characters for the name
+2808	About disks
+2809	Files
+2810	Delete the entry
+2811	%s: %d entries, %d blocks free
+2812	Saved: %s (%d blocks free)
+2813	not a D64 image (too short)
+2814	the directory is damaged
+2815	too many files: a 1541 directory holds 144
+2816	smooth scrolling needs one character set: the map uses more than 256 different characters
+2817	the character flags of the extras file are damaged

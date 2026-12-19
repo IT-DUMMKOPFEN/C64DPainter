@@ -18,10 +18,10 @@ func gameTestProject() *Project {
 		p.Colors[c] = byte(c + 1)
 	}
 	p.Chars[2][0], p.Chars[2][4] = 0xff, 0xff
-	p.SetCharFlag(1, 1)  // solid
-	p.SetCharFlag(2, 4)  // ladder
-	p.SetCharFlag(3, 2)  // deadly
-	p.SetCharFlag(4, 8)  // goal
+	p.SetCharFlag(1, 1) // solid
+	p.SetCharFlag(2, 4) // ladder
+	p.SetCharFlag(3, 2) // deadly
+	p.SetCharFlag(4, 8) // goal
 	for x := 0; x < 60; x++ {
 		p.Set(x, 20, 1)
 	}

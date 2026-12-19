@@ -2417,3 +2417,101 @@
 2717	Alle Ereignisse löschen
 2718	Ereignisse, Animationen und Block-Namen in %s
 2719	mit %s
+2720	%d Bytes · %d Blöcke
+2721	%d verschiedene Zeichen auf der Karte: die Karte scrollt mit dem Kreis.
+2722	%d verschiedene Zeichen auf der Karte (mehr als 256): der Level-Tester wechselt den Bildschirm, wenn der Kreis ihn verlässt; der scrollende Betrachter kann die Karte nicht zeigen.
+2723	%d Einträge · %d Blöcke frei
+2724	%s hinzugefügt (%d Blöcke)
+2725	%d Zeichen haben die Flags ihrer Blöcke bekommen
+2726	fest
+2727	tödlich
+2728	Leiter
+2729	Ziel
+2730	Eine 1541-Diskette fasst %d Blöcke zu 254 Bytes und 144 Verzeichniseinträge.
+2731	Ein neuer DEL-Eintrag für Directory-Art: gib ihm einen Namen aus PETSCII-Zeichen
+2732	Dateien hinzufügen …
+2733	Hinzufügen …
+2734	Art-Zeile
+2735	Block-Flags → Zeichen
+2736	Angezeigte Blöcke
+2737	Klick auf ein Zeichen: es kommt an den Cursor. Reverse Zeichen sind Steuercodes, die der C64 in Anführungszeichen revers zeigt.
+2738	Klick auf eine Zeile des Verzeichnisses; tippe oder wähle Zeichen für ihren Namen
+2739	Disk-Manager schließen
+2740	Cursortasten = Joystick · Strg oder Enter = Feuer (springen) · Leertaste beendet · Esc schließt
+2741	D64-Disk-Manager
+2742	D64-Disk-Manager …
+2743	Tödlich
+2744	Leiter
+2745	Ziel
+2746	Diskette
+2747	Disk-ID: meist 2 Zeichen (die 1541 hängt „2A“ an)
+2748	Hilfe zum Disk-Manager
+2749	Hilfe zum Disk-Manager (F1)
+2750	Hoch
+2751	Runter
+2752	Jedes Zeichen bekommt die Flags der Blöcke, in denen es vorkommt (der Level-Tester liest die Flags der Zeichen)
+2753	Flag-Bit %d des Zeichens – der Level-Tester liest es (siehe Level-Tester rechts)
+2754	Flags (Kollision)
+2755	Aus %s
+2756	Aus dem Map-Editor
+2757	Jump & Run
+2758	Draufsicht
+2759	Sprunghöhe
+2760	1 = 2 Zeichen … 5 = 7 Zeichen
+2761	Tasten: Buchstaben und Ziffern tippen, ← → bewegen den Cursor, Rücktaste / Entf löschen, ↑ ↓ wählen die Zeile, Alt+↑ ↓ verschieben den Eintrag.
+2762	Level-Tester
+2763	Level-Tester (.prg)
+2764	Level-Tester (.prg) …
+2765	Level-Tester (wie am C64)
+2766	Scrollender Betrachter (wie am C64)
+2767	Ladeadresse $%04X
+2768	Nach unten
+2769	Nach oben
+2770	Name: oberste Zeile des Verzeichnisses anklicken und tippen.
+2771	Neue Directory-Art-Zeile
+2772	Neue Diskette
+2773	neue Diskette
+2774	Disk-Image öffnen (.d64) …
+2775	Disk-Image öffnen
+2776	Disk-Image speichern
+2777	Datei auf die Diskette legen
+2778	Level spielen
+2779	Level spielen (Level-Tester)
+2780	Dateien vom PC auf die Diskette legen (.prg als PRG, andere als SEQ)
+2781	Auf PC speichern …
+2782	Datei auf dem PC speichern …
+2783	Datei auf dem PC speichern
+2784	Speichern schreibt die Diskette neu: alle Dateien bleiben, Spezialformate (eigene Lader) nicht.
+2785	Scroll-Tempo
+2786	Pixel pro Bild des scrollenden Betrachters
+2787	Scrollender Betrachter
+2788	Scrollender Betrachter (.prg)
+2789	Scrollender Betrachter (.prg) …
+2790	Scrollenden Betrachter speichern
+2791	Level-Tester speichern
+2792	Kollisions-Flags zeigen
+2793	Tempo (Pixel)
+2794	Start: Spalte %d, Zeile %d
+2795	setze Ereignis 1 dorthin, wo der Kreis startet
+2796	Der Kreis blinkt grün und beginnt von vorn
+2797	Der Kreis blinkt rot und beginnt von vorn
+2798	Wände und Böden: der Kreis kommt nicht hindurch
+2799	Hoch und runter mit dem Joystick (Jump & Run)
+2800	Die Zahl vor dem Namen (Directory-Art: oft 0)
+2801	Scrollenden Betrachter testen
+2802	Betrachter testen
+2803	Betrachter
+2804	Betrachter (.prg)
+2805	Welches Flag-Bit was bedeutet:
+2806	Öffne einen Map-Editor (Werkzeuge), um seine Betrachter und den Level-Tester auf die Diskette zu legen.
+2807	Zeichen für den Namen
+2808	Über Disketten
+2809	Dateien
+2810	Eintrag löschen
+2811	%s: %d Einträge, %d Blöcke frei
+2812	Gespeichert: %s (%d Blöcke frei)
+2813	kein D64-Image (zu kurz)
+2814	das Verzeichnis ist beschädigt
+2815	zu viele Dateien: ein 1541-Verzeichnis fasst 144
+2816	weiches Scrollen braucht einen Zeichensatz: die Karte benutzt mehr als 256 verschiedene Zeichen
+2817	die Zeichen-Flags der Extras-Datei sind beschädigt

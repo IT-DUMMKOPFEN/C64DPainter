@@ -75,6 +75,7 @@ func (a *App) mapToolBtns() []toolBtn {
 		edToolBtn("mp_zout", "zoomout", "Zoom out (−)", nil, z(-1)),
 		edToolBtn("mp_grid", "grid", "Character grid (G)", func() bool { return e.grid }, func() { e.grid = !e.grid }),
 		edToolBtn("mp_play", "play", "Try the viewer (joystick: cursor keys)", nil, func() { a.later(a.mapTryViewer) }),
+		edToolBtn("mp_level", "eye", "Play the level (level tester)", nil, func() { a.later(a.mapTryLevel) }),
 		toolBtn{},
 		edToolBtn("mp_undo", "undo", "Undo (Ctrl+Z)", nil, e.doUndo),
 		edToolBtn("mp_redo", "redo", "Redo (Ctrl+Y)", nil, e.doRedo),
@@ -101,6 +102,8 @@ func (a *App) mapMenus() []*Menu {
 			sep(),
 			head("Export"),
 			item("Viewer for the C64 (.prg) …", "", exp("prg")),
+			item("Scrolling viewer (.prg) …", "", exp("scroll")),
+			item("Level tester (.prg) …", "", exp("level")),
 			item("ACME source with everything (.asm) …", "", exp("asm")),
 			item("Map as picture (.png) …", "", exp("png")),
 			item("Character set (.bin) …", "", exp("chars")),
@@ -133,6 +136,11 @@ func (a *App) mapMenus() []*Menu {
 			check("C64 screens (40 × 25)", "", func() bool { return e.screenGrid }, func() { e.screenGrid = !e.screenGrid }),
 			check("Show events", "", func() bool { return e.showEvents }, func() { e.showEvents = !e.showEvents }),
 			check("Animate characters", "", func() bool { return e.anim }, func() { e.anim = !e.anim }),
+			check("Show collision flags", "", func() bool { return e.showFlags }, func() { e.showFlags = !e.showFlags }),
+			sep(),
+			item("Try the viewer", "", func() { a.later(a.mapTryViewer) }),
+			item("Try the scrolling viewer", "", func() { a.later(a.mapTryScroll) }),
+			item("Play the level", "", func() { a.later(a.mapTryLevel) }),
 			sep(),
 			item("Zoom in", "+", func() { e.setZoom(e.zoom+1, e.canvas.X+e.canvas.W/2, e.canvas.Y+e.canvas.H/2) }),
 			item("Zoom out", "−", func() { e.setZoom(e.zoom-1, e.canvas.X+e.canvas.W/2, e.canvas.Y+e.canvas.H/2) }),
@@ -372,6 +380,9 @@ func (a *App) mapRight(x, y, w int) int {
 	}
 	if y, open = a.edSection("mp.Events", "Events", y, 0); open {
 		y = a.mapEventsSection(x, y, w)
+	}
+	if y, open = a.edSection("mp.Level", "Level tester", y, 0); open {
+		y = a.mapLevelSection(x, y, w)
 	}
 	if y, open = a.edSection("mp.Map", "Map", y, 0); open {
 		m.TextL(font.UI, gfx.Rect{X: x, Y: y, W: 90, H: 22}, "Size", th.Text)
@@ -751,6 +762,20 @@ func (a *App) mapExport(kind string) {
 	case "tiles":
 		t, tm, _, _ := e.p.TilesBin()
 		files = []out{{base + "-tiles.bin", "bin", "Save the blocks", t}, {base + "-tilemap.bin", "bin", "Save the map of blocks", tm}}
+	case "scroll":
+		prg, err := e.p.ScrollPRG(e.scrollSpeed)
+		if err != nil {
+			a.host.Info(AppName, T(err.Error()))
+			return
+		}
+		files = []out{{base + "-scroll.prg", "prg", "Save the scrolling viewer", prg}}
+	case "level":
+		prg, err := e.p.LevelPRG()
+		if err != nil {
+			a.host.Info(AppName, T(err.Error()))
+			return
+		}
+		files = []out{{base + "-level.prg", "prg", "Save the level tester", prg}}
 	case "events":
 		files = []out{{base + "-events.bin", "bin", "Save the event layer", e.p.EventsBin()}}
 	}
@@ -798,7 +823,10 @@ func (a *App) mapDropped(p string) {
 type mapViewerDialog struct {
 	m       *c64emu.Machine
 	last    time.Time
-	joyLeft int // frames the joystick stays pushed
+	joyLeft int // frames the joystick stays pushed after a short press
+	tap     byte
+	title   string
+	game    bool
 }
 
 func (a *App) mapTryViewer() {
@@ -810,7 +838,27 @@ func (a *App) mapTryViewer() {
 	if msg := a.mapViewerWarning(vr); msg != "" {
 		a.setStatus(msg)
 	}
-	a.modal = &mapViewerDialog{m: c64emu.New(prg, charmap.ViewerStart(prg)), last: time.Now()}
+	a.modal = &mapViewerDialog{m: c64emu.New(prg, charmap.ViewerStart(prg)), last: time.Now(), title: "Viewer (as on the C64)"}
+}
+
+// mapTryScroll runs the scrolling viewer.
+func (a *App) mapTryScroll() {
+	prg, err := a.mp.p.ScrollPRG(a.mp.scrollSpeed)
+	if err != nil {
+		a.host.Info(AppName, T(err.Error()))
+		return
+	}
+	a.modal = &mapViewerDialog{m: c64emu.New(prg, 0x1000), last: time.Now(), title: "Scrolling viewer (as on the C64)"}
+}
+
+// mapTryLevel runs the level tester.
+func (a *App) mapTryLevel() {
+	prg, err := a.mp.p.LevelPRG()
+	if err != nil {
+		a.host.Info(AppName, T(err.Error()))
+		return
+	}
+	a.modal = &mapViewerDialog{m: c64emu.New(prg, 0x1000), last: time.Now(), title: "Level tester (as on the C64)", game: true}
 }
 
 // mapViewerWarning: screens that need more than 255 different characters show some wrong ones.
@@ -826,14 +874,20 @@ func (a *App) mapViewerWarning(vr *charmap.ViewerReport) string {
 	return fmt.Sprintf(T("%d screens need more than 255 different characters (up to %d) and show a few wrong characters: screen %s"), len(vr.TooMany), vr.MaxPerScr, strings.Join(list, ", "))
 }
 
-func (d *mapViewerDialog) Title() string { return T("Viewer (as on the C64)") }
+func (d *mapViewerDialog) Title() string {
+	if d.title == "" {
+		return T("Viewer (as on the C64)")
+	}
+	return T(d.title)
+}
 func (d *mapViewerDialog) Size(a *App) (int, int) {
 	return min(a.W-40, c64emu.ScreenW*2+60), min(a.H-40, c64emu.ScreenH*2+150)
 }
 func (d *mapViewerDialog) Key(a *App, k KeyEvent) {
 	dirs := map[int]byte{KeyUp: 1, KeyDown: 2, KeyLeft: 4, KeyRight: 8}
 	if b, ok := dirs[k.Key]; ok {
-		d.m.Joy, d.joyLeft = b, 4
+		d.tap, d.joyLeft = b, 4
+		d.m.Joy |= b
 	}
 	if k.Key == KeySpace {
 		d.m.Space = true
@@ -847,13 +901,22 @@ func (d *mapViewerDialog) Draw(a *App, r gfx.Rect) {
 	th := a.th
 	// 50 frames per second of wall time (at most 5 frames at once)
 	n := min(5, int(time.Since(d.last)/(20*time.Millisecond)))
-	for i := 0; i < n; i++ {
-		d.m.Run(1)
-		if d.joyLeft > 0 {
-			if d.joyLeft--; d.joyLeft == 0 {
-				d.m.Joy = 0
-			}
+	// the joystick: cursor keys held (a short press counts for 4 frames), fire: Ctrl or Enter
+	var held byte
+	for k, b := range map[int]byte{KeyUp: 1, KeyDown: 2, KeyLeft: 4, KeyRight: 8} {
+		if a.in.Held[k] {
+			held |= b
 		}
+	}
+	d.m.Fire = a.in.Mods.Ctrl || a.in.Held[KeyEnter]
+	for i := 0; i < n; i++ {
+		joy := held
+		if d.joyLeft > 0 {
+			joy |= d.tap
+			d.joyLeft--
+		}
+		d.m.Joy = joy
+		d.m.Run(1)
 	}
 	if n > 0 {
 		d.last = d.last.Add(time.Duration(n) * 20 * time.Millisecond)
@@ -885,7 +948,11 @@ func (d *mapViewerDialog) Draw(a *App, r gfx.Rect) {
 		}
 	}
 	m.Frame(gfx.Rect{X: dx - 1, Y: dy - 1, W: dw + 2, H: dh + 2}, th.Border)
-	m.TextC(font.UI, gfx.Rect{X: r.X, Y: r.Bottom() - 36, W: r.W, H: 24}, T("Cursor keys = joystick in port 2 · Space ends the viewer · Esc closes"), th.TextDim)
+	hint := "Cursor keys = joystick in port 2 · Space ends the viewer · Esc closes"
+	if d.game {
+		hint = "Cursor keys = joystick · Ctrl or Enter = fire (jump) · Space ends · Esc closes"
+	}
+	m.TextC(font.UI, gfx.Rect{X: r.X, Y: r.Bottom() - 36, W: r.W, H: 24}, T(hint), th.TextDim)
 }
 
 // mapHex: a character number as 2 hex digits, or 3–4 with a bigger set.

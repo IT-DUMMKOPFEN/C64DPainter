@@ -219,6 +219,7 @@ func (a *App) mapCharSection(x, y, w int) int {
 		y = a.fjText(x, y, w, "Colour of this character (everywhere on the map):", true)
 		y += a.toolPalette("mp_ccol", x, y, w, int(p.Colors[c]&15), func(v int) { setCol(byte(v)) }) + 4
 	}
+	y = a.mapCharFlags(x, y+2, w)
 	// animation
 	y += 2
 	m.Text(font.UIB, x, y+2, T("Animation"), th.Text)
@@ -294,7 +295,15 @@ func (a *App) mapBlockInfo(x, y, w int) int {
 		}
 		u.Tip("mp_bf"+itoa(b), r, fmt.Sprintf(T("Flag bit %d of the block (e.g. solid, deadly, ladder)"), b))
 	}
-	return y + 48
+	y += 48
+	r2 := gfx.Rect{X: x, Y: y, W: w, H: 22}
+	if u.Button("mp_bf2c", r2, "Block flags → characters") {
+		e.push()
+		n := p.BlockFlagsToChars()
+		a.setStatus(fmt.Sprintf(T("%d characters got the flags of their blocks"), n))
+	}
+	u.Tip("mp_bf2c", r2, "Every character gets the flags of the blocks it is used in (the level tester reads the flags of the characters)")
+	return y + 28
 }
 
 // mapEventsSection: the number for the event tool and the event layer.

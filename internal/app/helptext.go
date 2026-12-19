@@ -1517,6 +1517,12 @@ Mufflon is free to use under a zlib-style license; the license text comes with t
 
 In multicolour every character with colour 8–15 shows pairs of pixels in four colours: **background** ($D021), **multicolour 1** ($D022), **multicolour 2** ($D023) and the colour of the character (0–7, from the colour RAM). Characters with colour 0–7 stay hires (**Multicolour character** switched off). In the pixel editor choose the pen (BG, MC1, MC2, Char) for the left button; the right button draws background. Hires projects opened in Map-Editor-MC go to Map-Editor-Hires and the other way round. **Picture → map** in Map-Editor-MC takes multicolour pictures (Koala, Advanced Art Studio …): the two colours found in most cells become MC1 and MC2.
 
+## Flags, level tester and scrolling viewer
+
+- **Flags of the characters:** under **Flags (collision)** every character has 8 flag bits (in CharPad the low 4 bits are the "material"). **Block flags → characters** gives every character the flags of the blocks it is used in. View → **Show collision flags** tints the map: solid grey, deadly red, ladder yellow, goal green.
+- **Level tester** (right panel, the eye button or View → Play the level): a circle walks through the map. **Jump & run**: gravity, fire (Ctrl or Enter on the PC) jumps, up and down on ladders; **Top view**: 8 directions. Which flag bit means solid, deadly, ladder and goal is set there, as are speed and jump height. On a deadly character the circle blinks red and starts again; at the goal it blinks green. It starts at **event 1** (else at the first free place). With up to 256 different characters on the map the map scrolls with the circle; with more the screen changes when the circle leaves it. Export → **Level tester (.prg)** makes it a C64 program.
+- **Scrolling viewer:** the joystick in port 2 scrolls the map pixel by pixel in 8 directions (speed 1, 2 or 4 pixels per frame; 38 × 24 characters are visible). It needs one character set: at most 256 different characters on the map. Export → **Scrolling viewer (.prg)**.
+
 **Extras file:** events, animations, block names and flags are also saved beside the .ctm as "name.ctm.extras" (CharPad has no place for events and animations); it is read again when the project is opened.
 
 **CharPad:** **Open CharPad project** reads .ctm files of version 4, 5, 7 (CharPad 2.x) and 9 (CharPad Pro / Free 2.8), hires and multicolour. **Save as CharPad 9** or **5**: the map is cut into blocks; your blocks are used where they fit, other parts become new blocks. With 1 × 1 blocks the map is saved as characters.
@@ -1527,8 +1533,23 @@ In multicolour every character with colour 8–15 shows pairs of pixels in four 
 
 The CharPad format follows VChar64 by Ricardo Quesada (Apache License 2.0).
 
+-> d64 | D64 disk manager
 -> intro | Intro generator
 -> petscii | PETSCII editor
+`},
+	{id: "d64", title: "D64 disk manager", body: `
+# D64 disk manager
+
+**Tools → D64 disk manager …** makes and changes C64 disk images (.d64, 1541, 35 tracks) for emulators and real C64s.
+
+- **The directory** in the middle looks like LOAD"$",8 and LIST on the C64. Click a line to choose it; the top line is the disk name. Type to change the name (letters and digits), ← → move the cursor, Backspace and Del delete, ↑ ↓ choose the line, Alt+↑ ↓ move the entry.
+- **Files:** **Add …** puts files from the PC on the disk (.prg as PRG, other files as SEQ; you can also drop them on the window). **Save on PC …** takes a file off the disk. **Up**, **Down** and **Delete** sort and remove. **Type** changes PRG, SEQ, USR or DEL. **ID** is the disk ID (2 characters; "2A" is added).
+- **From the map editor:** the viewer, the scrolling viewer and the level tester of the open map editor go straight on the disk.
+- **Directory art:** **Art line** adds a DEL entry; give it a name with the PETSCII characters on the right (they go to the cursor). Reversed characters are control codes that the C64 shows reversed inside quotes. **Blocks shown** is the number in front of the name (often 0 in directory art).
+
+**Saving** writes the disk new: all files are kept, the free blocks are counted again; special formats with their own loaders are not kept. A disk holds 664 blocks of 254 bytes and 144 entries.
+
+-> mapeditor | Map editors
 `},
 	{id: "intro", title: "Intro generator", body: `
 # Intro generator
@@ -1691,7 +1712,7 @@ When sprites are combined with the picture, bit pairs ` + "`%00`" + ` and ` + "`
 	{id: "about", title: "About C64 DPainter", body: `
 # About C64 DPainter
 
-**Version 1.5** – a paint program for C64 bitmap pictures (multicolor and hires).
+**Version 1.6** – a paint program for C64 bitmap pictures (multicolor and hires).
 
 Runs on **Windows 11** (Windows 10 may crash), **macOS** (Apple silicon and Intel) and **Linux**.
 

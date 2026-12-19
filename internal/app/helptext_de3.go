@@ -709,6 +709,12 @@ Mufflon ist frei nutzbar unter einer Lizenz im zlib-Stil; der Lizenztext liegt d
 
 In Multicolor zeigt jedes Zeichen mit Farbe 8–15 Pixelpaare in vier Farben: **Hintergrund** ($D021), **Multicolor 1** ($D022), **Multicolor 2** ($D023) und die Farbe des Zeichens (0–7, aus dem Farb-RAM). Zeichen mit Farbe 0–7 bleiben Hires (**Multicolor-Zeichen** aus). Im Pixel-Editor wählst du den Stift (HG, MC1, MC2, Zeichen) für die linke Taste; die rechte malt Hintergrund. Hires-Projekte, die im Map-Editor-MC geöffnet werden, kommen in den Map-Editor-Hires und umgekehrt. **Bild → Karte** nimmt im Map-Editor-MC Multicolor-Bilder (Koala, Advanced Art Studio …): die zwei Farben, die in den meisten Zellen vorkommen, werden MC1 und MC2.
 
+## Flags, Level-Tester und scrollender Betrachter
+
+- **Flags der Zeichen:** unter **Flags (Kollision)** hat jedes Zeichen 8 Flag-Bits (in CharPad sind die unteren 4 Bits das „Material“). **Block-Flags → Zeichen** gibt jedem Zeichen die Flags der Blöcke, in denen es vorkommt. Ansicht → **Kollisions-Flags zeigen** färbt die Karte: fest grau, tödlich rot, Leiter gelb, Ziel grün.
+- **Level-Tester** (rechte Leiste, der Augen-Knopf oder Ansicht → Level spielen): ein Kreis läuft durch die Karte. **Jump & Run**: Schwerkraft, Feuer (am PC Strg oder Enter) springt, auf Leitern hoch und runter; **Draufsicht**: 8 Richtungen. Welches Flag-Bit fest, tödlich, Leiter und Ziel bedeutet, stellst du dort ein, ebenso Tempo und Sprunghöhe. Auf einem tödlichen Zeichen blinkt der Kreis rot und beginnt von vorn; am Ziel blinkt er grün. Er startet bei **Ereignis 1** (sonst an der ersten freien Stelle). Mit bis zu 256 verschiedenen Zeichen auf der Karte scrollt die Karte mit dem Kreis; mit mehr wechselt der Bildschirm, wenn der Kreis ihn verlässt. Export → **Level-Tester (.prg)** macht daraus ein C64-Programm.
+- **Scrollender Betrachter:** der Joystick in Port 2 scrollt die Karte pixelweise in 8 Richtungen (Tempo 1, 2 oder 4 Pixel pro Bild; 38 × 24 Zeichen sind sichtbar). Er braucht einen Zeichensatz: höchstens 256 verschiedene Zeichen auf der Karte. Export → **Scrollender Betrachter (.prg)**.
+
 **Extras-Datei:** Ereignisse, Animationen, Block-Namen und Flags werden zusätzlich neben der .ctm als „name.ctm.extras" gespeichert (CharPad hat keinen Platz für Ereignisse und Animationen); beim Öffnen des Projekts wird sie wieder gelesen.
 
 **CharPad:** **CharPad-Projekt öffnen** liest .ctm-Dateien der Versionen 4, 5, 7 (CharPad 2.x) und 9 (CharPad Pro / Free 2.8), Hires und Multicolor. **Als CharPad 9** oder **5 speichern**: die Karte wird in Blöcke zerlegt; deine Blöcke werden genommen, wo sie passen, andere Teile werden neue Blöcke. Mit 1 × 1 großen Blöcken wird die Karte als Zeichen gespeichert.
@@ -719,8 +725,23 @@ In Multicolor zeigt jedes Zeichen mit Farbe 8–15 Pixelpaare in vier Farben: **
 
 Das CharPad-Format folgt VChar64 von Ricardo Quesada (Apache License 2.0).
 
+-> d64 | D64-Disk-Manager
 -> intro | Intro-Generator
 -> petscii | PETSCII-Editor
+`},
+	{id: "d64", title: "D64-Disk-Manager", body: `
+# D64-Disk-Manager
+
+**Werkzeuge → D64-Disk-Manager …** erstellt und ändert C64-Disk-Images (.d64, 1541, 35 Spuren) für Emulatoren und echte C64.
+
+- **Das Verzeichnis** in der Mitte sieht aus wie LOAD"$",8 und LIST am C64. Klick auf eine Zeile wählt sie; die oberste Zeile ist der Diskname. Tippen ändert den Namen (Buchstaben und Ziffern), ← → bewegen den Cursor, Rücktaste und Entf löschen, ↑ ↓ wählen die Zeile, Alt+↑ ↓ verschieben den Eintrag.
+- **Dateien:** **Hinzufügen …** legt Dateien vom PC auf die Diskette (.prg als PRG, andere als SEQ; du kannst sie auch auf das Fenster ziehen). **Auf PC speichern …** holt eine Datei herunter. **Hoch**, **Runter** und **Löschen** sortieren und entfernen. **Typ** wechselt PRG, SEQ, USR oder DEL. **ID** ist die Disk-ID (2 Zeichen; „2A“ wird angehängt).
+- **Aus dem Map-Editor:** der Betrachter, der scrollende Betrachter und der Level-Tester des offenen Map-Editors kommen direkt auf die Diskette.
+- **Directory-Art:** **Art-Zeile** legt einen DEL-Eintrag an; gib ihm einen Namen mit den PETSCII-Zeichen rechts (sie kommen an den Cursor). Reverse Zeichen sind Steuercodes, die der C64 in Anführungszeichen revers zeigt. **Angezeigte Blöcke** ist die Zahl vor dem Namen (bei Directory-Art oft 0).
+
+**Speichern** schreibt die Diskette neu: alle Dateien bleiben, die freien Blöcke werden neu gezählt; Spezialformate mit eigenen Ladern bleiben nicht erhalten. Eine Diskette fasst 664 Blöcke zu 254 Bytes und 144 Einträge.
+
+-> mapeditor | Map-Editoren
 `},
 	{id: "intro", title: "Intro-Generator", body: `
 # Intro-Generator
@@ -883,7 +904,7 @@ Werden Sprites mit dem Bild kombiniert, zählen die Bitpaare ` + "`%00`" + ` und
 	{id: "about", title: "Über C64 DPainter", body: `
 # Über C64 DPainter
 
-**Version 1.5** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
+**Version 1.6** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
 
 Läuft unter **Windows 11** (Windows 10 kann abstürzen), **macOS** (Apple Silicon und Intel) und **Linux**.
 

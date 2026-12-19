@@ -132,6 +132,8 @@ func (a *App) fullEditorFrame() bool {
 		a.introFrame()
 	case a.mp != nil && a.mp.open:
 		a.mapFrame()
+	case a.dk != nil && a.dk.open:
+		a.diskFrame()
 	case a.mf != nil && a.mf.open:
 		a.mufFrame()
 	default:
