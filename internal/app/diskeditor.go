@@ -561,18 +561,19 @@ func (a *App) diskRight(x, y, w int) int {
 	var open bool
 	if y, open = a.edSection("dk.Chars", "Characters for the name", y, 0); open {
 		y = a.fjText(x, y, w, "Click a character: it goes to the cursor. Reversed characters are control codes that the C64 shows reversed in quotes.", true)
-		cell := w / 16
-		s := max(1, (cell-2)/8)
+		cols := max(4, w/18) // characters at least twice the C64 size
+		cell := w / cols
+		s := max(2, (cell-2)/8)
 		var codes []byte
 		for c := 0; c < 256; c++ {
 			if d64.ArtCode(byte(c)) {
 				codes = append(codes, byte(c))
 			}
 		}
-		grid := gfx.Rect{X: x, Y: y, W: cell * 16, H: cell * ((len(codes) + 15) / 16)}
+		grid := gfx.Rect{X: x, Y: y, W: cell * cols, H: cell * ((len(codes) + cols - 1) / cols)}
 		m.Fill(grid, pal[6])
 		for i, c := range codes {
-			cx, cy := x+(i%16)*cell, y+(i/16)*cell
+			cx, cy := x+(i%cols)*cell, y+(i/cols)*cell
 			code := d64.ScreenCode(c)
 			ch := c64.CharsetUpper[int(code&0x7F)*8:]
 			for yy := 0; yy < 8; yy++ {
