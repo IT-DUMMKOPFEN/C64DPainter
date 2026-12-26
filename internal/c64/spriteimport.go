@@ -16,6 +16,8 @@ import (
 //   - Spritemate (.spm, JSON: one value 0–3 per pixel, 24 per row)
 //   - SpritePad 1.x (.spd: "SPD", version, sprites-1, animations-1, background,
 //     multicolor 1, multicolor 2, then 64 bytes per sprite)
+//   - SpritePad 2.x (.spd format version 5: 20 byte header with the sprite count
+//     as a word at 5 and the colours at 13–15, then 64 bytes per sprite)
 //   - old SpritePad / headerless (.spr, .spd: multicolor 1 and 2 … ) – 3 colour bytes, then 64 bytes per sprite
 //   - raw data (.bin, .raw, .prg): 64 bytes per sprite, the 64th byte holds the
 //     multicolor flag (bit 7) and the sprite color (bits 0–3)
@@ -39,12 +41,24 @@ func ImportSpriteFile(name string, data []byte) (*SpriteBank, error) {
 	body := data
 	switch {
 	case len(data) >= 9 && string(data[:3]) == "SPD":
-		n := int(data[4]) + 1
-		if data[3] > 1 && len(data) < 9+n*64 {
-			return nil, fmt.Errorf("SpritePad version %d is not supported – please save the file in the SpritePad 1.x format", data[3])
+		ver := data[3]
+		n, hdr := int(data[4])+1, 9
+		if ver >= 2 {
+			// SpritePad 2.x (format version 5): flags, sprites (word), tiles (word),
+			// sprite and tile animations, tile width and height, the three colours,
+			// two words of overlay settings – 20 bytes, then 64 bytes per sprite.
+			if len(data) < 20 {
+				return nil, errors.New("not a SpritePad file")
+			}
+			n, hdr = int(data[5])|int(data[6])<<8, 20
+			if ver < 5 || n == 0 || len(data) < hdr+n*64 {
+				return nil, fmt.Errorf("SpritePad version %d is not supported – please save the file in the SpritePad 1.x format", ver)
+			}
+			b.BG, b.MC1, b.MC2 = data[13]&15, data[14]&15, data[15]&15
+		} else {
+			b.BG, b.MC1, b.MC2 = data[6]&15, data[7]&15, data[8]&15
 		}
-		b.BG, b.MC1, b.MC2 = data[6]&15, data[7]&15, data[8]&15
-		body = data[9:]
+		body = data[hdr:]
 		if len(body) > n*64 {
 			body = body[:n*64]
 		}

@@ -1164,7 +1164,7 @@ func LoadCycleProject(data []byte) (*CycleProject, error) {
 // Marshal writes the project as .d64cc (readable by C64 Color Cycling).
 func (p *CycleProject) Marshal() ([]byte, error) {
 	var f d64ccFile
-	f.Format, f.Version, f.App, f.Name = "c64-color-cycling", 2, "C64 DPainter 1.6.2", p.Name
+	f.Format, f.Version, f.App, f.Name = "c64-color-cycling", 2, "C64 DPainter 1.6.3", p.Name
 	if p.Border >= 0 {
 		b := p.Border
 		f.Settings.BorderColor = &b

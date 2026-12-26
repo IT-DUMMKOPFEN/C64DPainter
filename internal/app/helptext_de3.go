@@ -351,7 +351,7 @@ Tipp: Im Malprogramm zeigt **Ansicht → Sprite-Raster (24×21)** ein Raster von
 ## Dateien und Export
 
 - **Speichern / Öffnen**: Sprite-Projekt (` + "`.c64sprites`" + `) mit allen Sprites, Farben, Animations-Einstellungen und der Gruppe.
-- **Öffnen** liest auch Sprites aus anderen Programmen: **Spritemate** (` + "`.spm`" + `), **SpritePad** 1.x (` + "`.spd`" + `, ` + "`.spr`" + `) und Rohdaten (` + "`.bin`" + `, ` + "`.raw`" + `, ` + "`.prg`" + `: 64 Bytes pro Sprite, das 64. Byte mit Multicolor-Flag und Farbe). Hintergrund, Multicolor 1 und 2, die Sprite-Farben und (Spritemate) die Vergrößerung werden übernommen. Speichern schreibt ein ` + "`.c64sprites`" + `-Projekt. Solche Dateien lassen sich auch auf das Fenster ziehen.
+- **Öffnen** liest auch Sprites aus anderen Programmen: **Spritemate** (` + "`.spm`" + `), **SpritePad** 1.x und 2.x (` + "`.spd`" + `, ` + "`.spr`" + `) und Rohdaten (` + "`.bin`" + `, ` + "`.raw`" + `, ` + "`.prg`" + `: 64 Bytes pro Sprite, das 64. Byte mit Multicolor-Flag und Farbe). Hintergrund, Multicolor 1 und 2, die Sprite-Farben und (Spritemate) die Vergrößerung werden übernommen. Speichern schreibt ein ` + "`.c64sprites`" + `-Projekt. Solche Dateien lassen sich auch auf das Fenster ziehen.
 - **Datei → Sprites aus einer Datei hinzufügen**: hängt die Sprites einer dieser Dateien an die Bank an (bis zu 64 Sprites); die Farben der Bank bleiben.
 - **Datei → Exportieren → ACME-Quelltext**: Quelltext für den Assembler **ACME**: Konstanten für Hintergrund, Multicolor 1 und 2 und die Animation, jedes Sprite als 21 Zeilen ` + "`!byte`" + ` (Hires gezeichnet mit ` + "`.`" + ` und ` + "`#`" + `), das 64. Byte mit Multicolor-Flag und Farbe (wie in SpritePad) und Tabellen mit Farben, Multicolor- und Vergrößerungs-Flags. ` + "`acme --cpu 6510 sprites.asm`" + ` schreibt ` + "`sprites.prg`" + `. Die Daten beginnen bei $2000; ändere ` + "`*`" + `, um sie woanders hinzulegen (ein Vielfaches von 64).
 - **Datei → Exportieren → Rohdaten**: 64 Bytes pro Sprite. **PNG-Bogen**: alle Sprites als ein Bild.
@@ -906,7 +906,7 @@ Werden Sprites mit dem Bild kombiniert, zählen die Bitpaare ` + "`%00`" + ` und
 	{id: "about", title: "Über C64 DPainter", body: `
 # Über C64 DPainter
 
-**Version 1.6.2** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
+**Version 1.6.3** – ein Malprogramm für C64-Bitmap-Bilder (Multicolor und Hires).
 
 Läuft unter **Windows 11** (Windows 10 kann abstürzen), **macOS** (Apple Silicon und Intel) und **Linux**.
 

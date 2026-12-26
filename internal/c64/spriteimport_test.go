@@ -38,6 +38,32 @@ func TestImportSpritemateAndSpritePad(t *testing.T) {
 	}
 }
 
+// SpritePad 2.x (format version 5) must give the same sprites as SpritePad 1.x.
+func TestImportSpritePad2(t *testing.T) {
+	load := func(p string) *SpriteBank {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, err := ImportSpriteFile(p, data)
+		if err != nil {
+			t.Fatalf("%s: %v", p, err)
+		}
+		return b
+	}
+	v2, v1 := load("testdata/sprites_strecke_sp2.spd"), load("testdata/sprites_strecke.spd")
+	if len(v2.Sprites) != 39 || v2.BG != 4 || v2.MC1 != 0 || v2.MC2 != 15 {
+		t.Fatalf("%d sprites, colors %d %d %d", len(v2.Sprites), v2.BG, v2.MC1, v2.MC2)
+	}
+	edited := map[int]bool{0: true, 1: true, 2: true, 3: true, 5: true, 6: true, 18: true, 19: true, 22: true, 32: true, 33: true, 38: true} // pixels changed in the newer file
+	for i := range v1.Sprites {
+		a, b := v1.Sprites[i], v2.Sprites[i]
+		if a.Multi != b.Multi || a.Color != b.Color || (a.Data != b.Data && !edited[i]) {
+			t.Errorf("sprite %d differs", i)
+		}
+	}
+}
+
 func TestImportSpriteFileErrors(t *testing.T) {
 	if _, err := ImportSpriteFile("x.spm", []byte(`{"foo":1}`)); err == nil {
 		t.Error("want an error for JSON without sprites")

@@ -5,6 +5,15 @@ A paint program for Commodore 64 bitmap pictures (multicolor and hires)
 for Windows 11, macOS (Apple silicon and Intel) and Linux.
 
 
+Version 1.6.3
+-------------
+
+Sprite editor
+- SpritePad 2.x files (.spd, format version 5) are read correctly.
+  Before, only 3 sprites with shifted data and wrong colours arrived,
+  because the importer expected the shorter SpritePad 1.x header.
+
+
 Version 1.6.2
 -------------
 
