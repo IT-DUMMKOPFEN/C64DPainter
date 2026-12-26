@@ -1001,7 +1001,7 @@
 1084	Abrir sprites
 1085	Abrir el editor de sprites …
 1086	Abrir … (.c64font, .bin, .64c)
-1087	Abrir … (.c64sprites)
+1087	Abrir … (.c64sprites, .spm, .spd)
 1088	Abrir … (.petmate)
 1089	Abrir … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
 1090	Abierto:
@@ -2010,3 +2010,14 @@
 2402	Antialias (suavizar bordes)
 2403	Suaviza los bordes: los píxeles junto a la línea reciben colores entre el color de dibujo y el fondo (solo colores que caben en la celda)
 2404	Antialias no se usa con un patrón o un pincel con colores propios
+2999	Añadir sprites desde un archivo …
+3000	Añadir sprites desde un archivo
+3001	%d sprites importados de %s
+3002	%d sprites añadidos de %s
+3003	El banco de sprites está lleno (%d sprites).
+3004	(%d no cabían)
+3005	no se encontraron sprites
+3006	no es un archivo de SpritePad
+3007	demasiado corto para un sprite
+3008	no es un archivo de sprites (C64 DPainter o Spritemate)
+3009	La versión %d de SpritePad no es compatible – guarda el archivo en el formato SpritePad 1.x

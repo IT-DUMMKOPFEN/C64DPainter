@@ -202,7 +202,7 @@ func (a *App) openPath(p string) {
 		a.openPetscii()
 		a.petLoad(p, data)
 		return
-	case ".c64sprites":
+	case ".c64sprites", ".spm", ".spd", ".spr":
 		a.openSprites()
 		a.sprLoad(p, data)
 		return

@@ -995,7 +995,7 @@
 1084	Avaa spritet
 1085	Avaa sprite-editori …
 1086	Avaa … (.c64font, .bin, .64c)
-1087	Avaa … (.c64sprites)
+1087	Avaa … (.c64sprites, .spm, .spd)
 1088	Avaa … (.petmate)
 1089	Avaa … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
 1090	Avattu:
@@ -2005,3 +2005,14 @@
 2402	Antialias (pehmeät reunat)
 2403	Pehmentää reunat: viivan viereiset pikselit saavat värejä piirtovärin ja taustan väliltä (vain soluun sopivia värejä)
 2404	Antialiasia ei käytetä kuvion tai omat värit sisältävän siveltimen kanssa
+2999	Lisää spritejä tiedostosta …
+3000	Lisää spritejä tiedostosta
+3001	%d spriteä tuotu tiedostosta %s
+3002	%d spriteä lisätty tiedostosta %s
+3003	Spritepankki on täynnä (%d spriteä).
+3004	(%d ei mahtunut)
+3005	spritejä ei löytynyt
+3006	ei SpritePad-tiedosto
+3007	liian lyhyt spriteksi
+3008	ei sprite-tiedosto (C64 DPainter tai Spritemate)
+3009	SpritePadin versiota %d ei tueta – tallenna tiedosto SpritePad 1.x -muodossa

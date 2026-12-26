@@ -995,7 +995,7 @@
 1084	Sprites openen
 1085	De sprite-editor openen …
 1086	Openen … (.c64font, .bin, .64c)
-1087	Openen … (.c64sprites)
+1087	Openen … (.c64sprites, .spm, .spd)
 1088	Openen … (.petmate)
 1089	Openen … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
 1090	Geopend:
@@ -2004,3 +2004,14 @@
 2402	Antialias (randen gladmaken)
 2403	Maakt de randen glad: de pixels naast de lijn krijgen kleuren tussen de tekenkleur en de achtergrond (alleen kleuren die in de cel passen)
 2404	Antialias werkt niet met een patroon of een penseel met eigen kleuren
+2999	Sprites uit een bestand toevoegen …
+3000	Sprites uit een bestand toevoegen
+3001	%d sprites geïmporteerd uit %s
+3002	%d sprites toegevoegd uit %s
+3003	De spritebank is vol (%d sprites).
+3004	(%d pasten niet meer)
+3005	geen sprites gevonden
+3006	geen SpritePad-bestand
+3007	te kort voor een sprite
+3008	geen spritebestand (C64 DPainter of Spritemate)
+3009	SpritePad-versie %d wordt niet ondersteund – sla het bestand op in het SpritePad 1.x-formaat

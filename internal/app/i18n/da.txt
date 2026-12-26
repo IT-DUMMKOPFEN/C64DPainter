@@ -995,7 +995,7 @@
 1084	Åbn sprites
 1085	Åbn sprite-editoren …
 1086	Åbn … (.c64font, .bin, .64c)
-1087	Åbn … (.c64sprites)
+1087	Åbn … (.c64sprites, .spm, .spd)
 1088	Åbn … (.petmate)
 1089	Åbn … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
 1090	Åbnet:
@@ -2004,3 +2004,14 @@
 2402	Antialias (glatte kanter)
 2403	Glatter kanterne: pixels ved siden af linjen får farver mellem tegnefarven og baggrunden (kun farver, der passer ind i cellen)
 2404	Antialias bruges ikke med et mønster eller en pensel med egne farver
+2999	Tilføj sprites fra en fil …
+3000	Tilføj sprites fra en fil
+3001	%d sprites importeret fra %s
+3002	%d sprites tilføjet fra %s
+3003	Sprite-banken er fuld (%d sprites).
+3004	(%d var der ikke plads til)
+3005	ingen sprites fundet
+3006	ikke en SpritePad-fil
+3007	for kort til en sprite
+3008	ikke en sprite-fil (C64 DPainter eller Spritemate)
+3009	SpritePad version %d understøttes ikke – gem filen i SpritePad 1.x-formatet

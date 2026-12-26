@@ -105,7 +105,8 @@ func (a *App) sprMenus() []*Menu {
 	return []*Menu{
 		{Title: "File", Items: []MenuItem{
 			item("New sprite bank", "", func() { a.later(a.sprNew) }),
-			item("Open … (.c64sprites)", "Ctrl+O", func() { a.later(a.sprOpen) }),
+			item("Open … (.c64sprites, .spm, .spd)", "Ctrl+O", func() { a.later(a.sprOpen) }),
+			{Label: "Add sprites from a file …", Action: func() { a.later(func() { a.sprOpenFile(true) }) }, Enabled: full},
 			item("Save …", "Ctrl+S", func() { a.later(a.sprSave) }),
 			item("Import from the picture or an image …", "", func() { a.later(a.sprOpenImport) }),
 			sep(),

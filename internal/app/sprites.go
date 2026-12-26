@@ -539,6 +539,15 @@ func (a *App) sprUseAsBrush() {
 
 var sprFilters = []Filter{{Name: "C64 DPainter sprites (*.c64sprites)", Pattern: "*.c64sprites"}}
 
+// sprOpenFilters: everything the sprite editor can read (1.6.2: also Spritemate and SpritePad).
+var sprOpenFilters = []Filter{
+	{Name: "Sprites (*.c64sprites, *.spm, *.spd, *.spr, *.bin, *.raw, *.prg)", Pattern: c64.SpriteFilePatterns},
+	{Name: "C64 DPainter sprites (*.c64sprites)", Pattern: "*.c64sprites"},
+	{Name: "Spritemate (*.spm)", Pattern: "*.spm"},
+	{Name: "SpritePad (*.spd, *.spr)", Pattern: "*.spd;*.spr"},
+	{Name: "All files", Pattern: "*"},
+}
+
 func (a *App) sprNew() {
 	e := a.spr
 	e.push()
@@ -554,8 +563,15 @@ func (a *App) sprName() string {
 	return "sprites"
 }
 
-func (a *App) sprOpen() {
-	p, ok := a.host.OpenFile("Open sprites", sprFilters, a.workDir())
+func (a *App) sprOpen() { a.sprOpenFile(false) }
+
+// sprOpenFile opens a sprite file (add = append its sprites to the bank).
+func (a *App) sprOpenFile(add bool) {
+	title := "Open sprites"
+	if add {
+		title = "Add sprites from a file"
+	}
+	p, ok := a.host.OpenFile(title, sprOpenFilters, a.workDir())
 	if !ok {
 		return
 	}
@@ -564,19 +580,54 @@ func (a *App) sprOpen() {
 		a.host.Info(AppName, "Cannot open the file:\n"+err.Error())
 		return
 	}
+	if add {
+		a.sprAdd(p, data)
+		return
+	}
 	a.sprLoad(p, data)
 }
 
+// sprLoad replaces the bank with the sprites of a file: C64 DPainter, Spritemate
+// (.spm), SpritePad (.spd, .spr) or raw data.
 func (a *App) sprLoad(p string, data []byte) {
-	b, err := c64.LoadSpriteBank(data)
+	b, err := c64.ImportSpriteFile(p, data)
 	if err != nil {
-		a.host.Info(AppName, "Cannot open the file:\n"+err.Error())
+		a.host.Info(AppName, "Cannot open the file:\n"+T(err.Error()))
 		return
 	}
 	e := a.spr
 	e.push()
-	e.bank, e.cur, e.path, e.dirty = b, 0, p, false
+	native := strings.EqualFold(filepath.Ext(p), ".c64sprites")
+	e.bank, e.cur, e.path, e.dirty = b, 0, p, !native
 	a.addRecent(p)
+	if !native {
+		a.setStatus(fmt.Sprintf(T("%d sprites imported from %s"), len(b.Sprites), filepath.Base(p)))
+	}
+}
+
+// sprAdd appends the sprites of a file to the bank (up to 64 sprites).
+func (a *App) sprAdd(p string, data []byte) {
+	b, err := c64.ImportSpriteFile(p, data)
+	if err != nil {
+		a.host.Info(AppName, "Cannot open the file:\n"+T(err.Error()))
+		return
+	}
+	e := a.spr
+	room := c64.MaxSprites - len(e.bank.Sprites)
+	if room <= 0 {
+		a.host.Info(AppName, fmt.Sprintf(T("The sprite bank is full (%d sprites)."), c64.MaxSprites))
+		return
+	}
+	n := min(room, len(b.Sprites))
+	e.push()
+	first := len(e.bank.Sprites)
+	e.bank.Sprites = append(e.bank.Sprites, b.Sprites[:n]...)
+	e.cur, e.dirty = first, true
+	msg := fmt.Sprintf(T("%d sprites added from %s"), n, filepath.Base(p))
+	if n < len(b.Sprites) {
+		msg += " " + fmt.Sprintf(T("(%d did not fit)"), len(b.Sprites)-n)
+	}
+	a.setStatus(msg)
 }
 
 func (a *App) sprSave() {

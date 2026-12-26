@@ -1016,3 +1016,39 @@ func TestHiresFreeMode(t *testing.T) {
 		t.Fatal("hires import must follow the rules")
 	}
 }
+
+func TestSpriteImportFiles(t *testing.T) {
+	a, h := setup(t)
+	spm := filepath.Join("..", "c64", "testdata", "sprites_cockpit.spm")
+	spd := filepath.Join("..", "c64", "testdata", "sprites_strecke.spd")
+	// opening a Spritemate file from the main window starts the sprite editor
+	a.openPath(spm)
+	e := a.spr
+	if !e.open || len(e.bank.Sprites) != 22 || e.bank.MC2 != 10 || !e.dirty {
+		t.Fatalf("open .spm: open=%v n=%d", e.open, len(e.bank.Sprites))
+	}
+	if !e.bank.Sprites[0].Multi || e.bank.Sprites[17].Multi || e.bank.Sprites[17].Color != 7 {
+		t.Fatal(".spm sprite settings")
+	}
+	// add a SpritePad file: 22 + 39 = 61 sprites
+	h.open = spd
+	a.sprOpenFile(true)
+	if len(e.bank.Sprites) != 61 || e.cur != 22 {
+		t.Fatalf("add .spd: %d sprites, cur %d", len(e.bank.Sprites), e.cur)
+	}
+	// once more: only 3 fit
+	a.sprOpenFile(true)
+	if len(e.bank.Sprites) != 64 || e.cur != 61 {
+		t.Fatalf("add when nearly full: %d sprites", len(e.bank.Sprites))
+	}
+	e.doUndo()
+	e.doUndo()
+	if len(e.bank.Sprites) != 22 {
+		t.Fatal("undo add")
+	}
+	// open via the menu replaces the bank
+	a.sprOpenFile(false)
+	if len(e.bank.Sprites) != 39 || e.bank.BG != 4 || e.bank.MC2 != 15 {
+		t.Fatalf("open .spd: %d", len(e.bank.Sprites))
+	}
+}

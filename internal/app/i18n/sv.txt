@@ -995,7 +995,7 @@
 1084	Öppna sprites
 1085	Öppna sprite-editorn …
 1086	Öppna … (.c64font, .bin, .64c)
-1087	Öppna … (.c64sprites)
+1087	Öppna … (.c64sprites, .spm, .spd)
 1088	Öppna … (.petmate)
 1089	Öppna … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
 1090	Öppnad:
@@ -2004,3 +2004,14 @@
 2402	Antialias (mjuka kanter)
 2403	Mjukar upp kanterna: pixlarna bredvid linjen får färger mellan ritfärgen och bakgrunden (bara färger som ryms i cellen)
 2404	Antialias används inte med ett mönster eller en pensel med egna färger
+2999	Lägg till sprites från en fil …
+3000	Lägg till sprites från en fil
+3001	%d sprites importerade från %s
+3002	%d sprites tillagda från %s
+3003	Spritebanken är full (%d sprites).
+3004	(%d fick inte plats)
+3005	inga sprites hittades
+3006	inte en SpritePad-fil
+3007	för kort för en sprite
+3008	inte en spritefil (C64 DPainter eller Spritemate)
+3009	SpritePad version %d stöds inte – spara filen i SpritePad 1.x-formatet

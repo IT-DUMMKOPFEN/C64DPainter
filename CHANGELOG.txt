@@ -5,6 +5,18 @@ A paint program for Commodore 64 bitmap pictures (multicolor and hires)
 for Windows 11, macOS (Apple silicon and Intel) and Linux.
 
 
+Version 1.6.2
+-------------
+
+Sprite editor
+- File -> Open also reads Spritemate (.spm) and SpritePad 1.x (.spd,
+  .spr) files and raw sprite data (.bin, .raw, .prg). Background,
+  multicolor 1 and 2, the sprite colors and (Spritemate) the expand
+  flags are taken over. Such files can also be dropped on the window.
+- File -> Add sprites from a file appends the sprites of such a file
+  to the bank (up to 64 sprites).
+
+
 Version 1.6.1
 -------------
 

@@ -1053,7 +1053,7 @@
 1084	Open sprites
 1085	Open the sprite editor …
 1086	Open … (.c64font, .bin, .64c)
-1087	Open … (.c64sprites)
+1087	Open … (.c64sprites, .spm, .spd)
 1088	Open … (.petmate)
 1089	Open … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
 1090	Opened: 
@@ -2531,3 +2531,14 @@
 2815	too many files: a 1541 directory holds 144
 2816	smooth scrolling needs one character set: the map uses more than 256 different characters
 2817	the character flags of the extras file are damaged
+2999	Add sprites from a file …
+3000	Add sprites from a file
+3001	%d sprites imported from %s
+3002	%d sprites added from %s
+3003	The sprite bank is full (%d sprites).
+3004	(%d did not fit)
+3005	no sprites found
+3006	not a SpritePad file
+3007	too short for a sprite
+3008	not a sprite file (C64 DPainter or Spritemate)
+3009	SpritePad version %d is not supported – please save the file in the SpritePad 1.x format

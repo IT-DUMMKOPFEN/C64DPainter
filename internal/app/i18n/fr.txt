@@ -1002,7 +1002,7 @@
 1084	Ouvrir des sprites
 1085	Ouvrir l’éditeur de sprites …
 1086	Ouvrir … (.c64font, .bin, .64c)
-1087	Ouvrir … (.c64sprites)
+1087	Ouvrir … (.c64sprites, .spm, .spd)
 1088	Ouvrir … (.petmate)
 1089	Ouvrir … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
 1090	Ouvert :
@@ -2011,3 +2011,14 @@
 2402	Anticrénelage (lisser les bords)
 2403	Lisse les bords : les pixels à côté du trait reçoivent des couleurs entre la couleur de dessin et le fond (seulement des couleurs qui tiennent dans la cellule)
 2404	L’anticrénelage n’est pas utilisé avec un motif ou une brosse à couleurs propres
+2999	Ajouter des sprites depuis un fichier …
+3000	Ajouter des sprites depuis un fichier
+3001	%d sprites importés de %s
+3002	%d sprites ajoutés de %s
+3003	La banque de sprites est pleine (%d sprites).
+3004	(%d n’ont pas trouvé de place)
+3005	aucun sprite trouvé
+3006	pas un fichier SpritePad
+3007	trop court pour un sprite
+3008	pas un fichier de sprites (C64 DPainter ou Spritemate)
+3009	La version %d de SpritePad n’est pas prise en charge – enregistrez le fichier au format SpritePad 1.x

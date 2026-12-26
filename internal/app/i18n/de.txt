@@ -1048,7 +1048,7 @@
 1084	Sprites öffnen
 1085	Den Sprite-Editor öffnen …
 1086	Öffnen … (.c64font, .bin, .64c)
-1087	Öffnen … (.c64sprites)
+1087	Öffnen … (.c64sprites, .spm, .spd)
 1088	Öffnen … (.petmate)
 1089	Öffnen … (C64DP, KLA, ART, DD, OCP, AMI, DRZ, GG, HED, JJ … PNG, BMP)
 1090	Geöffnet:
@@ -2515,3 +2515,14 @@
 2815	zu viele Dateien: ein 1541-Verzeichnis fasst 144
 2816	weiches Scrollen braucht einen Zeichensatz: die Karte benutzt mehr als 256 verschiedene Zeichen
 2817	die Zeichen-Flags der Extras-Datei sind beschädigt
+2999	Sprites aus einer Datei hinzufügen …
+3000	Sprites aus einer Datei hinzufügen
+3001	%d Sprites aus %s importiert
+3002	%d Sprites aus %s hinzugefügt
+3003	Die Sprite-Bank ist voll (%d Sprites).
+3004	(%d passten nicht mehr)
+3005	keine Sprites gefunden
+3006	keine SpritePad-Datei
+3007	zu kurz für ein Sprite
+3008	keine Sprite-Datei (C64 DPainter oder Spritemate)
+3009	SpritePad-Version %d wird nicht unterstützt – bitte die Datei im Format SpritePad 1.x speichern
